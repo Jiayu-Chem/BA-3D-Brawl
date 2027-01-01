@@ -10,9 +10,11 @@ Windows 独立游戏包。下载并完整解压，或克隆本仓库。双击 **
 
 关闭游戏服务窗口，双击 **update.cmd**。程序显示本地和 GitHub 的最新提交时间（按本机时区）与版本号。如果 GitHub 的 `main` 在本地版本上有新提交，就自动更新。判断依据是 Git 提交历史，文件时间和电脑时钟不会影响结果。只想检查版本时，在项目目录运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\update.ps1 -CheckOnly`。
 
-更新需要 [Git for Windows](https://gitforwindows.org/) 和克隆的仓库。ZIP 用户可在其他目录运行 `git clone https://github.com/Jiayu-Chem/BA-3D-Brawl.git`，保留原目录作为备份，之后使用新目录。
+**[下载 ZIP](https://github.com/Jiayu-Chem/BA-3D-Brawl/archive/refs/heads/main.zip) 解压版**使用 Windows 自带的 PowerShell，无需 Git 或 GitHub 账号。请完整解压到可写目录。旧版用户可从新 ZIP 中单独复制 `update.cmd` 和 `update.ps1` 到旧游戏根目录，再双击更新。请勿把新版的 `zip-version.txt` 复制到旧版。
 
-如果已跟踪的文件有本地改动（包括控制台保存的 `training-settings.json`），程序会列出文件并停止更新。请先把自定义配置备份到游戏目录外，处理本地改动后再更新。分支历史分叉时也会停止。
+- ZIP 版通过 GitHub 获取文件清单，只下载新增或变化的文件，校验后再替换。旧文件保存在 `.update-backups`，确认游戏正常后可自行清理。需要能访问 `api.github.com` 和 `raw.githubusercontent.com`。
+- 有版本记录时，更新会保留自定义的 `training-settings.json`。其他游戏文件如有本地修改且与新版不同，更新会停止。没有版本记录时，首次运行会逐个比对文件，保留现有配置，并备份、替换其他同名但内容不同的文件。
+- **Git 克隆版**仍使用 [Git for Windows](https://gitforwindows.org/)。有已跟踪的本地修改（包括控制台保存的配置）时，程序会列出文件并停止。请先备份并处理这些改动。两个版本都不会自动合并分叉的提交历史。
 
 ## Tailscale 和局域网联机
 
