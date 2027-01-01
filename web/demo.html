@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>天台训练场</title
+  ><link rel="icon" href="data:," />
+  <style>
+    body {
+      margin: 0;
+      background: #94cce3;
+      color: white;
+      font:
+        14px 'Microsoft YaHei',
+        sans-serif;
+      overflow: hidden;
+      user-select: none;
+    }
+    canvas {
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    header,
+    footer,
+    aside {
+      position: absolute;
+      background: #132b43ec;
+      pointer-events: none;
+      box-shadow: 0 5px 18px #1c416729;
+    }
+    header {
+      left: 3%;
+      top: 5%;
+      padding: 12px 30px 12px 18px;
+      border-left: 5px solid #50eaff;
+      clip-path: polygon(0 0, 100% 0, 93% 100%, 0 100%);
+    }
+    b {
+      font: italic 900 23px Arial;
+      letter-spacing: 1px;
+    }
+    small {
+      font: bold 11px Consolas;
+      letter-spacing: 2px;
+      color: #77ebff;
+      display: block;
+      margin-bottom: 4px;
+    }
+    aside {
+      right: 3%;
+      top: 5%;
+      padding: 12px 18px;
+      border-radius: 5px;
+    }
+    span {
+      font: 13px Consolas;
+      color: #88f3ff;
+      margin-left: 12px;
+    }
+    #exAssistHint {
+      font: inherit;
+      color: inherit;
+      margin: 0;
+    }
+    footer {
+      display: none;
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 7px;
+      padding: 14px 18px;
+      white-space: nowrap;
+      font-size: clamp(10px, 1.2vw, 14px);
+    }
+    #pauseHint {
+      display: none;
+      position: fixed;
+      bottom: 4%;
+      right: 3%;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #102840cc;
+      pointer-events: none;
+      font-size: 12px;
+    }
+    body:not(.entering, .finished, .knockdown) #roster[hidden] ~ #pauseHint {
+      display: block;
+    }
+    kbd {
+      background: #395571;
+      border: 1px solid #66859c;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font: bold 1em Consolas;
+      margin-right: 5px;
+    }
+    #msg {
+      position: absolute;
+      top: 40%;
+      width: 100%;
+      text-align: center;
+      color: #163954;
+      font-weight: bold;
+      pointer-events: none;
+    }
+    #msg:not(:empty) {
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: #10253f99;
+      color: white;
+      font-size: 22px;
+      backdrop-filter: blur(3px);
+      z-index: 3;
+    }
+    /* Keep the HUD above the canvas when the EX filter creates a stacking context. */
+    header,
+    aside,
+    footer,
+    #score,
+    #aim {
+      z-index: 1;
+    }
+    #aim {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-shadow:
+        0 1px 3px #142034,
+        0 0 3px #142034;
+      font: 26px monospace;
+      pointer-events: none;
+    }
+    #fps {
+      position: fixed;
+      right: 3%;
+      top: max(0px, calc(5% - 27px));
+      z-index: 2;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background: #132b43ec;
+      color: #88f3ff;
+      font:
+        bold 13px Consolas,
+        monospace;
+      pointer-events: none;
+    }
+    #score {
+      position: fixed;
+      right: 3%;
+      top: calc(5% + 54px);
+      background: #132b43ec;
+      padding: 8px 14px;
+      border-radius: 5px;
+      pointer-events: none;
+    }
+    #vitals {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+      border-top: 1px solid #45617a;
+      padding-top: 8px;
+      font:
+        bold 13px Consolas,
+        sans-serif;
+      color: #87fbd7;
+    }
+    #hpBar {
+      width: 78px;
+      height: 10px;
+      accent-color: #48e4b4;
+    }
+    #ex {
+      color: #83eaff;
+      margin-left: auto;
+    }
+    #feedback {
+      position: fixed;
+      top: 29%;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      color: #ffb297;
+      text-shadow: 0 1px 4px #271325;
+      font-weight: bold;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #damage {
+      color: #ffe196;
+      line-height: 1.8;
+      text-align: right;
+    }
+    #hits {
+      color: #73eeff;
+      margin-left: 10px;
+    }
+    footer {
+      white-space: normal;
+      text-wrap: balance;
+      width: max-content;
+      max-width: 92%;
+      text-align: center;
+      line-height: 2.2;
+      padding: 7px 14px;
+    }
+    #fx {
+      position: fixed;
+      top: calc(5% + 70px);
+      left: 3%;
+      background: #102840f5;
+      border-radius: 6px;
+      max-height: 72vh;
+      overflow: auto;
+      z-index: 4;
+    }
+    #fx summary {
+      cursor: pointer;
+      padding: 10px 14px;
+      color: #86efff;
+      font-weight: bold;
+    }
+    #fx section {
+      padding: 0 12px 12px;
+      display: grid;
+      grid-template-columns: repeat(3, 86px);
+      gap: 5px;
+    }
+    #fx label {
+      grid-column: 1/-1;
+      font-size: 12px;
+      margin: 4px 0;
+    }
+    #fx button {
+      background: #203e59;
+      color: white;
+      font-size: 12px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 4px;
+      cursor: pointer;
+    }
+    #fx button:hover {
+      background: #305374;
+    }
+    #fx button[aria-pressed='true'] {
+      border-color: #68edff;
+      color: #89f6ff;
+    }
+    #fx img {
+      display: block;
+      width: 76px;
+      height: 44px;
+    }
+    #roster {
+      position: fixed;
+      z-index: 4;
+      top: 5%;
+      left: 3%;
+      background: #102840;
+      padding: 12px 16px;
+      border-left: 4px solid #68edff;
+      border-radius: 4px;
+      max-width: 90vw;
+      line-height: 38px;
+    }
+    #roster:not([hidden]) ~ #standings {
+      visibility: hidden;
+    }
+    #roster:not([hidden]) ~ #fx {
+      top: auto;
+      bottom: 12%;
+    }
+    #standings {
+      position: fixed;
+      left: 3%;
+      top: 5%;
+      background: #102840ec;
+      border-top: 3px solid #68edff;
+      border-radius: 5px;
+      padding: 10px 14px;
+      z-index: 2;
+      pointer-events: none;
+      font-size: 13px;
+    }
+    #standings div {
+      display: grid;
+      grid-template-columns: 72px 70px 46px 32px;
+      align-items: center;
+      gap: 6px;
+      padding-top: 6px;
+    }
+    body.multi header {
+      display: none;
+    }
+    #standings span {
+      margin: 0;
+      white-space: nowrap;
+      font:
+        13px 'Microsoft YaHei',
+        sans-serif;
+    }
+    #standings progress {
+      width: 70px;
+      accent-color: #ff8877;
+    }
+    #standings .boss {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      border-top: 1px solid #ffffff38;
+      margin-top: 8px;
+      color: #ffb1a1;
+    }
+    #standings .boss progress {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+      height: 15px;
+      accent-color: #ff665c;
+    }
+    #standings .out {
+      opacity: 0.5;
+    }
+    #standings strong {
+      color: #80eeff;
+    }
+    body.multi #fx {
+      top: auto;
+      bottom: 13%;
+    }
+    body.watching :is(#score, #aim, #magazine, aside, footer) {
+      display: none;
+    }
+    #watchHint {
+      display: none;
+    }
+    body.paused:not(.watching) footer,
+    body.paused.watching #watchHint {
+      display: block;
+      z-index: 4;
+    }
+    #watchHint {
+      position: fixed;
+      bottom: 4%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 8px 18px;
+      background: #102840dc;
+      pointer-events: none;
+    }
+    #console {
+      margin-left: 16px;
+      color: #83eaff;
+      font-weight: bold;
+    }
+    #duelHud {
+      position: fixed;
+      top: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #132b43ec;
+      border-top: 3px solid #ff6a55;
+      border-radius: 6px;
+      padding: 8px 16px;
+      min-width: 240px;
+      pointer-events: none;
+      z-index: 1;
+      box-shadow: 0 5px 18px #1c416729;
+    }
+    #duelHud.warning {
+      border-top-color: #ff2c55;
+      background: #3d1626f0;
+    }
+    #duelHud .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #duelHud .row + .row {
+      margin-top: 6px;
+    }
+    #duelHud span {
+      margin-left: 0;
+      font:
+        bold 12px 'Microsoft YaHei',
+        sans-serif;
+    }
+    #aiName {
+      font:
+        bold 14px 'Microsoft YaHei',
+        sans-serif;
+      color: #ffcdc4;
+    }
+    #aiState {
+      color: #ffe196;
+    }
+    #duelHud.warning #aiState {
+      color: #ff6b7d;
+    }
+    #duelScore {
+      margin-left: auto !important;
+      color: #7eeeff;
+      font: bold 13px Consolas !important;
+    }
+    #aiHpBar {
+      flex: 1;
+      height: 10px;
+      accent-color: #ff6a55;
+    }
+    #aiHp {
+      font: bold 12px Consolas;
+      color: #ffe0da;
+      min-width: 72px;
+      text-align: right;
+    }
+    #magazine {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+    #magazine,
+    #heroHealth,
+    #heroShield {
+      width: 54px;
+      height: 5px;
+      padding: 2px;
+      background: #102237dc;
+      border-radius: 4px;
+      box-shadow: 0 1px 4px #08162888;
+    }
+    #magazine span {
+      position: absolute;
+      margin-left: 0;
+      left: 0;
+    }
+    #heroHealth {
+      bottom: calc(100% + 1px);
+    }
+    #heroShield {
+      bottom: calc(200% + 2px);
+      height: 4px;
+    }
+    #magazine div,
+    #heroHealth::before,
+    #heroShield::before {
+      display: block;
+      height: 100%;
+      border-radius: 2px;
+      background: #83eaff;
+      transform-origin: left;
+    }
+    #heroHealth::before {
+      content: '';
+      background: #53ec91;
+      transform: scaleX(var(--health, 1));
+    }
+    #heroShield::before {
+      content: '';
+      background: #56cfff;
+      box-shadow: 0 0 6px #56cfff88;
+      transform: scaleX(var(--shield, 0));
+    }
+    #lights {
+      top: calc(100% + 3px);
+      display: flex;
+      gap: 4px;
+    }
+    #lights i {
+      width: 8px;
+      height: 8px;
+      border: 2px solid #102237;
+      border-radius: 50%;
+      background: #89929c;
+    }
+    #exLight.ready {
+      background: #ff941f;
+      box-shadow: 0 0 6px #ff8d2299;
+    }
+    #lights #subLight {
+      background: #b47bfa;
+    }
+    #kitLight.ready {
+      background: #53ec91;
+      box-shadow: 0 0 6px #53ec9188;
+    }
+    #kitLight.using {
+      animation: healing 0.65s ease-in-out infinite alternate;
+    }
+    @keyframes healing {
+      to {
+        box-shadow: 0 0 9px 3px #53ec91;
+      }
+    }
+    #medkit.using {
+      color: #85ffbc;
+      background: linear-gradient(#53ec91, #53ec91) left bottom / var(--progress) 2px no-repeat;
+      padding-bottom: 3px;
+    }
+    #magazine.low div {
+      background: #ffb456;
+    }
+    #magazine.empty {
+      background: #a23b38;
+    }
+    #ammo {
+      margin-left: 16px;
+      color: #ffe196;
+      font: bold 16px Consolas;
+    }
+    #status {
+      color: #ffe196;
+      text-align: right;
+      line-height: 1.8;
+    }
+    #aim.scoped {
+      width: 32px;
+      line-height: 32px;
+      text-align: center;
+      box-shadow: 0 0 6px #142034, inset 0 0 6px #142034;
+    }
+    #aim.scoped,
+    body.assisting #aim {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+      border-radius: 50%;
+    }
+    body.assisting #aim {
+      color: #ffec91;
+      box-shadow: 0 0 9px #fe9226;
+    }
+    body #aim.obstructed {
+      color: #ff8b70;
+    }
+    #aim.obstructed::after {
+      content: '枪口受阻';
+      position: absolute;
+      left: 50%;
+      top: calc(100% + 9px);
+      transform: translateX(-50%);
+      padding: 3px 8px;
+      white-space: nowrap;
+      font: bold 13px sans-serif;
+      border-radius: 4px;
+      background: #381c20e6;
+    }
+    body.aiming canvas {
+      filter: grayscale(85%) brightness(82%);
+    }
+    body.aiming #aim {
+      color: #7cffff;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      width: 42px;
+      line-height: 42px;
+      text-align: center;
+      box-shadow: 0 0 14px #00aacf99;
+    }
+    body.aiming #status {
+      color: #7cffff;
+    }
+    body.aiming.groundAim canvas {
+      filter: brightness(90%);
+    }
+    body.groundAim #aim {
+      border: 1px solid #fff;
+      background: #6affff;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      font-size: 0;
+      box-shadow: 0 0 4px #004069;
+    }
+    #aim.shotgun::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: var(--cone);
+      height: var(--cone);
+      border: 1.5px dashed currentColor;
+      border-radius: 50%;
+      opacity: 0.7;
+      filter: drop-shadow(0 1px 1px #142034);
+    }
+    body #aim.band {
+      height: 22px;
+      border: 1px solid #79faff;
+      border-inline: 3px solid white;
+      border-radius: 3px;
+      background:
+        linear-gradient(90deg, #1eeaff55, #1eeaff10 50%, #1eeaff55),
+        linear-gradient(transparent 47%, #afffff 48% 52%, transparent 53%);
+      box-shadow: 0 0 9px #00557099;
+    }
+    #aim.band::before,
+    #aim.band::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      height: 14px;
+      width: 2px;
+      background: #afffff;
+    }
+    #aim.band::after {
+      left: 50%;
+      height: 32px;
+      background: white;
+      box-shadow: 0 0 6px #00ddff;
+    }
+    #entrance {
+      display: none;
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(#08233c55, transparent 20%, transparent 65%, #041933aa);
+      color: white;
+      text-shadow: 0 2px 8px #08233c88;
+    }
+    body.entering #entrance {
+      display: block;
+    }
+    #entrance div {
+      position: absolute;
+      bottom: 9%;
+      left: 6%;
+      padding-left: 16px;
+      border-left: 4px solid #64ecff;
+    }
+    #entrance b {
+      font-size: clamp(20px, 4vw, 48px);
+    }
+    #entrance span {
+      position: absolute;
+      right: 5%;
+      bottom: 5%;
+    }
+    #roster:not([hidden]) ~ #entrance span {
+      display: none;
+    }
+    body.knockdown > :is(#watchHint, footer, #magazine, #aim, aside) {
+      display: none;
+    }
+    body:is(.finished, .entering)
+      > :is(
+        header,
+        footer,
+        aside,
+        #aim,
+        #score,
+        #duelHud,
+        #standings,
+        #magazine,
+        #watchHint,
+        #feedback,
+        #fx,
+        #fps
+      ) {
+      display: none;
+    }
+    #result {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      text-align: center;
+      background: linear-gradient(#04163180, transparent 26%, transparent 75%, #04163199);
+    }
+    body.finished #result {
+      display: block;
+    }
+    #result .headline {
+      width: 68%;
+    }
+    #scoreboard {
+      position: absolute;
+      width: 28%;
+      top: 50%;
+      right: 2%;
+      transform: translateY(-50%);
+      background: #102944f2;
+      border-top: 3px solid #63ecff;
+      border-radius: 6px;
+      box-shadow: 0 10px 32px #08253e42;
+      overflow: hidden;
+      font-size: clamp(10px, min(1.2vw, 2.8vh), 16px);
+      font-variant-numeric: tabular-nums;
+    }
+    #scoreboard h2 {
+      margin: 0;
+      padding: 0.45em 0.8em;
+      text-align: left;
+      background: #203e5c;
+      font-size: 1.16em;
+    }
+    #scoreboard h2 span {
+      float: right;
+      color: #ffe999;
+      font-size: 0.83em;
+    }
+    #scoreboard:not(:has(.winner)) h2 span {
+      display: none;
+    }
+    #scoreboard table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      white-space: nowrap;
+    }
+    #scoreboard :is(th, td) {
+      padding: 0.45em 0.25em;
+      border-top: 1px solid #ffffff19;
+    }
+    #scoreboard th {
+      color: #b2d7ec;
+      font-weight: normal;
+    }
+    #scoreboard :is(th, td):first-child {
+      text-align: left;
+      padding-left: 0.7em;
+    }
+    #scoreboard :is(th, td):last-child {
+      padding-right: 0.7em;
+    }
+    #scoreboard td span {
+      display: inline-block;
+      width: 3.25em;
+      color: #a2c7e1;
+      font-size: 0.9em;
+    }
+    #scoreboard td:nth-child(3) {
+      color: #7deaff;
+      font-weight: bold;
+      background: linear-gradient(#56dfff, #56dfff) left bottom / var(--share) 2px no-repeat;
+    }
+    #scoreboard .winner {
+      background: #ffd56614;
+      box-shadow: inset 3px 0 #ffe28c;
+    }
+    #scoreboard .winner td:first-child,
+    #scoreboard .winner td span {
+      color: #ffe999;
+    }
+    @media (max-aspect-ratio: 6/5) {
+      #result .headline {
+        width: 100%;
+      }
+      #scoreboard {
+        width: 70%;
+        right: 15%;
+        top: 71%;
+        transform: translateY(-50%);
+        font-size: clamp(10px, min(2.75vw, 1.55vh), 16px);
+      }
+      #scoreboard :is(th, td) {
+        padding: min(0.4em, 0.46vh) 0.2em;
+      }
+    }
+    #result b {
+      display: block;
+      font-size: clamp(25px, min(7vh, 12vw), 74px);
+      letter-spacing: 0.12em;
+      margin: 3vh 0 0;
+      text-shadow: 0 4px #157fac;
+    }
+    #result strong {
+      font-size: clamp(14px, 3vh, 30px);
+      color: #ffed9d;
+      text-shadow: 0 2px 5px #143052;
+    }
+    #result p {
+      position: absolute;
+      left: 34%;
+      bottom: 5%;
+      transform: translateX(-50%);
+      padding: 12px 36px;
+      margin: 0;
+      border-radius: 6px;
+      background: #87efff;
+      color: #102943;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    @media (max-aspect-ratio: 6/5) {
+      #result p {
+        left: 50%;
+        bottom: 2%;
+      }
+    }
+    body.finished > canvas {
+      cursor: default;
+    }
+    body.finished:has(#result p:not([hidden])) > canvas {
+      cursor: pointer;
+    }
+    body.finished #roster {
+      top: 12px;
+      left: 12px;
+      padding: 0;
+      background: none;
+      border: 0;
+      font-size: 13px;
+    }
+    body.finished #console {
+      display: none;
+    }
+    @media (max-width: 640px) {
+      body.finished #result b {
+        margin-top: 58px;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/three/build/three.module.js",
+        "three/addons/": "/three/examples/jsm/"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="lobby.css" />
+  <dialog id="lobby" aria-labelledby="lobbyTitle">
+    <section>
+      <div class="heading">
+        <h1 id="lobbyTitle"></h1>
+        <div id="steps">01　场景与模式　／　02　角色编成</div>
+      </div>
+      <div class="columns">
+        <div>
+          <h2 id="choicesTitle"></h2>
+          <div id="choices"></div>
+        </div>
+        <div>
+          <h2 id="panelTitle"></h2>
+          <div id="panel"></div>
+        </div>
+        <div id="rivals"></div>
+        <div id="stages"></div>
+      </div>
+      <div class="actions">
+        <button id="previous">返回</button>
+        <output id="selection"></output>
+        <a id="dungeonConsole" hidden href="/console.html?page=dungeon" target="_blank" rel="noopener">副本参数 ↗</a>
+        <button id="proceed"></button>
+      </div>
+    </section>
+  </dialog>
+  <header><small>ROOFTOP　/　01</small><b></b>　<label id="mapName">天台训练场</label></header>
+  <div id="roster">
+    <button id="setup">返回主界面</button>
+    <button id="restartDungeon" hidden>从第一波重开</button>
+    <a id="console" href="/console.html" target="_blank" rel="noopener">数值控制台 ↗</a>
+  </div>
+  <div id="standings" hidden></div>
+  <div id="duelHud" hidden>
+    <div class="row">
+      <strong id="aiName"></strong><span id="aiState"></span><span id="duelScore">0 : 0</span>
+    </div>
+    <div class="row"><progress id="aiHpBar" value="1"></progress><strong id="aiHp"></strong></div>
+  </div>
+  <aside>加载中</aside>
+  <div id="fps" hidden>-- FPS</div>
+  <details id="fx">
+    <summary>射击特效</summary>
+    <section></section>
+  </details>
+  <div id="msg">请使用支持 WebGL 2 的浏览器</div>
+  <div id="aim">＋</div>
+  <div id="magazine" hidden>
+    <div></div>
+    <span id="heroShield" hidden></span>
+    <span id="heroHealth"></span>
+    <span id="lights"><i id="exLight"></i><i id="subLight"></i><i id="kitLight"></i></span>
+  </div>
+  <div id="score">
+    <span id="speed"></span>　命中 <strong id="hits">0</strong><span id="ammo"></span>
+    <div id="vitals">
+      HP <progress id="hpBar" value="1"></progress><strong id="hp">1000 / 1000</strong
+      ><strong id="medkit"></strong><strong id="ex"></strong>
+    </div>
+    <div id="damage"></div>
+    <div id="status"></div>
+  </div>
+  <div id="feedback"></div>
+  <div id="entrance">
+    <div><small>STRIKER　/　出击</small><b></b></div>
+    <span>空格　跳过</span>
+  </div>
+  <div id="result" role="status">
+    <div class="headline"><b></b><strong></strong></div>
+    <section id="scoreboard">
+      <h2>本局战绩 <span>◆ 胜方</span></h2>
+      <table aria-label="全员战绩">
+        <thead>
+          <tr>
+            <th>角色</th>
+            <th>击败</th>
+            <th>伤害</th>
+            <th>胜场</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+    <p hidden>点击开始下一盘　›</p>
+  </div>
+  <div id="pauseHint"><kbd>ESC</kbd>暂停</div>
+  <div id="watchHint">观战中　鼠标旋转 · 滚轮缩放</div>
+  <footer>
+    <kbd>WASD</kbd>移动　<kbd>Ctrl</kbd>切换疾跑　<kbd>R</kbd>换弹　<kbd>左键</kbd>点射 /
+    连射　<kbd>右键</kbd>按住瞄准，站定放大　<kbd>T</kbd><span id="assistHint">辅助关</span>　<label
+      id="skillHint"
+      >按住 <kbd>Q</kbd> 瞄准 EX · 左键释放 / <kbd>右键</kbd
+      ><span id="exAssistHint">释放</span></label
+    >　<label id="stanceHint">按住 <kbd>Shift</kbd> 蹲下</label>　<kbd>滚轮</kbd>缩放
+  </footer>
+  <script type="module" src="lobby.js"></script>
+</html>

@@ -1,0 +1,754 @@
+#setup,
+#restartDungeon,
+#lobby button {
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+}
+#setup,
+#restartDungeon,
+#lobby #proceed {
+  color: #102a44;
+  background: #74ecff;
+  padding: 8px 14px;
+  border-radius: 5px;
+}
+#lobby {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 0;
+  color: #edfaff;
+  background: #102640;
+  overflow: auto;
+  --accent: #69ebff;
+  --ink: #102943;
+}
+#lobby[open] {
+  display: flex;
+}
+#lobby::before {
+  content: '';
+  position: fixed;
+  inset: -22px;
+  background:
+    linear-gradient(120deg, #093050bb, #081d39ed),
+    var(--scene) center/cover;
+  filter: blur(10px);
+  pointer-events: none;
+}
+#lobby section {
+  position: relative;
+  box-sizing: border-box;
+  margin: auto;
+  width: min(1120px, 100%, 170vh);
+  padding: clamp(15px, 2vw, 30px);
+  border: 1px solid #7bcbff42;
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  background: linear-gradient(115deg, #163755fa, #0c213afc);
+  box-shadow: 0 24px 80px #00102680;
+}
+#lobby .heading,
+#lobby .actions,
+#lobby h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+#lobby h1 {
+  margin: 0;
+  font-size: clamp(22px, 3vh, 32px);
+  letter-spacing: 2px;
+  font-style: italic;
+}
+#lobby h1:before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  background: var(--accent);
+  transform: skew(-18deg);
+  margin: 0 12px -2px 4px;
+}
+#steps {
+  color: #9ad8f5;
+  font-size: 13px;
+  font-weight: 600;
+}
+#lobby .account {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  justify-content: flex-end;
+  font-size: 13px;
+}
+#lobby .account a,
+#lobby .account button {
+  background: transparent;
+  text-decoration: none;
+  color: var(--accent);
+  padding: 4px 0;
+}
+#lobby .account :hover {
+  text-decoration: underline;
+}
+@media (max-width: 960px) {
+  #lobby .heading:has(.account) #steps {
+    display: none;
+  }
+  #lobby .heading h1 {
+    flex-shrink: 0;
+  }
+}
+#lobby .columns {
+  display: grid;
+  grid-template-columns: 2.15fr 1fr;
+  gap: clamp(14px, 2vw, 30px);
+}
+#lobby h2 {
+  height: 30px;
+  margin: clamp(6px, 1.6vh, 18px) 0 7px;
+  font-size: 15px;
+  color: #c5eaff;
+}
+#choices,
+#panel {
+  display: grid;
+  gap: clamp(6px, 1vh, 12px);
+}
+#choices {
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: clamp(90px, 17vh, 152px);
+}
+#lobby button {
+  border-radius: 7px;
+  background: #234362;
+  position: relative;
+  overflow: hidden;
+  transition:
+    background 0.14s,
+    box-shadow 0.14s;
+}
+#lobby button:hover:not(:disabled),
+#lobby button:focus-visible {
+  background-color: #345d80;
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+#lobby button[aria-pressed='true'] {
+  background-color: #165674;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  color: white;
+}
+#choices button {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 10px 13px;
+  isolation: isolate;
+  text-shadow: 0 1px 4px #061631;
+}
+#choices button img,
+#choices button:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+
+#choices button[aria-pressed='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+#choices button:before {
+  content: '';
+  background: linear-gradient(transparent 45%, #09192beb);
+  z-index: -1;
+}
+#choices button[aria-pressed='true']:after {
+  content: '✓';
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding: 2px 8px 4px 9px;
+  color: var(--ink);
+  background: var(--accent);
+  border-bottom-left-radius: 9px;
+  text-shadow: none;
+}
+#lobby #choices .shuffle {
+  background:
+    repeating-linear-gradient(120deg, #3a6985 0 1px, transparent 1px 13px),
+    linear-gradient(130deg, #297193, #17334f);
+}
+#choices button.shuffle:before {
+  content: '?';
+  font: italic 900 52px Arial;
+  color: #aff7ff;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+#panel {
+  grid-auto-rows: minmax(0, 1fr);
+  height: calc(3 * clamp(90px, 17vh, 152px) + 2 * clamp(6px, 1vh, 12px));
+}
+#panel button {
+  padding: 0 6px 0 70px;
+  line-height: 1.1;
+  text-align: left;
+  font-size: 15px;
+}
+#panel button[data-tag]:before {
+  content: attr(data-tag);
+  font: italic 900 18px Arial;
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 60px;
+  display: grid;
+  place-items: center;
+  background: #0d243862;
+}
+#lobby:not(.casting) #choices button:disabled {
+  opacity: 0.45;
+}
+#panel em {
+  display: block;
+  font:
+    12px 'Microsoft YaHei',
+    sans-serif;
+  color: #bcdaef;
+  margin-top: 2px;
+}
+#lobby .actions {
+  border-top: 1px solid #92d5ff33;
+  margin-top: clamp(10px, 2.4vh, 26px);
+  padding-top: clamp(10px, 2vh, 22px);
+}
+#lobby #proceed,
+#lobby #previous {
+  font-size: 15px;
+  padding: 11px 24px;
+}
+#dungeonConsole {
+  color: #85edff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#dungeonConsole:hover {
+  text-decoration: underline;
+}
+#selection {
+  margin-right: auto;
+  color: #b4d8f0;
+}
+#panel select,
+#choicesTitle select,
+#panelTitle select {
+  background: #254968;
+  color: white;
+  border: 1px solid #6d96b2;
+  border-radius: 4px;
+  padding: 4px;
+}
+#lobby button:disabled {
+  cursor: default;
+}
+@media (max-width: 800px) {
+  #lobby {
+    padding: 8px;
+  }
+  #lobby .columns {
+    grid-template-columns: 1fr;
+  }
+  #lobby section {
+    width: 100%;
+  }
+  #panel {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 58px;
+    height: auto;
+  }
+
+  #panel button[data-tag]:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  #steps,
+  #panel em {
+    display: none;
+  }
+  #choices {
+    grid-auto-rows: clamp(78px, 17vw, 125px);
+  }
+
+  #lobby #panel button[data-tag] {
+    padding-left: 8px;
+    font-size: 13px;
+    text-align: center;
+  }
+  #panel button[data-tag]:before {
+    display: none;
+  }
+  #lobby #choices button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  #lobby .actions {
+    flex-wrap: wrap;
+  }
+  #selection {
+    width: 100%;
+    order: -1;
+  }
+}
+
+#stages,
+#rivals {
+  display: none;
+}
+#lobby.casting {
+  padding: clamp(8px, 1.8vh, 22px);
+}
+#lobby.casting section {
+  width: min(100%, 1560px, 208vh);
+  padding: clamp(12px, 2vh, 24px);
+  background: linear-gradient(112deg, #102e4b, #0c2037 50%, #352338);
+  border-top: 0;
+  box-shadow: 0 18px 70px #02112580;
+}
+#lobby.casting section::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, #69ebff 50%, #ff8394 50%);
+}
+#lobby.casting .columns {
+  --board-height: clamp(415px, min(100dvh - 186px, 64vw), 960px);
+  --tile-gap: clamp(4px, 0.8vh, 10px);
+  --tile-size: calc((var(--board-height) - 4 * var(--tile-gap)) / 5);
+  --rail: calc(var(--tile-size) + 14px);
+  --gap: clamp(6px, 1.2vw, 18px);
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: var(--rail) repeat(2, minmax(0, 1fr)) var(--rail);
+  grid-template-rows: auto auto minmax(305px, 1fr);
+  gap: 8px var(--gap);
+  height: var(--board-height);
+}
+#lobby.casting .columns > div:has(> h2) {
+  display: contents;
+}
+#lobby.casting .red,
+#rivals,
+#lobby.casting #panelTitle {
+  --accent: #ffa0a9;
+}
+#lobby.casting h2 {
+  grid-row: 1;
+  grid-column: 2;
+  justify-content: start;
+  font-size: 18px;
+  color: var(--accent);
+  margin: 0;
+  white-space: nowrap;
+}
+#lobby.casting #panelTitle {
+  grid-column: 3;
+  justify-content: end;
+}
+#lobby.casting h2::after {
+  content: 'ALLY';
+  font: bold italic 12px Arial;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+#lobby.casting #panelTitle::after {
+  content: 'ENEMY';
+  order: -1;
+}
+#lobby.casting #panelTitle button {
+  font-size: 12px;
+  padding: 5px 9px;
+  background: #ffffff16;
+  order: -3;
+  margin-right: auto;
+}
+#lobby.casting #panelTitle select {
+  order: -2;
+}
+#lobby.casting #choices,
+#lobby.casting #rivals {
+  grid-column: 1;
+  grid-row: 1/-1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: var(--tile-size);
+  align-content: start;
+  min-height: 0;
+  overflow: hidden auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) #ffffff12;
+  padding-right: 4px;
+  gap: var(--tile-gap);
+}
+#lobby.casting #rivals {
+  grid-column: 4;
+}
+#lobby.casting :is(#choices, #rivals) button {
+  box-sizing: border-box;
+  width: min(100%, var(--tile-size));
+  aspect-ratio: 1;
+  place-self: center;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: end;
+  justify-content: start;
+  isolation: isolate;
+  background: linear-gradient(130deg, #aac5d6, #587799);
+  padding: 3px 7px;
+  color: white;
+  text-shadow: 0 1px 4px #091932;
+  border-radius: 6px;
+  outline: 0;
+  font-size: clamp(12px, 1.6vh, 16px);
+}
+#lobby.casting #rivals button {
+  background: linear-gradient(130deg, #f0bec0, #896579);
+  justify-content: end;
+}
+#lobby.casting :is(#choices, #rivals) img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 3px;
+  object-fit: contain;
+  object-position: center;
+  z-index: -2;
+}
+#lobby.casting :is(#choices, #rivals) button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 70%, #0d1839d9);
+}
+#lobby.casting :is(#choices, #rivals) button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border-radius: inherit;
+  background: none;
+  box-shadow: inset 0 0 0 1px #ffffff40;
+}
+#lobby.casting
+  :is(#choices, #rivals)
+  button:is(:hover, :focus-visible, [aria-pressed='true'])::after {
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+#lobby.casting :is(#choices, #rivals) button[aria-pressed='true'] {
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+#lobby.casting :is(#choices, #rivals) button.confirmed::after {
+  content: '✓';
+  font: bold 16px Arial;
+  text-align: right;
+  color: var(--ink);
+  padding: 3px 5px;
+  text-shadow: none;
+  background: linear-gradient(45deg, transparent calc(100% - 24px), var(--accent) 0);
+}
+#lobby.casting #panel,
+#lobby.casting #stages {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto;
+  grid-column: 2/4;
+  grid-row: 2;
+  gap: var(--gap);
+  height: auto;
+}
+#lobby.casting #panel > div {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-content: start;
+}
+#lobby.casting #panel button {
+  display: grid;
+  grid-template-columns: min(45%, 76px) 1fr;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  height: 42px;
+  min-width: 0;
+  padding: 0 0 2px;
+  font-size: 12px;
+  flex: 1 0 29%;
+  text-align: center;
+  background: #ffffff10;
+  color: #c5d9ed;
+  white-space: nowrap;
+}
+#lobby.casting #panel button img,
+#lobby.casting #panel button[data-placeholder]::before {
+  grid-row: 1/3;
+  width: 100%;
+  height: 40px;
+  object-fit: cover;
+  object-position: center 50%;
+  background: color-mix(in srgb, var(--accent) 23%, #17314c);
+}
+#lobby.casting #panel button[data-placeholder]::before {
+  content: attr(data-placeholder);
+  display: grid;
+  place-items: center;
+  font: italic 900 23px Arial;
+  color: var(--accent);
+}
+#lobby.casting #panel small {
+  font: inherit;
+  font-size: 0.9em;
+  letter-spacing: 0;
+  color: inherit;
+  align-self: end;
+}
+#lobby.casting #panel strong {
+  align-self: start;
+  color: white;
+}
+#lobby.casting .columns:has(#panel button:nth-child(4)) {
+  height: auto;
+  min-height: var(--board-height);
+}
+#lobby.casting .columns:has(#panel button:nth-child(4)) :is(#choices, #rivals) {
+  max-height: var(--board-height);
+}
+#lobby.casting #panel button[aria-pressed='true'] {
+  color: var(--accent);
+  background: #0a1c32aa;
+  box-shadow: inset 0 -2px var(--accent);
+}
+#lobby.casting #stages {
+  grid-row: 3;
+  gap: 0;
+  position: relative;
+  isolation: isolate;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--scene) center/cover;
+}
+#stages::after {
+  content: 'VS';
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%) skew(-12deg);
+  font: italic 900 clamp(18px, 3vh, 34px) Arial;
+  padding: 8px 10px;
+  background: #122039eb;
+  color: #fff;
+  border: 1px solid #ffffff75;
+  border-radius: 6px;
+}
+#stages .stage {
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(#124577ba, #52c5ff65 56%, #092342f7);
+  border-right: 1px solid #ffffffab;
+  backdrop-filter: blur(4px);
+}
+#stages .red {
+  background: linear-gradient(#73354abf, #ffa2906e 56%, #331831fa);
+  border: 0;
+}
+.platform {
+  position: absolute;
+  bottom: 21%;
+  left: 17%;
+  width: 66%;
+  height: 10%;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: #0d203855;
+  box-shadow:
+    0 0 16px var(--accent),
+    inset 0 0 14px #ffffff66;
+}
+.actor {
+  position: absolute;
+  inset: 0 0 21%;
+}
+.actor canvas {
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+.actor::after,
+.placeholder {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  content: attr(data-state);
+  white-space: nowrap;
+}
+.placeholder {
+  top: 37%;
+  font: italic 900 clamp(70px, 16vh, 170px) Arial;
+  opacity: 0.8;
+  text-shadow: 0 4px 22px #15334d66;
+}
+.caption {
+  position: absolute;
+  bottom: 12%;
+  width: 100%;
+  text-shadow: 0 2px 5px #00182c;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px;
+  flex-direction: row-reverse;
+}
+.caption strong {
+  font-size: clamp(18px, 3.6vh, 36px);
+  font-style: italic;
+}
+.caption small {
+  font: bold 12px Arial;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+.pickActions {
+  position: absolute;
+  bottom: 2%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+#lobby .pickActions button {
+  background: #14243fc9;
+  font-size: 13px;
+  padding: 6px clamp(8px, 1.2vw, 18px);
+}
+#lobby .pickActions .confirm {
+  background: var(--accent);
+  color: var(--ink);
+}
+#lobby.casting .actions {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+@media (max-width: 800px) {
+  #lobby.casting .columns {
+    --board-height: 415px;
+  }
+  #lobby.casting h2::after,
+  #lobby.casting #panelTitle::after,
+  .caption small {
+    display: none;
+  }
+  #lobby.casting #panel button {
+    font-size: 11px;
+    flex-basis: 45%;
+  }
+  #lobby.casting h2 {
+    font-size: 15px;
+    gap: 4px;
+  }
+  .pickActions {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  #lobby .pickActions button {
+    font-size: 11px;
+    padding: 5px;
+  }
+}
+@media (max-width: 620px) {
+  #lobby.casting .columns:has(#panel button:nth-child(4)) {
+    min-height: 0;
+  }
+  #lobby.casting section {
+    padding: 10px;
+  }
+  #lobby.casting .columns {
+    --tile-gap: 4px;
+    --tile-size: clamp(58px, min(19vw, 8vh), 86px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto minmax(300px, 1fr) auto;
+    height: auto;
+    gap: 7px;
+  }
+  #lobby.casting #choicesTitle {
+    grid-column: 1;
+  }
+  #lobby.casting #panelTitle {
+    grid-column: 2;
+    flex-wrap: wrap;
+    height: auto;
+  }
+  #lobby.casting #panel,
+  #lobby.casting #stages {
+    grid-column: 1/-1;
+  }
+  #lobby.casting #choices,
+  #lobby.casting #rivals {
+    grid-row: 4;
+    grid-column: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: calc(3 * var(--tile-size) + 2 * var(--tile-gap));
+  }
+  #lobby.casting #rivals {
+    grid-column: 2;
+  }
+  #lobby.casting :is(#choices, #rivals) button {
+    font-size: 10px;
+    padding: 2px;
+  }
+  #lobby.casting #stages {
+    min-height: 340px;
+  }
+  .actor {
+    bottom: 26%;
+  }
+  .platform {
+    bottom: 26%;
+  }
+  .caption {
+    bottom: 17%;
+    font-size: 14px;
+  }
+  .caption strong {
+    font-size: 20px;
+  }
+  #lobby.casting #panel button {
+    grid-template-columns: min(40%, 62px) 1fr;
+    flex-basis: 46%;
+    font-size: 10px;
+  }
+  #lobby.casting #selection {
+    display: none;
+  }
+}
