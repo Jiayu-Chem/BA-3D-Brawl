@@ -102,14 +102,19 @@ export function buildRoof(scene) {
     [6, 7, 1.3, 1.3],
     [0, -8, 2.7, 1.1],
   ]
+  const height = 1
+  const mid = height / 2
+  const rim = 0.09
+  const bodyHeight = height - 0.02
+  const strapHeight = height - 2 * rim
   for (const [x, z, w, d] of obstacles) {
     box(x - 0.14, 0.003, z - 0.12, w + 0.22, 0.004, d + 0.19, 0x55687f)
-    box(x, 0.38, z, w, 0.74, d, w > 2 ? 0x2378a6 : orange)
-    for (const y of [0.07, 0.71]) box(x, y, z, w + 0.04, 0.09, d + 0.04, steel)
+    box(x, bodyHeight / 2, z, w, bodyHeight, d, w > 2 ? 0x2378a6 : orange)
+    for (const y of [rim / 2, height - rim / 2]) box(x, y, z, w + 0.04, rim, d + 0.04, steel)
     for (const s of [-1, 1]) {
-      box(x + s * w * 0.37, 0.4, z, 0.075, 0.75, d + 0.06, white)
-      box(x, 0.4, z + s * d * 0.37, w + 0.06, 0.75, 0.075, white)
-      box(x, 0.42, z + s * d * 0.51, w * 0.35, 0.13, 0.04, steel)
+      box(x + s * w * 0.37, mid, z, 0.075, strapHeight, d + 0.06, white)
+      box(x, mid, z + s * d * 0.37, w + 0.06, strapHeight, 0.075, white)
+      box(x, mid + 0.04, z + s * d * 0.51, w * 0.35, 0.13, 0.04, steel)
     }
   }
   const batch = new T.InstancedMesh(new T.BoxGeometry(), new T.MeshLambertMaterial(), blocks.length)
@@ -118,5 +123,5 @@ export function buildRoof(scene) {
     batch.setColorAt(i, new T.Color(c))
   })
   scene.add(batch)
-  return obstacles
+  return obstacles.map(([x, z, w, d]) => [x, z, w, d, height])
 }

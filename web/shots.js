@@ -105,10 +105,10 @@ export function range(scene, obstacles, student, arena, player, rules, options =
       })
       .catch(() => console.warn('破甲特效不可用，使用当前命中特效'))
   }
-  const solids = obstacles.map(([x, z, w, d]) =>
+  const solids = obstacles.map(([x, z, w, d, height]) =>
     new T.Box3().setFromCenterAndSize(
-      new T.Vector3(x, 0.38, z),
-      new T.Vector3(w + 0.06, 0.78, d + 0.06),
+      new T.Vector3(x, height / 2, z),
+      new T.Vector3(w + 0.06, height, d + 0.06),
     ),
   )
   const damageText = document.querySelector('#damage')
