@@ -240,6 +240,7 @@ export async function createOpponent({
   anchor = null,
   friendly = false,
   side = '',
+  seat = '',
 }) {
   const tuning = { ...AI_TUNING, ...aiSettings }
   const map = arena ?? obstacles
@@ -336,7 +337,7 @@ export async function createOpponent({
     sets[mode] = combatActions(T, mixer, gltf, aiConfig, rules, mode, namesForForm)
   }
   let actions = sets[form].actions
-  const maxHp = Math.max(1, Math.round(aiConfig.hp * tuning.hpScale))
+  const maxHp = seat ? aiConfig.hp : Math.max(1, Math.round(aiConfig.hp * tuning.hpScale))
   const fighter = createPlayer({ ...aiConfig, hp: maxHp }, rules)
   const spawn =
     initialPosition?.toArray() ??
@@ -456,7 +457,7 @@ export async function createOpponent({
                   ? form
                   : ''
     nameplate.draw(
-      side ? side + ' · ' + displayName.split(' ')[0] : displayName,
+      seat ? seat + ' · ' + displayName.split(' ')[0] : side ? side + ' · ' + displayName.split(' ')[0] : displayName,
       fighter.hp,
       fighter.maxHp,
       (fighter.healing || healFlash) && fighter.hp && !skill ? '治疗' : badge,
@@ -512,8 +513,9 @@ export async function createOpponent({
 
   function getHitbox() {
     const p = group.position
-    const r = rules.opponentHitboxRadius ?? 0.34
-    const h = kneel ? (rules.opponentHeightKneel ?? 1.05) : (rules.opponentHeightStand ?? 1.45)
+    const r = seat ? rules.playerHitboxRadius ?? 0.3 : rules.opponentHitboxRadius ?? 0.34
+    const h = seat ? (kneel ? rules.playerHeightKneel ?? 1 : rules.playerHeightStand ?? 1.4)
+      : kneel ? (rules.opponentHeightKneel ?? 1.05) : (rules.opponentHeightStand ?? 1.45)
     hitbox.min.set(p.x - r, p.y, p.z - r)
     hitbox.max.set(p.x + r, p.y + h, p.z + r)
     return hitbox
@@ -1279,8 +1281,43 @@ export async function createOpponent({
 
   reset()
 
+  let remoteShield, destination
   return {
     isOpponent: true,
+    // Replicas use the same rig and hitboxes, without running AI decisions.
+    pose() {
+      return [active, actions[active]?.time ?? 0, form, kneel, skill, guard, remoteShield ?? aiConfig.shieldReduction]
+    },
+    follow(position, yaw, pose, snap) {
+      const [motion, time, style, low, casting, blocking, reduction] = pose
+      const nextForm = battle && style === '01' ? '01' : '02'
+      if (!Object.hasOwn(sets[nextForm].actions, motion)) return
+      if (nextForm !== form || active !== motion) {
+        form = nextForm
+        actions = sets[form].actions
+        mixer.stopAllAction()
+        active = null
+        change(motion, 0)
+      }
+      kneel = !!low
+      skill = !!casting
+      guard = !!blocking && shield()
+      remoteShield = reduction === aiConfig.shiftShieldReduction ? reduction : aiConfig.shieldReduction
+      reloading = motion.endsWith('_Reload')
+      const action = actions[motion]
+      action.paused = false
+      action.time = time
+      destination = new T.Vector3(...position)
+      if (snap || group.position.distanceToSquared(destination) > 4) group.position.copy(destination)
+      group.rotation.y = yaw
+      refreshNameplate()
+      mixer.update(0)
+    },
+    interpolate(dt) {
+      if (destination) group.position.lerp(destination, 1 - Math.exp(-32 * dt))
+      mixer.update(dt)
+      shieldBubble.update(fighter, dt, kneel)
+    },
     death() {
       skill = guard = false
       state = '已击败'
@@ -1303,13 +1340,13 @@ export async function createOpponent({
       return kneel
     },
     get defenseBonus() {
-      return buffTime > 0 ? aiConfig.dashDefense / 100 : 0
+      return (seat ? fighter.buffTime : buffTime) > 0 ? aiConfig.dashDefense / 100 : 0
     },
     get shieldYaw() {
       return guard ? group.rotation.y : null
     },
     get shieldReduction() {
-      return buffTime > 0 ? aiConfig.dashShieldReduction : aiConfig.shieldReduction
+      return (seat ? fighter.buffTime : buffTime) > 0 ? aiConfig.dashShieldReduction : remoteShield ?? aiConfig.shieldReduction
     },
     rest(dt) {
       if (skill || plan || switching || reloading || state !== '待机') {
@@ -1340,7 +1377,7 @@ export async function createOpponent({
     model,
     name: displayName,
     config: aiConfig,
-    exDamageScale: tuning.exDamageScale,
+    exDamageScale: seat ? 1 : tuning.exDamageScale,
     group,
     unit: fighter,
     get state() {

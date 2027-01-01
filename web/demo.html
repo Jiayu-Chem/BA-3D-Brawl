@@ -827,10 +827,12 @@
     }
   </script>
   <link rel="stylesheet" href="lobby.css" />
+  <link rel="stylesheet" href="lan.css" />
   <dialog id="lobby" aria-labelledby="lobbyTitle">
     <section>
       <div class="heading">
         <h1 id="lobbyTitle"></h1>
+        <button id="lanOpen" hidden>局域网联机　↗</button>
         <div id="steps">01　场景与模式　／　02　角色编成</div>
       </div>
       <div class="columns">
@@ -852,6 +854,26 @@
         <button id="proceed"></button>
       </div>
     </section>
+  </dialog>
+  <dialog id="lan" aria-labelledby="lanTitle">
+    <div class="lanTop"><h2 id="lanTitle">局域网联机</h2><button id="lanBack">返回单机</button></div>
+    <div id="lanConnect">
+      <label>房主 · 选择本机网卡<select id="lanBind"></select></label>
+      <button id="lanCreate">创建房间</button>
+      <label>队员 · 粘贴房主分享的邀请<input id="lanInvite" placeholder="100.x.x.x:8766/邀请码" autocomplete="off" spellcheck="false" /></label>
+      <button id="lanJoin">加入房间</button>
+    </div>
+    <div id="lanRoom" hidden>
+      <div class="lanTop" id="lanShare"><input id="lanAddress" readonly aria-label="房间邀请"/><button id="lanCopy">复制邀请</button></div>
+      <div class="lanOptions">
+        <label>作战模式<select id="lanMode"></select></label>
+        <label>场景<select id="lanMap"></select></label>
+        <label>我的角色<select id="lanModel"></select></label>
+      </div>
+      <div id="lanSeats"></div>
+      <div class="lanTop"><span id="lanSummary"></span><button id="lanAction"></button></div>
+    </div>
+    <p id="lanStatus" role="status"></p>
   </dialog>
   <header><small>ROOFTOP　/　01</small><b></b>　<label id="mapName">天台训练场</label></header>
   <div id="roster">

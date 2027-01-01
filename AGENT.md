@@ -5,7 +5,7 @@
 ## 接手时先做什么
 
 1. 执行 `git status -sb` 和 `git diff -- training-settings.json`。控制台会直接改写受版本管理的配置。保留用户已有的调整，先区分本次任务涉及的文件。
-2. 在 PowerShell 运行 `.\demo.cmd`。若要自己控制浏览器，改用 `.\server.exe`，打开它打印的地址。服务只监听 127.0.0.1，优先用 8765，端口占用时会换端口。并行运行多个版本时，确认浏览器连接的是本次启动的服务。
+2. 在 PowerShell 运行 `.\demo.cmd`。若要自己控制浏览器，改用 `.\server.exe`，打开它打印的地址。资源服务只监听 127.0.0.1，优先用 8765，端口占用时会换端口。联机房间另在房主选定的 IPv4 上监听 TCP 8766。并行运行多个版本时，确认浏览器连接的是本次启动的服务。
 3. 用支持 WebGL 2 的新版 Edge 或 Chrome 测试。直接打开 HTML 会绕过资源路由和配置接口。前端使用原生 ES 模块和 Three.js r180，无需 npm 安装或打包。改动前端后强制刷新，查看控制台和网络请求。
 
 以下路径都接在实际服务地址后面。
@@ -27,6 +27,7 @@
 | --- | --- |
 | 大厅、立绘、编队、随机对局 | `lobby.js`、`lobby.css`、`preview.js`、`match.mjs` 的 `faces` 和 `drawRound()` |
 | 输入、相机、HUD、对局生命周期 | `demo.js` 的 `start()`、`update()`、`reset()`、`finishRound()`、`nextRound()`，结算动画见 `victory.js` |
+| 局域网联机 | `lan.js` 管理邀请和编队，`battle-net.js` 同步席位、动作、弹道和结算，房主通过 `demo.js` 驱动战斗，根目录 `lan.cs` 处理连接 |
 | 武器、伤害、技能、动作 | `combat.js` 处理角色与战斗规则，`shots.js` 处理弹道、散布和场景碰撞。改动后分别检查玩家和 AI 的调用路径 |
 | AI 行为、掩体、出生点 | `ai.js` 的 `createOpponent()`、`pickSpawn()`，寻路见 `navigation.js` |
 | 副本编成与波次 | `dungeon.mjs` 定义关卡、数值倍率和状态转换，`demo.js` 的 `enterWave()` 处理实际入场 |
@@ -56,12 +57,12 @@
 - 修改 `server.cs` 后先关闭本包正在运行的服务，在仓库根目录用 PowerShell 编译。验证新程序能启动后将源码和可执行文件一起提交。
 
 ```powershell
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /r:System.Web.Extensions.dll /out:server.exe server.cs
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /optimize+ /r:System.Web.Extensions.dll /out:server.exe server.cs lan.cs
 ```
 
 ## 交付前检查
 
-独立仓库没有原项目的自动化测试目录。按影响范围选择验证项，并在交付时说明实际测试结果。
+联机回归可使用 `node tests/lan.cjs`，测试依赖见 README。按影响范围选择验证项，并在交付时说明实际测试结果。
 
 - 启动和资源：从大厅进入训练场，确认预览、地图、射击和换弹正常，浏览器没有模块、模型或贴图加载错误。
 - 副本：分别跑单人和双 AI。检查清场、暂停与继续、跨波换弹、Boss 胜负和重开。组队时检查玩家阵亡后队友继续战斗。

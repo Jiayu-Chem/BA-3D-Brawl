@@ -4,9 +4,8 @@ import { load as loadEffect } from './vfx.js'
 import { createLaser } from './laser.js'
 
 // One central pellet and an evenly filled, randomly rotated cone around it.
-export function pelletPattern(axis, count, angle) {
+export function pelletPattern(axis, count, angle, phase = Math.random() * 2 * Math.PI) {
   const rotation = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), axis)
-  const phase = Math.random() * 2 * Math.PI
   const radius = Math.tan(T.MathUtils.degToRad(angle))
   return Array.from({ length: count }, (_, i) => {
     const r = radius * Math.sqrt(i / (count - 1))
@@ -401,6 +400,7 @@ export function range(scene, obstacles, student, arena, player, rules, options =
   function equipLaser(shooter, config, scale = 1) {
     if (!config.laserRadius) return
     shooter.laser = createLaser(scene, arena, config, hostile(shooter, player), (point) => {
+      if (options.replica) return
       const power = Math.round(config.exPower * scale)
       // Test the current horizontal positions. Height and frontal shields don't block a sky strike.
       const inside = (p) => Math.hypot(p.x - point.x, p.z - point.z) <= config.laserRadius
@@ -453,6 +453,7 @@ export function range(scene, obstacles, student, arena, player, rules, options =
           shock.material.opacity = left * 0.95
         },
       })
+      if (options.replica) return
       for (const t of targets) {
         const c = t.disk.position
         const edge = Math.max(0, Math.hypot(point.x - c.x, point.y - c.y) - targetRadius)
@@ -517,6 +518,7 @@ export function range(scene, obstacles, student, arena, player, rules, options =
     const ap = ex && piercing
     return launch(start, dir, {
       shooter: player,
+      pistol: student.battle && gun.name.startsWith('fire_02'),
       maxRange,
       pellets: student.battle && gun.name === 'fire_01' ? student.pellets : undefined,
       pelletAngle: ex ? student.exPelletAngle : student.pelletAngle,
@@ -602,10 +604,12 @@ export function range(scene, obstacles, student, arena, player, rules, options =
     const axis = direction.clone().normalize()
     if (!axis.lengthSq() || (piercing && muzzleDir && muzzleDir.dot(axis) < piercing.minDot))
       return false
+    const phase = pellets ? opts.phase ?? Math.random() * 2 * Math.PI : 0
+    if (!opts.replay) options.onLaunch?.(start, axis, opts, phase)
     if (pellets) {
       const shell = shooter === player ? new Map() : null
       const pellet = { ...opts, power: opts.power / pellets, shell }
-      pelletPattern(axis, pellets, pelletAngle).forEach((dir, index) =>
+      pelletPattern(axis, pellets, pelletAngle, phase).forEach((dir, index) =>
         launchProjectile(start, dir, pellet, index === 0),
       )
     } else launchProjectile(start, axis, opts, true)
@@ -668,11 +672,11 @@ export function range(scene, obstacles, student, arena, player, rules, options =
         glow(p, color, 0.34, 0.26, 2, dir, burst)
         glow(p, color, 0.43, 0.4, 2, dir, ring)
       } else glow(p, color, pellets ? 0.08 : 0.15, 0.16, 2, dir)
-      if (victim && reduction < 1 && (!victim.disk || fromPlayer)) {
+      if (!options.replica && victim && reduction < 1 && (!victim.disk || fromPlayer)) {
         const reduced = power * (1 - reduction)
         if (victim === player)
           player.receive(
-            reduced,
+            reduced * (1 + bonus),
             penetration,
             currentPlayerEx ? rules.exDefenseBonus / 100 : 0,
             shooter,

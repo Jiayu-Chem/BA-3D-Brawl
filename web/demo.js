@@ -35,6 +35,11 @@ import { buildRoof } from './roof.js'
 import { drawRound, maps, modes } from './match.mjs'
 
 import { models, settings, dungeonPlan } from './settings.mjs'
+const online = document.body.classList.contains('online')
+const room = online ? (await import('./lan.js')).room : null
+const multiplayer = online && await import('./battle-net.js')
+let net
+const replica = room && !room.host
 async function readSettings() {
   const response = await fetch('/settings')
   const data = await response.json()
@@ -45,9 +50,10 @@ async function readSettings() {
   return settings(data)
 }
 const effect = setupEffects()
-const config = await readSettings()
+const config = room?.config ?? await readSettings()
 // T changes this session only. Keep the saved config intact for the focus check.
 const rules = { ...config.global }
+if (room) rules.slow = 100
 function updateAssistHint() {
   document.querySelector('#assistHint').textContent = rules.aimAssist ? '辅助开' : '辅助关'
   document.querySelector('#exAssistHint').textContent = rules.aimAssist ? '锁定释放' : '释放'
@@ -55,9 +61,19 @@ function updateAssistHint() {
 updateAssistHint()
 const roster = models.map((model) => skillConfig(model, config[model]))
 const url = new URL(location.href)
+if (room) {
+  url.searchParams.set('student', room.seats[room.index].model)
+  url.searchParams.set('mode', room.mode)
+  url.searchParams.set('party', 'squad')
+}
 export const plan = dungeonPlan(config.dungeon)
 const { waves, spawnLanes } = plan
 let { mapId, botModels } = drawRound(url.searchParams, {}, plan)
+const remoteSeats = room && multiplayer.formation(room, waves)
+if (room) {
+  mapId = room.map
+  botModels = remoteSeats.map((s) => s.model)
+}
 let opponentModel = botModels[0] ?? ''
 const student = roster.find((s) => s.model === url.searchParams.get('student')) ?? roster[0]
 const { dual, battle, barrage } = student
@@ -94,7 +110,10 @@ async function refreshSettings() {
   const saved = await readSettings()
   if (JSON.stringify(saved) !== JSON.stringify(config)) location.reload()
 }
-if (editor) {
+if (room) {
+  editor.hidden = true
+  document.querySelector('#pauseHint').innerHTML = '<kbd>ESC</kbd>全员暂停'
+} else if (editor) {
   window.addEventListener('focus', refreshSettings)
   new BroadcastChannel('training').onmessage = refreshSettings
 }
@@ -508,7 +527,7 @@ function updateHud(blocked = false) {
               ? '空弹匣 · 停下换弹'
               : burstWait > 0 && ammo > 0
                 ? '连射停顿 ' + (Math.ceil(burstWait * 10) / 10).toFixed(1) + 's'
-                : anyEx
+                : anyEx && (!room || exPct < 100)
                   ? 'EX 慢放 · ' + exPct + '% 速度'
                   : ''
   if (ammoText.textContent !== count) ammoText.textContent = count
@@ -588,6 +607,10 @@ const hero = new T.Group()
 const heroShieldBubble = createShieldBubble()
 hero.add(heroShieldBubble.mesh)
 const human = {
+  index: room?.index,
+  peer: room?.self,
+  config: student,
+  pose: () => [active, actions[active]?.time ?? 0, form, human.kneel, skill, human.guard, player.shieldReduction],
   unit: player,
   group: hero,
   name: '玩家',
@@ -741,6 +764,7 @@ function updateEntrance(dt) {
   if (time >= 3.5) finishEntrance()
 }
 function reset(playEntrance = false) {
+  if (room) playEntrance = false
   if (qualityStep) {
     qualityStep = 0
     resize()
@@ -771,10 +795,16 @@ function reset(playEntrance = false) {
   for (const animation of feedback.getAnimations()) animation.cancel()
   feedback.textContent = ''
   player.reset()
+  human.guard = human.kneel = false
   if (watch) player.hp = 0
   roundTime = dungeon ? Infinity : config.ai.roundLimit
   for (const bot of opponents) {
     bot.reset()
+    if (room && bot.peer != null && bot.unit.team === '我方') bot.group.rotation.y = Math.PI
+    if (room && bot.peer != null && !room.peers.has(bot.peer)) {
+      bot.unit.hp = 0
+      bot.group.visible = false
+    }
     bot.target = null
     bot.nextChoice = 0
   }
@@ -873,6 +903,7 @@ function enterWave() {
     .filter((f) => f.unit.hp)
     .map((f) => f.group.position)
   const positions = enemies.map((_, index) => {
+    if (replica) return new T.Vector3()
     const pos = new T.Vector3(
       ...pickSpawn(mapId, arena, obstacles, occupied, config.dungeon.spacing, null, [
         spawnLanes[run.wave][index],
@@ -895,17 +926,19 @@ async function loadFighters(wins = []) {
     const start = new T.Vector3(...spawn)
     const occupied = watch ? [] : [start]
     for (const model of botModels) {
+      const seat = remoteSeats?.[opponents.length]
       const ally = opponents.length < teamSize - 1
       const mob = dungeon && mobs.includes(model)
       const team = ally ? '我方' : '敌方'
       msg.textContent =
-        '加载 AI ' +
+        (seat?.id != null ? '加载队员 ' : '加载 AI ') +
         (opponents.length + 1) +
         ' / ' +
         botModels.length +
         ' · ' +
         (AI_NAMES[model] ?? model)
       const bot = await createOpponent({
+        seat: seat?.id != null ? 'P' + (seat.i + 1) : '',
         model,
         config: mob ? mobConfig(model, config.dungeon) : config[model],
         aiSettings: dungeon ? dungeonAI(config.ai, config.dungeon, squad, ally, model) : config.ai,
@@ -917,7 +950,7 @@ async function loadFighters(wins = []) {
         arena,
         mapId,
         occupied,
-        initialPosition: (dungeon && !ally) || (watch && !opponents.length) ? start : null,
+        initialPosition: replica || (dungeon && !ally) || (watch && !opponents.length) ? start : null,
         anchor: ally
           ? start
           : teamSize && opponents.length >= teamSize
@@ -927,6 +960,10 @@ async function loadFighters(wins = []) {
         side: teamSize ? team : watch ? (opponents.length ? '乙' : '甲') : '',
       })
       if (teamSize) bot.unit.team = team
+      if (seat) {
+        bot.index = seat.i
+        bot.peer = seat.id
+      }
       occupied.push(bot.group.position.clone())
       bot.wins = wins[opponents.length] ?? 0
       opponents.push(bot)
@@ -952,12 +989,90 @@ async function loadFighters(wins = []) {
     duel: !!opponentModel,
     opponents,
     exDamageScale: config.ai.exDamageScale,
+    replica,
+    onLaunch: room ? (...args) => net.launch(...args) : null,
     effect,
   })
   reset(true)
   loading = false
+  if (room) connectBattle()
 }
 
+function checkDeaths() {
+  for (const f of fighters) if (!f.unit.hp && f.group.visible && !deaths.has(f)) knockDown(f)
+}
+
+function connectBattle() {
+  const actors = [human, ...opponents].sort((a, b) => a.index - b.index)
+  const notice = (text) => {
+    feedback.textContent = text
+    feedback.animate([{ opacity: 1 }, { opacity: 0 }], 1800)
+  }
+  net = multiplayer.networkBattle(room, {
+    human, actors, fighters, bullets, rules, deaths: checkDeaths,
+    walkable: ([x, , z]) => walkable(x, z),
+    moving: () => movementHeld() || (skill && dash() && exElapsed < student.dashDuration),
+    face(angle) {
+      goalYaw = yaw = angle - Math.PI
+      renderView()
+    },
+    hit(amount) {
+      const counter = document.querySelector('#hits')
+      counter.textContent = Number(counter.textContent) + 1
+      notice('命中 · ' + amount + ' 伤害')
+    },
+    left(f) {
+      f.unit.hp = 0
+      notice('P' + (f.index + 1) + ' 离开了对局')
+      if (room.peers.size < 2) room.fail('队友已离开，请重新组队。')
+    },
+    wait(count) {
+      if (!locked) return
+      last = performance.now()
+      msg.textContent = count == null ? '' :
+        '等待全员点击继续 · ' + count + ' / ' + room.peers.size
+      if (showingResult()) document.querySelector('#result p').textContent =
+        '等待全员再战　' + count + ' / ' + room.peers.size + '　·　L 离开房间'
+      if (count != null) {
+        keys.clear()
+        held = tap = aiming = false
+        setAim(false)
+      }
+    },
+    reset() {
+      reset()
+      renderView()
+      drawFrame()
+    },
+    clock(data) {
+      if (!data) return { roundTime, run }
+      roundTime = data.roundTime ?? Infinity
+      if (!dungeon) return
+      const changed = run.wave !== data.run.wave
+      if (changed || (!run.remaining && data.run.remaining)) {
+        assistLock = null
+        endEx()
+        bullets.clear()
+        for (const [unit] of casters) unit.support.clear()
+      }
+      if (changed) {
+        for (const enemy of waveBots[run.wave]) {
+          enemy.unit.hp = 0
+          enemy.group.visible = false
+          deaths.delete(enemy)
+        }
+      }
+      run = data.run
+      if (changed) enterWave()
+    },
+    finish({ winners, title, result }) {
+      const won = winners.includes(room.index)
+      duelResult = dungeon || result === 'draw' ? result : won ? 'win' : 'lose'
+      finishRound(winners.map((i) => actors[i]),
+        dungeon || result === 'draw' ? title : won ? '胜利！' : '战败')
+    },
+  })
+}
 function releaseRound() {
   victory.clear()
   victory.dispose()
@@ -1024,7 +1139,10 @@ async function start() {
             ? '点击开始对战（' + student.model + ' vs ' + opponent.name + '）· 鼠标控制视角'
             : '点击进入训练场 · 鼠标控制视角'
   const restartDungeon = document.querySelector('#restartDungeon')
-  if (dungeon) {
+  if (room) {
+    msg.textContent = '点击准备出击 · 等待全员就绪'
+    document.querySelector('#result p').textContent = '全员点击再来一局　·　L 离开房间'
+  } else if (dungeon) {
     restartDungeon.onclick = () => {
       if (locked || loading || showingResult()) return
       reset()
@@ -1033,9 +1151,19 @@ async function start() {
     }
   }
   function pause() {
-    if (showingResult()) return
+    if (showingResult()) {
+      if (net && locked) {
+        locked = false
+        net.focus(false)
+        document.querySelector('#roster').hidden = false
+        document.querySelector('#result p').textContent = '全员点击再来一局　·　L 离开房间'
+        if (document.pointerLockElement === canvas) document.exitPointerLock()
+      }
+      return
+    }
     if (locked) document.body.classList.add('paused')
-    restartDungeon.hidden = !dungeon || !document.body.classList.contains('paused')
+    restartDungeon.hidden = !!room || !dungeon || !document.body.classList.contains('paused')
+    if (locked && !duelResult) net?.focus(false)
     setAim(false)
     locked = held = tap = aiming = false
     fps.hidden = true
@@ -1046,7 +1174,7 @@ async function start() {
     document.querySelector('#roster').hidden = false
     updateHud()
     keys.clear()
-    if (!loading) msg.textContent = '已暂停 · 点击继续'
+    if (!loading) msg.textContent = room ? '全员暂停 · 点击继续' : '已暂停 · 点击继续'
     if (document.pointerLockElement === canvas) document.exitPointerLock()
   }
   document.addEventListener('pointerlockchange', () => {
@@ -1057,6 +1185,7 @@ async function start() {
     document.querySelector('#roster').hidden = true
     msg.textContent = ''
     last = performance.now()
+    if (net) return net.focus(true)
     // Wait for successful capture so a failed request leaves the result available.
     if (showingResult() && victory.ready) {
       nextRound().catch((e) => {
@@ -1086,12 +1215,13 @@ async function start() {
   })
   window.addEventListener('keydown', (e) => {
     if (e.repeat || document.querySelector('#lobby').open) return
-    if (dungeon && showingResult() && e.code === 'KeyL') {
+    if ((dungeon || room) && showingResult() && e.code === 'KeyL') {
       document.querySelector('#setup').click()
       return
     }
     if (!locked) return
     if (e.code === 'Escape') return pause()
+    if (net && !net.running) return
     if (loading || duelResult || deaths.has(human)) return
     if (entrance) {
       if (e.code === 'Space') finishEntrance()
@@ -1102,8 +1232,10 @@ async function start() {
         !movementHeld() &&
         !(skill && dash() && exElapsed < student.dashDuration) &&
         player.useMedkit()
-      )
+      ) {
+        net?.kit()
         updateHud()
+      }
       return
     }
     if (observing() || duelResult) return
@@ -1169,6 +1301,7 @@ async function start() {
     if (
       !loading &&
       locked &&
+      (!net || net.running) &&
       !entrance &&
       !observing() &&
       !duelResult &&
@@ -1233,12 +1366,13 @@ async function start() {
           exLock = null
         }
         player.support?.start(hero.position, exAimYaw + Math.PI, bullets.hasCover)
+        const victim = student.shieldPoints !== undefined ? bullets.aimedUnit(exCamera) : null
+        net?.cast(victim, player.laser?.center, dash(), exAimYaw + Math.PI)
         if (student.shieldPoints !== undefined) {
-          const victim = bullets.aimedUnit(exCamera)
-          protect(player, victim, student)
+          if (!replica) protect(player, victim, student)
           feedback.textContent =
             '护甲 +' +
-            player.armorPoints +
+            (replica ? student.shieldPoints : player.armorPoints) +
             (victim ? ' · 目标防御 −' + student.defenseDown + '%' : ' · 未瞄准目标')
           feedback.animate([{ opacity: 1 }, { opacity: 0 }], 1600)
         }
@@ -1286,7 +1420,11 @@ async function start() {
   mixer?.update(0)
   if (!entrance) renderView()
   renderer.render(scene, camera)
-  renderer.setAnimationLoop(update)
+  renderer.setAnimationLoop(room ? (now) => {
+    if (room.closed) return
+    update(now)
+    net.tick(now)
+  } : update)
 }
 const movementKeys = ['KeyW', 'KeyA', 'KeyS', 'KeyD']
 const movementHeld = () => movementKeys.some((k) => keys.has(k))
@@ -1317,6 +1455,8 @@ function buildStandings() {
     if (teamSize)
       row.firstChild.textContent =
         (f.unit.team === player.team ? '友 · ' : '敌 · ') + row.firstChild.textContent
+    if (f.peer != null) row.firstChild.textContent =
+      'P' + (f.index + 1) + ' · ' + (f === human ? '我' : f.name.split(' ')[0])
     if (f === human || f.unit.team === '我方') row.children[1].style.accentColor = '#75f6ca'
     if (dungeon && f.unit.team !== player.team && !f.config.mob) {
       row.className = 'boss'
@@ -1370,7 +1510,7 @@ function updateStandings() {
       ? f === human
         ? '玩家'
         : f.unit.team === player.team
-          ? 'AI'
+          ? f.peer != null ? '真人' : 'AI'
           : f.config.mob
             ? ''
             : 'BOSS'
@@ -1430,6 +1570,7 @@ function advanceDeaths(dt) {
   }
 }
 function finishRound(winners, title) {
+  net?.end(winners, title, duelResult)
   for (const [unit] of casters) unit.support.clear()
   setAim(false)
   endEx()
@@ -1441,6 +1582,7 @@ function finishRound(winners, title) {
   pendingResult = { winners, title, time: 0 }
 }
 function resultSlot(fighter, index) {
+  if (fighter.peer != null) return 'P' + (fighter.index + 1) + (fighter === human ? ' 我' : '')
   if (fighter === human) return '玩家'
   if (watch) return index ? '乙' : '甲'
   if (dungeon) return '队友 ' + index
@@ -1460,6 +1602,8 @@ function showResult() {
     ...f.unit.stats,
   }))
   victory.show(winners, (!roundTime ? '时间到 · ' : '') + title, config.ai.roundDelay, results)
+  if (room) document.querySelector('#result p').textContent = '全员点击再来一局　·　L 离开房间'
+  if (room && duelResult === 'lose') document.querySelector('#result b').textContent = 'DEFEAT'
   if (dungeon) {
     document.querySelector('#result b').textContent = duelResult === 'win' ? 'CLEAR' : 'FAILED'
     document.querySelector('#result strong').textContent =
@@ -1471,11 +1615,12 @@ function showResult() {
 }
 const planning = { cover: 0, route: 0, alive: null }
 function updateMatch(dt, exDt) {
+  if (replica) return
   roundTime = Math.max(0, roundTime - dt)
   const alive = fighters.filter((f) => f.unit.hp)
   planning.alive = alive
   planning.cover = planning.route = 1
-  for (const f of fighters) if (!f.unit.hp && f.group.visible && !deaths.has(f)) knockDown(f)
+  checkDeaths()
   if (dungeon) {
     const allies = alive.filter((f) => f.unit.team === player.team)
     const event = advanceDungeon(
@@ -1520,7 +1665,7 @@ function updateMatch(dt, exDt) {
       }
     }
     if (run.remaining || event === 'spawn') {
-      for (const f of allies) if (f !== human) f.rest(dt)
+      for (const f of allies) if (f !== human && f.peer == null) f.rest(dt)
       return
     }
   }
@@ -1560,7 +1705,7 @@ function updateMatch(dt, exDt) {
     return
   }
   for (const bot of opponents) {
-    if (!bot.unit.hp) continue
+    if (!bot.unit.hp || bot.peer != null) continue
     const target = chooseTarget(bot, alive, dt)
     const tick = bot.update(
       dt,
@@ -1609,7 +1754,8 @@ function update(now) {
     drawFrame()
     return
   }
-  if (!locked) return
+  if (net && !net.running && !pendingResult) return
+  if (!locked && !(net && pendingResult)) return
   updateFps(elapsedSeconds)
   if (entrance) {
     updateEntrance(realDt)
@@ -1634,6 +1780,15 @@ function update(now) {
   const wantsMove = !!(moveX || moveZ)
   if (skill && exFinished(actions.Exs, student, dash(), step, wantsMove)) endEx()
   const { dt, exDt } = combatStep(realDt, rules, aiming, anyCast())
+  if (net) for (const f of opponents) {
+    if (!f.unit.hp || (!replica && f.peer == null)) continue
+    f.interpolate(dt)
+    if (!replica) f.unit.update(dt)
+    if (f.unit.laser?.placed) f.unit.laser.step(dt * rules.animationSpeed)
+    f.unit.support?.update(exDt * rules.animationSpeed,
+      () => f.group.position.clone().add(new T.Vector3(Math.sin(f.group.rotation.y), 0, Math.cos(f.group.rotation.y))),
+      () => {})
+  }
   const shift = keys.has('ShiftLeft') || keys.has('ShiftRight')
   const kneel = student.canKneel && shift
   if (switching && actions.Switch.time >= actions.Switch.getClip().duration) {
@@ -1667,7 +1822,7 @@ function update(now) {
     return
   }
   cooldown = Math.max(0, cooldown - dt)
-  player.update(dt, wantsMove || (skill && dash() && exElapsed < student.dashDuration))
+  if (!replica) player.update(dt, wantsMove || (skill && dash() && exElapsed < student.dashDuration))
   delay = Math.max(0, delay - dt)
   // Rounding at the one-second boundary can hold the shotgun for an extra frame.
   if (battle && delay < 1e-8) delay = 0
@@ -1835,6 +1990,7 @@ function update(now) {
   if (skill) applyCameraView(exCamera, exTarget, exAimYaw, exAimPitch)
   const playerHeight = kneel ? (rules.playerHeightKneel ?? 1.0) : (rules.playerHeightStand ?? 1.4)
   human.kneel = kneel
+  human.guard = guard
   heroShieldBubble.update(player, dt, kneel)
   const blocked = bullets.update(dt, pos, guard ? hero.rotation.y : null, playerHeight, skill)
   if (opponent) {
@@ -2051,6 +2207,7 @@ function renderView() {
   magazine.style.transform = `translate(${left}px, ${y}px)`
 }
 start().catch((e) => {
+  room?.fail('加载失败 · ' + e.message)
   msg.textContent = dungeon
     ? '副本加载失败 · ' + e.message + ' · 请检查本地素材后刷新重试'
     : '加载失败，请检查 ' + student.model + '.glb 和本地服务'

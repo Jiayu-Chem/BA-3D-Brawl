@@ -306,6 +306,7 @@ function render() {
   $('choicesTitle').textContent = '选择场景'
   $('panelTitle').textContent = casting ? '点击位置更换角色' : '选择模式'
   $('previous').hidden = !casting && !direct
+  $('lanOpen').hidden = casting || !!window.trainingAsset
   $('previous').textContent = casting ? '‹　上一步' : '取消'
   $('proceed').textContent = casting ? '开始作战　›' : '确认并选择角色　›'
   choices.replaceChildren()
@@ -366,6 +367,15 @@ lobby.oncancel = (e) => {
   }
 }
 $('setup').onclick = openLobby
+$('lanOpen').onclick = async () => {
+  if (direct) return location.assign('/demo.html?lan=1')
+  try {
+    const { openRoom } = await import('./lan.js')
+    openRoom(slots.get('student'))
+  } catch {
+    $('selection').textContent = '联机模块不可用，请重新运行新版 demo.cmd'
+  }
+}
 if (direct) configureDungeon((await import('./demo.js')).plan)
 else {
   if (!window.trainingAsset) {
@@ -373,7 +383,7 @@ else {
       const response = await fetch('/settings')
       if (!response.ok) return
       const next = dungeonPlan(settings(await response.json()).dungeon)
-      if (lobby.open && JSON.stringify(next) === JSON.stringify(plan)) return
+      if ($('lan').open || (lobby.open && JSON.stringify(next) === JSON.stringify(plan))) return
       configureDungeon(next)
       if (lobby.open) render()
     }
@@ -383,4 +393,8 @@ else {
   }
   document.title = '作战准备'
   openLobby()
+  if (params.has('lan') && !window.trainingAsset) {
+    history.replaceState(null, '', '/demo.html')
+    $('lanOpen').click()
+  }
 }

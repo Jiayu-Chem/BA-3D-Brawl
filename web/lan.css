@@ -1,0 +1,53 @@
+#lobby #lanOpen, #lan button {
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 10px 16px;
+  border: 1px solid #74eaff88;
+  background: #174869;
+  color: #9bf4ff;
+  border-radius: 6px;
+}
+#lobby #lanOpen { margin-right: auto; margin-left: 12px }
+#lan {
+  --ice: #78ecff;
+  background: linear-gradient(125deg,#173d60,#0c2039 78%);
+  color: #edfaff;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid #7bcbff55;
+  border-top: 4px solid var(--ice);
+  border-radius: 12px;
+  box-shadow: 0 24px 100px #0007;
+  width: min(700px, 82vw);
+}
+#lan::backdrop { background: #051426b8; backdrop-filter: blur(6px) }
+#lan [hidden] { display: none }
+.lanTop { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+#lan h2 { font-style: italic; margin: 0; letter-spacing: 2px }
+#lan h2::before { content: 'LAN / '; color: var(--ice); font-size: 15px }
+#lan button:hover, #lobby #lanOpen:hover { filter: brightness(1.2) }
+#lan :disabled { opacity: .64; cursor: default }
+#lan #lanAction, #lan #lanJoin, #lan #lanCreate { background: var(--ice); color: #102a44 }
+#lan label, #lan p, #lanSummary { font-size: 14px; line-height: 1.65; color: #a5d6ed }
+#lan p { margin: 20px 0 0; min-height: 1.65em }
+#lan :is(input,select) {
+  background: #0b223c; border: 1px solid #81cff455; color: #eefbff;
+  padding: 9px; border-radius: 6px; font: 15px system-ui; height: 42px;
+  display: block; width: 100%; min-width: 0; box-sizing: border-box;
+}
+#lan label { min-width: 0 }
+#lan #lanAddress { flex: 1; color: var(--ice); font-family: Consolas, monospace }
+#lanConnect, .lanOptions, #lanShare { margin-top: 26px }
+#lanConnect, .lanOptions, #lanSeats { display: grid; gap: 16px; align-items: end }
+#lanConnect { grid-template-columns: 1fr auto }
+.lanOptions, #lanSeats { grid-template-columns: repeat(3, minmax(0,1fr)) }
+#lanSeats { margin: 20px 0; gap: 10px }
+#lanSeats div { padding: 14px; border-left: 3px solid #6191ae; background: #081d338a; border-radius: 4px }
+#lanSeats .mine { border-color: var(--ice); background: #14608088 }
+#lanSeats small, #lanSeats b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+#lanSeats small { color: #8cdef3 }
+#lanSeats b { margin-top: 6px }
+@media (max-width: 620px) {
+  .lanOptions, #lanSeats { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #lobby .heading #steps { display: none }
+}

@@ -10,7 +10,7 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Web.Script.Serialization;
 
-class Program {
+partial class Program {
     static string BaseDir;
     static string WebDir;
     static string ModelsDir;
@@ -39,6 +39,9 @@ class Program {
         "demo.js",
         "victory.js",
         "lobby.js",
+        "lan.js",
+        "battle-net.js",
+        "lan.css",
         "preview.js",
         "match.mjs",
         "dungeon.mjs",
@@ -210,7 +213,7 @@ class Program {
         if (contentLength < 0) contentLength = 0;
         if (contentLength > 65536) {
             // Drain enough indicator; Route will reply 413.
-            req.Body = new byte[contentLength];
+            req.Body = new byte[65536];
             return req;
         }
 
@@ -232,6 +235,10 @@ class Program {
 
     static void Route(NetworkStream stream, HttpReq req) {
         string url = req.Path;
+        if (url == "/lan" || url.StartsWith("/lan/host/")) {
+            LocalRoom(stream, req);
+            return;
+        }
         if (url == "/settings") {
             HandleSettings(stream, req);
             return;

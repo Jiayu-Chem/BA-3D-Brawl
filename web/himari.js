@@ -205,6 +205,20 @@ function createSupport(model, clips, config) {
   const tip = model.worldToLocal(nose.getWorldPosition(new T.Vector3()))
   tip.z += 0.36
   return {
+    state() {
+      return model.visible ? [origin.toArray(), target.toArray(), clock, next, age] : null
+    },
+    mirror([base, aim, time, index, retreat]) {
+      origin.fromArray(base)
+      target.fromArray(aim)
+      model.visible = true
+      model.scale.setScalar(1)
+      model.position.copy(origin)
+      clock = time
+      next = index
+      age = retreat
+      pose(time)
+    },
     previewMuzzle(pos, yaw, hasCover, point, casting) {
       const base = casting ? origin : deployment(pos, yaw, hasCover)
       const heading = Math.atan2(point.x - base.x, point.z - base.z)
