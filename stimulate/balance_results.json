@@ -1,0 +1,1671 @@
+{
+  "meta": {
+    "generated_at": "2027-01-01 21:41:48",
+    "settings_file": "training-settings.json",
+    "map": "roof",
+    "pairs": 45,
+    "repeats": 50,
+    "total_matches": 2250,
+    "total_timeouts": 0,
+    "hz": 60,
+    "seed": 20270102,
+    "workers": 4,
+    "laser_dodge_chance_pct": 65.0,
+    "win_rate_std_pct": 10.55,
+    "win_rate_spread_pct": 33.55,
+    "elapsed_s": 46.11
+  },
+  "target_def": 76.0,
+  "armor": 100,
+  "ex_defense_bonus_pct": 100,
+  "duel_window_s": 35.0,
+  "accuracies_pct": [
+    100,
+    80,
+    60,
+    40
+  ],
+  "avg_total_ehp": 5075.5,
+  "arisu_with_dodge_dps": {
+    "100%": 230.1,
+    "80%": 184.1,
+    "60%": 138.1,
+    "40%": 92.0
+  },
+  "order": [
+    "Hina",
+    "Azusa",
+    "Neru (School Uniform)",
+    "Mika",
+    "Arisu (Battle)",
+    "Saori",
+    "Rio (Battle)",
+    "Hoshino (Battle)",
+    "Miyako",
+    "Aru"
+  ],
+  "overall": {
+    "Saori": {
+      "zh": "纱织",
+      "wins": 216,
+      "losses": 234,
+      "draws": 0,
+      "games": 450,
+      "win_rate_pct": 48.0,
+      "avg_duration_s": 31.57
+    },
+    "Azusa": {
+      "zh": "梓",
+      "wins": 284,
+      "losses": 166,
+      "draws": 0,
+      "games": 450,
+      "win_rate_pct": 63.11,
+      "avg_duration_s": 37.75
+    },
+    "Mika": {
+      "zh": "未花",
+      "wins": 250,
+      "losses": 200,
+      "draws": 0,
+      "games": 450,
+      "win_rate_pct": 55.56,
+      "avg_duration_s": 40.73
+    },
+    "Hoshino (Battle)": {
+      "zh": "星野",
+      "wins": 211,
+      "losses": 239,
+      "draws": 0,
+      "games": 450,
+      "win_rate_pct": 46.89,
+      "avg_duration_s": 41.56
+    },
+    "Neru (School Uniform)": {
+      "zh": "尼禄",
+      "wins": 256,
+      "losses": 193,
+      "draws": 1,
+      "games": 450,
+      "win_rate_pct": 56.89,
+      "avg_duration_s": 44.06
+    },
+    "Miyako": {
+      "zh": "宫子",
+      "wins": 153,
+      "losses": 297,
+      "draws": 0,
+      "games": 450,
+      "win_rate_pct": 34.0,
+      "avg_duration_s": 59.66
+    },
+    "Hina": {
+      "zh": "日奈",
+      "wins": 289,
+      "losses": 161,
+      "draws": 0,
+      "games": 450,
+      "win_rate_pct": 64.22,
+      "avg_duration_s": 41.81
+    },
+    "Aru": {
+      "zh": "阿露",
+      "wins": 138,
+      "losses": 310,
+      "draws": 2,
+      "games": 450,
+      "win_rate_pct": 30.67,
+      "avg_duration_s": 25.73
+    },
+    "Rio (Battle)": {
+      "zh": "莉音",
+      "wins": 212,
+      "losses": 237,
+      "draws": 1,
+      "games": 450,
+      "win_rate_pct": 47.11,
+      "avg_duration_s": 36.17
+    },
+    "Arisu (Battle)": {
+      "zh": "爱丽丝",
+      "wins": 239,
+      "losses": 211,
+      "draws": 0,
+      "games": 450,
+      "win_rate_pct": 53.11,
+      "avg_duration_s": 17.99
+    }
+  },
+  "matrix": {
+    "Saori": {
+      "Azusa": {
+        "wins": 17,
+        "losses": 33,
+        "draws": 0,
+        "win_rate_pct": 34.0,
+        "avg_duration_s": 29.41
+      },
+      "Mika": {
+        "wins": 13,
+        "losses": 37,
+        "draws": 0,
+        "win_rate_pct": 26.0,
+        "avg_duration_s": 30.88
+      },
+      "Hoshino (Battle)": {
+        "wins": 29,
+        "losses": 21,
+        "draws": 0,
+        "win_rate_pct": 58.0,
+        "avg_duration_s": 36.42
+      },
+      "Neru (School Uniform)": {
+        "wins": 19,
+        "losses": 31,
+        "draws": 0,
+        "win_rate_pct": 38.0,
+        "avg_duration_s": 39.76
+      },
+      "Miyako": {
+        "wins": 34,
+        "losses": 16,
+        "draws": 0,
+        "win_rate_pct": 68.0,
+        "avg_duration_s": 50.03
+      },
+      "Hina": {
+        "wins": 18,
+        "losses": 32,
+        "draws": 0,
+        "win_rate_pct": 36.0,
+        "avg_duration_s": 34.38
+      },
+      "Aru": {
+        "wins": 40,
+        "losses": 10,
+        "draws": 0,
+        "win_rate_pct": 80.0,
+        "avg_duration_s": 21.24
+      },
+      "Rio (Battle)": {
+        "wins": 28,
+        "losses": 22,
+        "draws": 0,
+        "win_rate_pct": 56.0,
+        "avg_duration_s": 29.09
+      },
+      "Arisu (Battle)": {
+        "wins": 18,
+        "losses": 32,
+        "draws": 0,
+        "win_rate_pct": 36.0,
+        "avg_duration_s": 12.95
+      }
+    },
+    "Azusa": {
+      "Saori": {
+        "wins": 33,
+        "losses": 17,
+        "draws": 0,
+        "win_rate_pct": 66.0,
+        "avg_duration_s": 29.41
+      },
+      "Mika": {
+        "wins": 25,
+        "losses": 25,
+        "draws": 0,
+        "win_rate_pct": 50.0,
+        "avg_duration_s": 37.29
+      },
+      "Hoshino (Battle)": {
+        "wins": 32,
+        "losses": 18,
+        "draws": 0,
+        "win_rate_pct": 64.0,
+        "avg_duration_s": 41.8
+      },
+      "Neru (School Uniform)": {
+        "wins": 30,
+        "losses": 20,
+        "draws": 0,
+        "win_rate_pct": 60.0,
+        "avg_duration_s": 46.56
+      },
+      "Miyako": {
+        "wins": 40,
+        "losses": 10,
+        "draws": 0,
+        "win_rate_pct": 80.0,
+        "avg_duration_s": 63.01
+      },
+      "Hina": {
+        "wins": 23,
+        "losses": 27,
+        "draws": 0,
+        "win_rate_pct": 46.0,
+        "avg_duration_s": 43.78
+      },
+      "Aru": {
+        "wins": 37,
+        "losses": 13,
+        "draws": 0,
+        "win_rate_pct": 74.0,
+        "avg_duration_s": 25.59
+      },
+      "Rio (Battle)": {
+        "wins": 36,
+        "losses": 14,
+        "draws": 0,
+        "win_rate_pct": 72.0,
+        "avg_duration_s": 34.55
+      },
+      "Arisu (Battle)": {
+        "wins": 28,
+        "losses": 22,
+        "draws": 0,
+        "win_rate_pct": 56.0,
+        "avg_duration_s": 17.77
+      }
+    },
+    "Mika": {
+      "Saori": {
+        "wins": 37,
+        "losses": 13,
+        "draws": 0,
+        "win_rate_pct": 74.0,
+        "avg_duration_s": 30.88
+      },
+      "Azusa": {
+        "wins": 25,
+        "losses": 25,
+        "draws": 0,
+        "win_rate_pct": 50.0,
+        "avg_duration_s": 37.29
+      },
+      "Hoshino (Battle)": {
+        "wins": 27,
+        "losses": 23,
+        "draws": 0,
+        "win_rate_pct": 54.0,
+        "avg_duration_s": 44.24
+      },
+      "Neru (School Uniform)": {
+        "wins": 22,
+        "losses": 28,
+        "draws": 0,
+        "win_rate_pct": 44.0,
+        "avg_duration_s": 54.2
+      },
+      "Miyako": {
+        "wins": 41,
+        "losses": 9,
+        "draws": 0,
+        "win_rate_pct": 82.0,
+        "avg_duration_s": 71.1
+      },
+      "Hina": {
+        "wins": 19,
+        "losses": 31,
+        "draws": 0,
+        "win_rate_pct": 38.0,
+        "avg_duration_s": 49.98
+      },
+      "Aru": {
+        "wins": 37,
+        "losses": 13,
+        "draws": 0,
+        "win_rate_pct": 74.0,
+        "avg_duration_s": 26.79
+      },
+      "Rio (Battle)": {
+        "wins": 30,
+        "losses": 20,
+        "draws": 0,
+        "win_rate_pct": 60.0,
+        "avg_duration_s": 39.22
+      },
+      "Arisu (Battle)": {
+        "wins": 12,
+        "losses": 38,
+        "draws": 0,
+        "win_rate_pct": 24.0,
+        "avg_duration_s": 12.9
+      }
+    },
+    "Hoshino (Battle)": {
+      "Saori": {
+        "wins": 21,
+        "losses": 29,
+        "draws": 0,
+        "win_rate_pct": 42.0,
+        "avg_duration_s": 36.42
+      },
+      "Azusa": {
+        "wins": 18,
+        "losses": 32,
+        "draws": 0,
+        "win_rate_pct": 36.0,
+        "avg_duration_s": 41.8
+      },
+      "Mika": {
+        "wins": 23,
+        "losses": 27,
+        "draws": 0,
+        "win_rate_pct": 46.0,
+        "avg_duration_s": 44.24
+      },
+      "Neru (School Uniform)": {
+        "wins": 12,
+        "losses": 38,
+        "draws": 0,
+        "win_rate_pct": 24.0,
+        "avg_duration_s": 51.01
+      },
+      "Miyako": {
+        "wins": 17,
+        "losses": 33,
+        "draws": 0,
+        "win_rate_pct": 34.0,
+        "avg_duration_s": 78.52
+      },
+      "Hina": {
+        "wins": 9,
+        "losses": 41,
+        "draws": 0,
+        "win_rate_pct": 18.0,
+        "avg_duration_s": 41.18
+      },
+      "Aru": {
+        "wins": 45,
+        "losses": 5,
+        "draws": 0,
+        "win_rate_pct": 90.0,
+        "avg_duration_s": 23.85
+      },
+      "Rio (Battle)": {
+        "wins": 23,
+        "losses": 27,
+        "draws": 0,
+        "win_rate_pct": 46.0,
+        "avg_duration_s": 35.28
+      },
+      "Arisu (Battle)": {
+        "wins": 43,
+        "losses": 7,
+        "draws": 0,
+        "win_rate_pct": 86.0,
+        "avg_duration_s": 21.72
+      }
+    },
+    "Neru (School Uniform)": {
+      "Saori": {
+        "wins": 31,
+        "losses": 19,
+        "draws": 0,
+        "win_rate_pct": 62.0,
+        "avg_duration_s": 39.76
+      },
+      "Azusa": {
+        "wins": 20,
+        "losses": 30,
+        "draws": 0,
+        "win_rate_pct": 40.0,
+        "avg_duration_s": 46.56
+      },
+      "Mika": {
+        "wins": 28,
+        "losses": 22,
+        "draws": 0,
+        "win_rate_pct": 56.0,
+        "avg_duration_s": 54.2
+      },
+      "Hoshino (Battle)": {
+        "wins": 38,
+        "losses": 12,
+        "draws": 0,
+        "win_rate_pct": 76.0,
+        "avg_duration_s": 51.01
+      },
+      "Miyako": {
+        "wins": 48,
+        "losses": 2,
+        "draws": 0,
+        "win_rate_pct": 96.0,
+        "avg_duration_s": 73.11
+      },
+      "Hina": {
+        "wins": 20,
+        "losses": 30,
+        "draws": 0,
+        "win_rate_pct": 40.0,
+        "avg_duration_s": 53.47
+      },
+      "Aru": {
+        "wins": 34,
+        "losses": 15,
+        "draws": 1,
+        "win_rate_pct": 68.0,
+        "avg_duration_s": 27.8
+      },
+      "Rio (Battle)": {
+        "wins": 24,
+        "losses": 26,
+        "draws": 0,
+        "win_rate_pct": 48.0,
+        "avg_duration_s": 36.67
+      },
+      "Arisu (Battle)": {
+        "wins": 13,
+        "losses": 37,
+        "draws": 0,
+        "win_rate_pct": 26.0,
+        "avg_duration_s": 13.99
+      }
+    },
+    "Miyako": {
+      "Saori": {
+        "wins": 16,
+        "losses": 34,
+        "draws": 0,
+        "win_rate_pct": 32.0,
+        "avg_duration_s": 50.03
+      },
+      "Azusa": {
+        "wins": 10,
+        "losses": 40,
+        "draws": 0,
+        "win_rate_pct": 20.0,
+        "avg_duration_s": 63.01
+      },
+      "Mika": {
+        "wins": 9,
+        "losses": 41,
+        "draws": 0,
+        "win_rate_pct": 18.0,
+        "avg_duration_s": 71.1
+      },
+      "Hoshino (Battle)": {
+        "wins": 33,
+        "losses": 17,
+        "draws": 0,
+        "win_rate_pct": 66.0,
+        "avg_duration_s": 78.52
+      },
+      "Neru (School Uniform)": {
+        "wins": 2,
+        "losses": 48,
+        "draws": 0,
+        "win_rate_pct": 4.0,
+        "avg_duration_s": 73.11
+      },
+      "Hina": {
+        "wins": 4,
+        "losses": 46,
+        "draws": 0,
+        "win_rate_pct": 8.0,
+        "avg_duration_s": 69.27
+      },
+      "Aru": {
+        "wins": 18,
+        "losses": 32,
+        "draws": 0,
+        "win_rate_pct": 36.0,
+        "avg_duration_s": 39.02
+      },
+      "Rio (Battle)": {
+        "wins": 26,
+        "losses": 24,
+        "draws": 0,
+        "win_rate_pct": 52.0,
+        "avg_duration_s": 62.48
+      },
+      "Arisu (Battle)": {
+        "wins": 35,
+        "losses": 15,
+        "draws": 0,
+        "win_rate_pct": 70.0,
+        "avg_duration_s": 30.39
+      }
+    },
+    "Hina": {
+      "Saori": {
+        "wins": 32,
+        "losses": 18,
+        "draws": 0,
+        "win_rate_pct": 64.0,
+        "avg_duration_s": 34.38
+      },
+      "Azusa": {
+        "wins": 27,
+        "losses": 23,
+        "draws": 0,
+        "win_rate_pct": 54.0,
+        "avg_duration_s": 43.78
+      },
+      "Mika": {
+        "wins": 31,
+        "losses": 19,
+        "draws": 0,
+        "win_rate_pct": 62.0,
+        "avg_duration_s": 49.98
+      },
+      "Hoshino (Battle)": {
+        "wins": 41,
+        "losses": 9,
+        "draws": 0,
+        "win_rate_pct": 82.0,
+        "avg_duration_s": 41.18
+      },
+      "Neru (School Uniform)": {
+        "wins": 30,
+        "losses": 20,
+        "draws": 0,
+        "win_rate_pct": 60.0,
+        "avg_duration_s": 53.47
+      },
+      "Miyako": {
+        "wins": 46,
+        "losses": 4,
+        "draws": 0,
+        "win_rate_pct": 92.0,
+        "avg_duration_s": 69.27
+      },
+      "Aru": {
+        "wins": 33,
+        "losses": 17,
+        "draws": 0,
+        "win_rate_pct": 66.0,
+        "avg_duration_s": 27.9
+      },
+      "Rio (Battle)": {
+        "wins": 28,
+        "losses": 22,
+        "draws": 0,
+        "win_rate_pct": 56.0,
+        "avg_duration_s": 41.75
+      },
+      "Arisu (Battle)": {
+        "wins": 21,
+        "losses": 29,
+        "draws": 0,
+        "win_rate_pct": 42.0,
+        "avg_duration_s": 14.6
+      }
+    },
+    "Aru": {
+      "Saori": {
+        "wins": 10,
+        "losses": 40,
+        "draws": 0,
+        "win_rate_pct": 20.0,
+        "avg_duration_s": 21.24
+      },
+      "Azusa": {
+        "wins": 13,
+        "losses": 37,
+        "draws": 0,
+        "win_rate_pct": 26.0,
+        "avg_duration_s": 25.59
+      },
+      "Mika": {
+        "wins": 13,
+        "losses": 37,
+        "draws": 0,
+        "win_rate_pct": 26.0,
+        "avg_duration_s": 26.79
+      },
+      "Hoshino (Battle)": {
+        "wins": 5,
+        "losses": 45,
+        "draws": 0,
+        "win_rate_pct": 10.0,
+        "avg_duration_s": 23.85
+      },
+      "Neru (School Uniform)": {
+        "wins": 15,
+        "losses": 34,
+        "draws": 1,
+        "win_rate_pct": 30.0,
+        "avg_duration_s": 27.8
+      },
+      "Miyako": {
+        "wins": 32,
+        "losses": 18,
+        "draws": 0,
+        "win_rate_pct": 64.0,
+        "avg_duration_s": 39.02
+      },
+      "Hina": {
+        "wins": 17,
+        "losses": 33,
+        "draws": 0,
+        "win_rate_pct": 34.0,
+        "avg_duration_s": 27.9
+      },
+      "Rio (Battle)": {
+        "wins": 18,
+        "losses": 31,
+        "draws": 1,
+        "win_rate_pct": 36.0,
+        "avg_duration_s": 24.15
+      },
+      "Arisu (Battle)": {
+        "wins": 15,
+        "losses": 35,
+        "draws": 0,
+        "win_rate_pct": 30.0,
+        "avg_duration_s": 15.2
+      }
+    },
+    "Rio (Battle)": {
+      "Saori": {
+        "wins": 22,
+        "losses": 28,
+        "draws": 0,
+        "win_rate_pct": 44.0,
+        "avg_duration_s": 29.09
+      },
+      "Azusa": {
+        "wins": 14,
+        "losses": 36,
+        "draws": 0,
+        "win_rate_pct": 28.0,
+        "avg_duration_s": 34.55
+      },
+      "Mika": {
+        "wins": 20,
+        "losses": 30,
+        "draws": 0,
+        "win_rate_pct": 40.0,
+        "avg_duration_s": 39.22
+      },
+      "Hoshino (Battle)": {
+        "wins": 27,
+        "losses": 23,
+        "draws": 0,
+        "win_rate_pct": 54.0,
+        "avg_duration_s": 35.28
+      },
+      "Neru (School Uniform)": {
+        "wins": 26,
+        "losses": 24,
+        "draws": 0,
+        "win_rate_pct": 52.0,
+        "avg_duration_s": 36.67
+      },
+      "Miyako": {
+        "wins": 24,
+        "losses": 26,
+        "draws": 0,
+        "win_rate_pct": 48.0,
+        "avg_duration_s": 62.48
+      },
+      "Hina": {
+        "wins": 22,
+        "losses": 28,
+        "draws": 0,
+        "win_rate_pct": 44.0,
+        "avg_duration_s": 41.75
+      },
+      "Aru": {
+        "wins": 31,
+        "losses": 18,
+        "draws": 1,
+        "win_rate_pct": 62.0,
+        "avg_duration_s": 24.15
+      },
+      "Arisu (Battle)": {
+        "wins": 26,
+        "losses": 24,
+        "draws": 0,
+        "win_rate_pct": 52.0,
+        "avg_duration_s": 22.37
+      }
+    },
+    "Arisu (Battle)": {
+      "Saori": {
+        "wins": 32,
+        "losses": 18,
+        "draws": 0,
+        "win_rate_pct": 64.0,
+        "avg_duration_s": 12.95
+      },
+      "Azusa": {
+        "wins": 22,
+        "losses": 28,
+        "draws": 0,
+        "win_rate_pct": 44.0,
+        "avg_duration_s": 17.77
+      },
+      "Mika": {
+        "wins": 38,
+        "losses": 12,
+        "draws": 0,
+        "win_rate_pct": 76.0,
+        "avg_duration_s": 12.9
+      },
+      "Hoshino (Battle)": {
+        "wins": 7,
+        "losses": 43,
+        "draws": 0,
+        "win_rate_pct": 14.0,
+        "avg_duration_s": 21.72
+      },
+      "Neru (School Uniform)": {
+        "wins": 37,
+        "losses": 13,
+        "draws": 0,
+        "win_rate_pct": 74.0,
+        "avg_duration_s": 13.99
+      },
+      "Miyako": {
+        "wins": 15,
+        "losses": 35,
+        "draws": 0,
+        "win_rate_pct": 30.0,
+        "avg_duration_s": 30.39
+      },
+      "Hina": {
+        "wins": 29,
+        "losses": 21,
+        "draws": 0,
+        "win_rate_pct": 58.0,
+        "avg_duration_s": 14.6
+      },
+      "Aru": {
+        "wins": 35,
+        "losses": 15,
+        "draws": 0,
+        "win_rate_pct": 70.0,
+        "avg_duration_s": 15.2
+      },
+      "Rio (Battle)": {
+        "wins": 24,
+        "losses": 26,
+        "draws": 0,
+        "win_rate_pct": 48.0,
+        "avg_duration_s": 22.37
+      }
+    }
+  },
+  "dps_rows": [
+    {
+      "model": "Saori",
+      "zh": "纱织",
+      "crouch_bonus_pct": 25.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 294.4,
+          "normal_dps": 294.4,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 235.5,
+          "normal_dps": 235.5,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 176.6,
+          "normal_dps": 176.6,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 117.8,
+          "normal_dps": 117.8,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 326.4,
+          "normal_dps": 268.6,
+          "ex_dps": 57.7,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 261.1,
+          "normal_dps": 214.9,
+          "ex_dps": 46.2,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 195.8,
+          "normal_dps": 161.2,
+          "ex_dps": 34.6,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 130.5,
+          "normal_dps": 107.4,
+          "ex_dps": 23.1,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2000,
+        "defense": 85,
+        "base_ehp": 3700.0,
+        "ex_def_uptime_pct": 8.4,
+        "mechanic_ehp": 3800.9,
+        "heal_ehp": 950.2,
+        "total_ehp": 4751.1,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 93.6
+      }
+    },
+    {
+      "model": "Azusa",
+      "zh": "梓",
+      "crouch_bonus_pct": 25.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 326.7,
+          "normal_dps": 326.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 261.4,
+          "normal_dps": 261.4,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 196.0,
+          "normal_dps": 196.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 130.7,
+          "normal_dps": 130.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 378.7,
+          "normal_dps": 307.1,
+          "ex_dps": 71.7,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 303.0,
+          "normal_dps": 245.7,
+          "ex_dps": 57.3,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 227.2,
+          "normal_dps": 184.2,
+          "ex_dps": 43.0,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 151.5,
+          "normal_dps": 122.8,
+          "ex_dps": 28.7,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2000,
+        "defense": 75,
+        "base_ehp": 3500.0,
+        "ex_def_uptime_pct": 5.1,
+        "mechanic_ehp": 3554.6,
+        "heal_ehp": 1066.4,
+        "total_ehp": 4621.0,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 91.0
+      }
+    },
+    {
+      "model": "Mika",
+      "zh": "未花",
+      "crouch_bonus_pct": 0.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 288.3,
+          "normal_dps": 288.3,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 230.7,
+          "normal_dps": 230.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 173.0,
+          "normal_dps": 173.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 115.3,
+          "normal_dps": 115.3,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 285.4,
+          "normal_dps": 242.6,
+          "ex_dps": 42.7,
+          "ex_casts": 31,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 228.3,
+          "normal_dps": 194.1,
+          "ex_dps": 34.2,
+          "ex_casts": 31,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 171.2,
+          "normal_dps": 145.6,
+          "ex_dps": 25.6,
+          "ex_casts": 31,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 114.1,
+          "normal_dps": 97.1,
+          "ex_dps": 17.1,
+          "ex_casts": 31,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2150,
+        "defense": 95,
+        "base_ehp": 4192.5,
+        "ex_def_uptime_pct": 15.4,
+        "mechanic_ehp": 4415.8,
+        "heal_ehp": 821.5,
+        "total_ehp": 5237.4,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 103.2
+      }
+    },
+    {
+      "model": "Hoshino (Battle)",
+      "zh": "星野",
+      "crouch_bonus_pct": 0.0,
+      "can_kneel": false,
+      "no_ex": {
+        "100%": {
+          "dps": 200.2,
+          "normal_dps": 200.2,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "80%": {
+          "dps": 160.2,
+          "normal_dps": 160.2,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "60%": {
+          "dps": 120.1,
+          "normal_dps": 120.1,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "40%": {
+          "dps": 80.1,
+          "normal_dps": 80.1,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 182.0,
+          "normal_dps": 182.0,
+          "ex_dps": 0.0,
+          "ex_casts": 60,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "80%": {
+          "dps": 145.6,
+          "normal_dps": 145.6,
+          "ex_dps": 0.0,
+          "ex_casts": 60,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "60%": {
+          "dps": 109.2,
+          "normal_dps": 109.2,
+          "ex_dps": 0.0,
+          "ex_casts": 60,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "40%": {
+          "dps": 72.8,
+          "normal_dps": 72.8,
+          "ex_dps": 0.0,
+          "ex_casts": 60,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        }
+      },
+      "tankiness": {
+        "hp": 2880,
+        "defense": 50,
+        "base_ehp": 4320.0,
+        "ex_def_uptime_pct": 9.0,
+        "mechanic_ehp": 6504.8,
+        "heal_ehp": 677.6,
+        "total_ehp": 7182.4,
+        "frontal_100_ehp": 13041.7,
+        "mech_note": "02 持盾减伤 50%→70% (冲刺覆盖 60% · 防+20%) · 按 50% 正面格挡计",
+        "index": 141.5
+      },
+      "hoshino_01_ref": {
+        "no_ex_100": {
+          "dps": 193.0,
+          "normal_dps": 193.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "with_ex_100": {
+          "dps": 205.2,
+          "normal_dps": 164.2,
+          "ex_dps": 41.1,
+          "ex_casts": 32,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        }
+      }
+    },
+    {
+      "model": "Neru (School Uniform)",
+      "zh": "尼禄",
+      "crouch_bonus_pct": 25.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 481.5,
+          "normal_dps": 481.5,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 385.2,
+          "normal_dps": 385.2,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 288.9,
+          "normal_dps": 288.9,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 192.6,
+          "normal_dps": 192.6,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 434.3,
+          "normal_dps": 371.0,
+          "ex_dps": 63.3,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 347.4,
+          "normal_dps": 296.8,
+          "ex_dps": 50.6,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 260.6,
+          "normal_dps": 222.6,
+          "ex_dps": 38.0,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 173.7,
+          "normal_dps": 148.4,
+          "ex_dps": 25.3,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 1850,
+        "defense": 85,
+        "base_ehp": 3422.5,
+        "ex_def_uptime_pct": 22.1,
+        "mechanic_ehp": 3679.0,
+        "heal_ehp": 1193.2,
+        "total_ehp": 4872.1,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 96.0
+      }
+    },
+    {
+      "model": "Miyako",
+      "zh": "宫子",
+      "crouch_bonus_pct": 25.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 335.0,
+          "normal_dps": 335.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 268.0,
+          "normal_dps": 268.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 201.0,
+          "normal_dps": 201.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 134.0,
+          "normal_dps": 134.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 349.3,
+          "normal_dps": 349.3,
+          "ex_dps": 0.0,
+          "ex_casts": 26,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 279.4,
+          "normal_dps": 279.4,
+          "ex_dps": 0.0,
+          "ex_casts": 26,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 209.6,
+          "normal_dps": 209.6,
+          "ex_dps": 0.0,
+          "ex_casts": 26,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 139.7,
+          "normal_dps": 139.7,
+          "ex_dps": 0.0,
+          "ex_casts": 26,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2100,
+        "defense": 95,
+        "base_ehp": 4095.0,
+        "ex_def_uptime_pct": 3.5,
+        "mechanic_ehp": 5711.3,
+        "heal_ehp": 394.5,
+        "total_ehp": 6105.8,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 护甲 +500 (12s/22s ≈ 1.59次)",
+        "index": 120.3
+      }
+    },
+    {
+      "model": "Hina",
+      "zh": "日奈",
+      "crouch_bonus_pct": 0.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 271.8,
+          "normal_dps": 271.8,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 217.4,
+          "normal_dps": 217.4,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 163.1,
+          "normal_dps": 163.1,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 108.7,
+          "normal_dps": 108.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 325.7,
+          "normal_dps": 226.7,
+          "ex_dps": 99.0,
+          "ex_casts": 27,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 260.5,
+          "normal_dps": 181.3,
+          "ex_dps": 79.2,
+          "ex_casts": 27,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 195.4,
+          "normal_dps": 136.0,
+          "ex_dps": 59.4,
+          "ex_casts": 27,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 130.3,
+          "normal_dps": 90.7,
+          "ex_dps": 39.6,
+          "ex_casts": 27,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2000,
+        "defense": 75,
+        "base_ehp": 3500.0,
+        "ex_def_uptime_pct": 16.7,
+        "mechanic_ehp": 3684.8,
+        "heal_ehp": 1105.4,
+        "total_ehp": 4790.3,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 94.4
+      }
+    },
+    {
+      "model": "Aru",
+      "zh": "阿露",
+      "crouch_bonus_pct": 60.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 241.9,
+          "normal_dps": 241.9,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 193.5,
+          "normal_dps": 193.5,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 145.1,
+          "normal_dps": 145.1,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 96.8,
+          "normal_dps": 96.8,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 291.4,
+          "normal_dps": 227.5,
+          "ex_dps": 63.9,
+          "ex_casts": 45,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 233.1,
+          "normal_dps": 182.0,
+          "ex_dps": 51.1,
+          "ex_casts": 45,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 174.8,
+          "normal_dps": 136.5,
+          "ex_dps": 38.3,
+          "ex_casts": 45,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 116.6,
+          "normal_dps": 91.0,
+          "ex_dps": 25.6,
+          "ex_casts": 45,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2050,
+        "defense": 60,
+        "base_ehp": 3280.0,
+        "ex_def_uptime_pct": 5.6,
+        "mechanic_ehp": 3330.5,
+        "heal_ehp": 519.9,
+        "total_ehp": 3850.3,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 75.9
+      }
+    },
+    {
+      "model": "Rio (Battle)",
+      "zh": "莉音",
+      "crouch_bonus_pct": 25.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 147.9,
+          "normal_dps": 147.9,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 118.3,
+          "normal_dps": 118.3,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 88.7,
+          "normal_dps": 88.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 59.2,
+          "normal_dps": 59.2,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 431.5,
+          "normal_dps": 141.1,
+          "ex_dps": 290.4,
+          "ex_casts": 42,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 345.2,
+          "normal_dps": 112.9,
+          "ex_dps": 232.3,
+          "ex_casts": 42,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 258.9,
+          "normal_dps": 84.7,
+          "ex_dps": 174.2,
+          "ex_casts": 42,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 172.6,
+          "normal_dps": 56.4,
+          "ex_dps": 116.1,
+          "ex_casts": 42,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2200,
+        "defense": 80,
+        "base_ehp": 3960.0,
+        "ex_def_uptime_pct": 5.6,
+        "mechanic_ehp": 4029.2,
+        "heal_ehp": 769.2,
+        "total_ehp": 4798.4,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 94.5
+      }
+    },
+    {
+      "model": "Arisu (Battle)",
+      "zh": "爱丽丝",
+      "crouch_bonus_pct": 0.0,
+      "can_kneel": false,
+      "no_ex": {
+        "100%": {
+          "dps": 147.6,
+          "normal_dps": 147.6,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "80%": {
+          "dps": 118.1,
+          "normal_dps": 118.1,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "60%": {
+          "dps": 88.6,
+          "normal_dps": 88.6,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "40%": {
+          "dps": 59.0,
+          "normal_dps": 59.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 383.9,
+          "normal_dps": 147.3,
+          "ex_dps": 236.6,
+          "ex_casts": 24,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "80%": {
+          "dps": 307.1,
+          "normal_dps": 117.8,
+          "ex_dps": 189.3,
+          "ex_casts": 24,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "60%": {
+          "dps": 230.3,
+          "normal_dps": 88.4,
+          "ex_dps": 142.0,
+          "ex_casts": 24,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "40%": {
+          "dps": 153.5,
+          "normal_dps": 58.9,
+          "ex_dps": 94.6,
+          "ex_casts": 24,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        }
+      },
+      "tankiness": {
+        "hp": 2400,
+        "defense": 60,
+        "base_ehp": 3840.0,
+        "ex_def_uptime_pct": 0.2,
+        "mechanic_ehp": 3842.1,
+        "heal_ehp": 704.4,
+        "total_ehp": 4546.5,
+        "frontal_100_ehp": null,
+        "mech_note": "无额外减伤/护甲（EX 可立即打断移动）",
+        "index": 89.6
+      }
+    }
+  ]
+}

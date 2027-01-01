@@ -1,0 +1,900 @@
+{
+  "target_def": 76.0,
+  "armor": 100,
+  "ex_defense_bonus_pct": 100,
+  "duration_s": 600.0,
+  "duel_window_s": 35.0,
+  "accuracies_pct": [
+    100,
+    80,
+    60,
+    40
+  ],
+  "avg_total_ehp": 4424.2,
+  "arisu_with_dodge_dps": {
+    "100%": 226.8,
+    "80%": 181.4,
+    "60%": 136.1,
+    "40%": 90.7
+  },
+  "rows": [
+    {
+      "model": "Saori",
+      "zh": "纱织",
+      "crouch_bonus_pct": 25.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 267.0,
+          "normal_dps": 267.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 213.6,
+          "normal_dps": 213.6,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 160.2,
+          "normal_dps": 160.2,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 106.8,
+          "normal_dps": 106.8,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 289.8,
+          "normal_dps": 243.3,
+          "ex_dps": 46.5,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 231.9,
+          "normal_dps": 194.6,
+          "ex_dps": 37.2,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 173.9,
+          "normal_dps": 146.0,
+          "ex_dps": 27.9,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 115.9,
+          "normal_dps": 97.3,
+          "ex_dps": 18.6,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2000,
+        "defense": 85,
+        "base_ehp": 3700.0,
+        "ex_def_uptime_pct": 8.4,
+        "mechanic_ehp": 3800.9,
+        "heal_ehp": 285.1,
+        "total_ehp": 4086.0,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 92.4
+      }
+    },
+    {
+      "model": "Azusa",
+      "zh": "梓",
+      "crouch_bonus_pct": 25.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 326.7,
+          "normal_dps": 326.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 261.4,
+          "normal_dps": 261.4,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 196.0,
+          "normal_dps": 196.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 130.7,
+          "normal_dps": 130.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 350.5,
+          "normal_dps": 315.8,
+          "ex_dps": 34.7,
+          "ex_casts": 30,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 280.4,
+          "normal_dps": 252.7,
+          "ex_dps": 27.8,
+          "ex_casts": 30,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 210.3,
+          "normal_dps": 189.5,
+          "ex_dps": 20.8,
+          "ex_casts": 30,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 140.2,
+          "normal_dps": 126.3,
+          "ex_dps": 13.9,
+          "ex_casts": 30,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2000,
+        "defense": 75,
+        "base_ehp": 3500.0,
+        "ex_def_uptime_pct": 3.6,
+        "mechanic_ehp": 3538.0,
+        "heal_ehp": 265.4,
+        "total_ehp": 3803.4,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 86.0
+      }
+    },
+    {
+      "model": "Mika",
+      "zh": "未花",
+      "crouch_bonus_pct": 0.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 224.0,
+          "normal_dps": 224.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 179.2,
+          "normal_dps": 179.2,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 134.4,
+          "normal_dps": 134.4,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 89.6,
+          "normal_dps": 89.6,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 231.6,
+          "normal_dps": 188.2,
+          "ex_dps": 43.4,
+          "ex_casts": 32,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 185.3,
+          "normal_dps": 150.5,
+          "ex_dps": 34.7,
+          "ex_casts": 32,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 139.0,
+          "normal_dps": 112.9,
+          "ex_dps": 26.1,
+          "ex_casts": 32,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 92.6,
+          "normal_dps": 75.3,
+          "ex_dps": 17.4,
+          "ex_casts": 32,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2150,
+        "defense": 100,
+        "base_ehp": 4300.0,
+        "ex_def_uptime_pct": 15.4,
+        "mechanic_ehp": 4533.3,
+        "heal_ehp": 316.3,
+        "total_ehp": 4849.6,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 109.6
+      }
+    },
+    {
+      "model": "Hoshino (Battle)",
+      "zh": "星野",
+      "crouch_bonus_pct": 0.0,
+      "can_kneel": false,
+      "no_ex": {
+        "100%": {
+          "dps": 133.7,
+          "normal_dps": 133.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "80%": {
+          "dps": 107.0,
+          "normal_dps": 107.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "60%": {
+          "dps": 80.2,
+          "normal_dps": 80.2,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "40%": {
+          "dps": 53.5,
+          "normal_dps": 53.5,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 121.8,
+          "normal_dps": 121.8,
+          "ex_dps": 0.0,
+          "ex_casts": 58,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "80%": {
+          "dps": 97.4,
+          "normal_dps": 97.4,
+          "ex_dps": 0.0,
+          "ex_casts": 58,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "60%": {
+          "dps": 73.1,
+          "normal_dps": 73.1,
+          "ex_dps": 0.0,
+          "ex_casts": 58,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "40%": {
+          "dps": 48.7,
+          "normal_dps": 48.7,
+          "ex_dps": 0.0,
+          "ex_casts": 58,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        }
+      },
+      "tankiness": {
+        "hp": 2880,
+        "defense": 50,
+        "base_ehp": 4320.0,
+        "ex_def_uptime_pct": 9.0,
+        "mechanic_ehp": 6504.8,
+        "heal_ehp": 338.8,
+        "total_ehp": 6843.6,
+        "frontal_100_ehp": 12426.5,
+        "mech_note": "02 持盾减伤 50%→70% (冲刺覆盖 60% · 防+20%) · 按 50% 正面格挡计",
+        "index": 154.7
+      },
+      "hoshino_01_ref": {
+        "no_ex_100": {
+          "dps": 139.2,
+          "normal_dps": 139.2,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "with_ex_100": {
+          "dps": 158.9,
+          "normal_dps": 119.1,
+          "ex_dps": 39.8,
+          "ex_casts": 31,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        }
+      }
+    },
+    {
+      "model": "Neru (School Uniform)",
+      "zh": "尼禄",
+      "crouch_bonus_pct": 25.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 254.4,
+          "normal_dps": 254.4,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 203.5,
+          "normal_dps": 203.5,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 152.6,
+          "normal_dps": 152.6,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 101.8,
+          "normal_dps": 101.8,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 259.3,
+          "normal_dps": 196.0,
+          "ex_dps": 63.3,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 207.4,
+          "normal_dps": 156.8,
+          "ex_dps": 50.6,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 155.6,
+          "normal_dps": 117.6,
+          "ex_dps": 38.0,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 103.7,
+          "normal_dps": 78.4,
+          "ex_dps": 25.3,
+          "ex_casts": 43,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 1850,
+        "defense": 80,
+        "base_ehp": 3330.0,
+        "ex_def_uptime_pct": 22.1,
+        "mechanic_ehp": 3573.5,
+        "heal_ehp": 289.7,
+        "total_ehp": 3863.2,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 87.3
+      }
+    },
+    {
+      "model": "Miyako",
+      "zh": "宫子",
+      "crouch_bonus_pct": 25.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 341.7,
+          "normal_dps": 341.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 273.4,
+          "normal_dps": 273.4,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 205.0,
+          "normal_dps": 205.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 136.7,
+          "normal_dps": 136.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 357.3,
+          "normal_dps": 357.3,
+          "ex_dps": 0.0,
+          "ex_casts": 27,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 285.8,
+          "normal_dps": 285.8,
+          "ex_dps": 0.0,
+          "ex_casts": 27,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 214.4,
+          "normal_dps": 214.4,
+          "ex_dps": 0.0,
+          "ex_casts": 27,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 142.9,
+          "normal_dps": 142.9,
+          "ex_dps": 0.0,
+          "ex_casts": 27,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2100,
+        "defense": 95,
+        "base_ehp": 4095.0,
+        "ex_def_uptime_pct": 3.5,
+        "mechanic_ehp": 5397.5,
+        "heal_ehp": 295.9,
+        "total_ehp": 5693.4,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 护甲 +400 (12s/22s ≈ 1.59次)",
+        "index": 128.7
+      }
+    },
+    {
+      "model": "Hina",
+      "zh": "日奈",
+      "crouch_bonus_pct": 10.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 323.4,
+          "normal_dps": 323.4,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 10.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 258.7,
+          "normal_dps": 258.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 10.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 194.0,
+          "normal_dps": 194.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 10.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 129.4,
+          "normal_dps": 129.4,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 10.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 317.3,
+          "normal_dps": 252.0,
+          "ex_dps": 65.3,
+          "ex_casts": 25,
+          "crouch_bonus_pct": 10.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 253.8,
+          "normal_dps": 201.6,
+          "ex_dps": 52.2,
+          "ex_casts": 25,
+          "crouch_bonus_pct": 10.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 190.4,
+          "normal_dps": 151.2,
+          "ex_dps": 39.2,
+          "ex_casts": 25,
+          "crouch_bonus_pct": 10.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 126.9,
+          "normal_dps": 100.8,
+          "ex_dps": 26.1,
+          "ex_casts": 25,
+          "crouch_bonus_pct": 10.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2000,
+        "defense": 75,
+        "base_ehp": 3500.0,
+        "ex_def_uptime_pct": 25.1,
+        "mechanic_ehp": 3784.8,
+        "heal_ehp": 283.9,
+        "total_ehp": 4068.6,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 92.0
+      }
+    },
+    {
+      "model": "Aru",
+      "zh": "阿露",
+      "crouch_bonus_pct": 60.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 231.8,
+          "normal_dps": 231.8,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 185.4,
+          "normal_dps": 185.4,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 139.1,
+          "normal_dps": 139.1,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 92.7,
+          "normal_dps": 92.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 259.7,
+          "normal_dps": 221.6,
+          "ex_dps": 38.1,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 207.8,
+          "normal_dps": 177.3,
+          "ex_dps": 30.5,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 155.8,
+          "normal_dps": 133.0,
+          "ex_dps": 22.9,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 103.9,
+          "normal_dps": 88.7,
+          "ex_dps": 15.2,
+          "ex_casts": 35,
+          "crouch_bonus_pct": 60.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2050,
+        "defense": 60,
+        "base_ehp": 3280.0,
+        "ex_def_uptime_pct": 4.2,
+        "mechanic_ehp": 3317.7,
+        "heal_ehp": 242.8,
+        "total_ehp": 3560.5,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 80.5
+      }
+    },
+    {
+      "model": "Rio (Battle)",
+      "zh": "莉音",
+      "crouch_bonus_pct": 25.0,
+      "can_kneel": true,
+      "no_ex": {
+        "100%": {
+          "dps": 147.9,
+          "normal_dps": 147.9,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 118.3,
+          "normal_dps": 118.3,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 88.7,
+          "normal_dps": 88.7,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 59.2,
+          "normal_dps": 59.2,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 511.0,
+          "normal_dps": 137.7,
+          "ex_dps": 373.3,
+          "ex_casts": 55,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "80%": {
+          "dps": 408.8,
+          "normal_dps": 110.2,
+          "ex_dps": 298.7,
+          "ex_casts": 55,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "60%": {
+          "dps": 306.6,
+          "normal_dps": 82.6,
+          "ex_dps": 224.0,
+          "ex_casts": 55,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        },
+        "40%": {
+          "dps": 204.4,
+          "normal_dps": 55.1,
+          "ex_dps": 149.3,
+          "ex_casts": 55,
+          "crouch_bonus_pct": 25.0,
+          "can_kneel": true
+        }
+      },
+      "tankiness": {
+        "hp": 2000,
+        "defense": 80,
+        "base_ehp": 3600.0,
+        "ex_def_uptime_pct": 6.7,
+        "mechanic_ehp": 3675.8,
+        "heal_ehp": 275.7,
+        "total_ehp": 3951.5,
+        "frontal_100_ehp": null,
+        "mech_note": "EX 期间防御翻倍",
+        "index": 89.3
+      }
+    },
+    {
+      "model": "Arisu (Battle)",
+      "zh": "爱丽丝",
+      "crouch_bonus_pct": 0.0,
+      "can_kneel": false,
+      "no_ex": {
+        "100%": {
+          "dps": 147.6,
+          "normal_dps": 147.6,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "80%": {
+          "dps": 118.1,
+          "normal_dps": 118.1,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "60%": {
+          "dps": 88.6,
+          "normal_dps": 88.6,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "40%": {
+          "dps": 59.0,
+          "normal_dps": 59.0,
+          "ex_dps": 0.0,
+          "ex_casts": 0,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        }
+      },
+      "with_ex": {
+        "100%": {
+          "dps": 374.5,
+          "normal_dps": 147.3,
+          "ex_dps": 227.2,
+          "ex_casts": 24,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "80%": {
+          "dps": 299.6,
+          "normal_dps": 117.8,
+          "ex_dps": 181.8,
+          "ex_casts": 24,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "60%": {
+          "dps": 224.7,
+          "normal_dps": 88.4,
+          "ex_dps": 136.3,
+          "ex_casts": 24,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        },
+        "40%": {
+          "dps": 149.8,
+          "normal_dps": 58.9,
+          "ex_dps": 90.9,
+          "ex_casts": 24,
+          "crouch_bonus_pct": 0.0,
+          "can_kneel": false
+        }
+      },
+      "tankiness": {
+        "hp": 2050,
+        "defense": 60,
+        "base_ehp": 3280.0,
+        "ex_def_uptime_pct": 0.2,
+        "mechanic_ehp": 3281.8,
+        "heal_ehp": 240.1,
+        "total_ehp": 3521.9,
+        "frontal_100_ehp": null,
+        "mech_note": "无额外减伤/护甲（EX 可立即打断移动）",
+        "index": 79.6
+      }
+    }
+  ]
+}

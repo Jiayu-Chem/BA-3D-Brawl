@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>平衡性与强度测试报告 · BA Studio</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #eff4f8; color: #16344e; font: 14px 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif; }
+  header { background: #10283f; color: #fff; position: sticky; top: 0; z-index: 4; box-shadow: 0 4px 20px #0b37521a; }
+  .bar { max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 18px; border-left: 4px solid #52e2fa; padding-left: 12px; }
+  h1 small { display: block; letter-spacing: 2px; font: bold 10px Consolas; color: #68e6ff; margin-bottom: 2px; }
+  nav.links { margin-left: auto; display: flex; gap: 14px; font-size: 13px; flex-wrap: wrap; }
+  nav.links a { color: #c4ecff; text-decoration: none; }
+  nav.links a:hover { color: #fff; text-decoration: underline; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 22px 24px 48px; display: grid; gap: 18px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .kpi { background: #fff; border: 1px solid #dae6ef; border-radius: 10px; padding: 14px 16px; }
+  .kpi span { display: block; font-size: 12px; color: #627b92; margin-bottom: 4px; }
+  .kpi b { font: bold 22px Consolas, 'Microsoft YaHei', sans-serif; color: #102f4b; }
+  .kpi em { display: block; font-style: normal; font-size: 11px; color: #7e95aa; margin-top: 2px; }
+  .diag { background: #f0f9ff; border: 1px solid #bae2f5; border-left: 4px solid #0b9bc4; border-radius: 10px; padding: 13px 18px; line-height: 1.7; }
+  .card { background: #fff; border: 1px solid #dae6ef; border-radius: 12px; padding: 20px 22px; overflow-x: auto; box-shadow: 0 4px 12px #193b5805; scroll-margin-top: 76px; }
+  h2 { margin: 0 0 12px; font-size: 17px; color: #13314c; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  h2 small { font-size: 12px; font-weight: normal; color: #6d859c; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 13.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid #e7eff5; text-align: left; white-space: nowrap; }
+  th { background: #f5f9fc; color: #4d6780; font-weight: 600; font-size: 12.5px; }
+  tr:hover td { background: #f7fbff; }
+  td.num, th.num { text-align: right; font-family: Consolas, 'Microsoft YaHei', sans-serif; }
+  td.note-cell { white-space: normal; color: #546d84; font-size: 12px; min-width: 190px; }
+  .en { color: #7a91a7; font-size: 11.5px; margin-left: 3px; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+  .badge-high { background: #fde6e8; color: #b42336; }
+  .badge-mid-high { background: #fff0df; color: #b55b0b; }
+  .badge-ok { background: #e1f6f1; color: #0f7662; }
+  .badge-mid-low { background: #e8f1fb; color: #225c99; }
+  .badge-low { background: #e2e8f0; color: #3b4b5e; }
+  .foot { color: #5d768d; font-size: 12.5px; line-height: 1.7; margin: 10px 0 0; }
+  .svg-box { overflow-x: auto; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <h1><small>BA STUDIO / AUTOMATED BALANCE REPORT</small>平衡性与强度测试报告</h1>
+    <nav class="links">
+      <a href="#sec-heatmap">胜率热力图</a>
+      <a href="#sec-quadrant">强度象限</a>
+      <a href="#sec-rank">综合排行</a>
+      <a href="#sec-dps">实际 DPS</a>
+      <a href="#sec-tank">坦度参数</a>
+      <a href="/console.html">返回控制台</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><span>生成时间</span><b style="font-size:15px">2027-01-01 21:41:48</b><em>配置来源: training-settings.json</em></div>
+    <div class="kpi"><span>模拟总对局</span><b>2250</b><em>45 组 × 50 局 · 60Hz · 46.1s</em></div>
+    <div class="kpi"><span>胜率标准差</span><b>10.6%</b><em>越低越平衡（理想 &lt; 10%）</em></div>
+    <div class="kpi"><span>极差（最高 − 最低）</span><b>33.5%</b><em>日奈 64.2% / 阿露 30.7%</em></div>
+    <div class="kpi"><span>目标参考防御</span><b>76</b><em>10 角色均值 · armor=100</em></div>
+    <div class="kpi"><span>爱丽丝 EX 躲避率</span><b>65%</b><em>星野按 25% 折算（更贴脸）</em></div>
+  </div>
+
+  <div class="diag">
+    <strong>自动平衡性诊断：</strong>偏弱/过弱提醒：<strong>宫子 (34.0%)、阿露 (30.7%)</strong>
+  </div>
+
+  <section class="card" id="sec-heatmap">
+    <h2>10×10 胜率热力图<small>天台训练场 (roof) · 行对列</small></h2>
+    <div class="svg-box"><svg xmlns="http://www.w3.org/2000/svg" width="1070" height="790" viewBox="0 0 1070 790" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+<defs>
+  <linearGradient id="scale" x1="0%" y1="0%" x2="100%" y2="0%">
+    <stop offset="0%" stop-color="#c63843"/>
+    <stop offset="50%" stop-color="#f7f8fa"/>
+    <stop offset="100%" stop-color="#1576ad"/>
+  </linearGradient>
+</defs>
+<rect width="1070" height="790" fill="#ffffff"/>
+<text x="148" y="42" font-size="23" font-weight="700" fill="#132238">BA-3D-Brawl 10 角色 1v1 胜率热力图（行对列）</text>
+<text x="148" y="68" font-size="13" fill="#52657a">地图: 天台训练场 (roof) · 45 组对阵 × 50 局 = 2250 局 · 爱丽丝 EX 躲避概率: 65% · 60Hz · 耗时 46.1s</text>
+<text x="148" y="88" font-size="12" fill="#708498">说明: 单元格数值为左侧角色（行）对阵上方角色（列）的胜率与战绩（胜-负 或 胜-负-平），按总胜率降序排列</text>
+<text x="187.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">日奈</text>
+<text x="187.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">Hina</text>
+<text x="265.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">梓</text>
+<text x="265.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">Azusa</text>
+<text x="343.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">尼禄</text>
+<text x="343.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">Neru</text>
+<text x="421.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">未花</text>
+<text x="421.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">Mika</text>
+<text x="499.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">爱丽丝</text>
+<text x="499.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">Arisu</text>
+<text x="577.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">纱织</text>
+<text x="577.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">Saori</text>
+<text x="655.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">莉音</text>
+<text x="655.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">Rio</text>
+<text x="733.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">星野</text>
+<text x="733.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">Hoshino</text>
+<text x="811.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">宫子</text>
+<text x="811.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">Miyako</text>
+<text x="889.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">阿露</text>
+<text x="889.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">Aru</text>
+<text x="994.0" y="134.0" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2c40">总胜率</text>
+<text x="994.0" y="150.0" text-anchor="middle" font-size="10.5" fill="#6b7f93">(450 局)</text>
+<text x="136" y="187.0" text-anchor="end" font-size="13" font-weight="700" fill="#1b2c40">#1 日奈</text>
+<text x="136" y="203.0" text-anchor="end" font-size="10.5" fill="#6b7f93">Hina</text>
+<rect x="149" y="163" width="76" height="54" rx="4" fill="#edf1f5" stroke="#dde4ec" stroke-width="1"/>
+<text x="187.0" y="195.0" text-anchor="middle" font-size="13" fill="#8b9bae">—</text>
+<rect x="227" y="163" width="76" height="54" rx="4" fill="#e5eef4"/>
+<text x="265.0" y="188.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">54%</text>
+<text x="265.0" y="204.0" text-anchor="middle" font-size="10.5" fill="#506478">27-23</text>
+<rect x="305" y="163" width="76" height="54" rx="4" fill="#cadeeb"/>
+<text x="343.0" y="188.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">60%</text>
+<text x="343.0" y="204.0" text-anchor="middle" font-size="10.5" fill="#506478">30-20</text>
+<rect x="383" y="163" width="76" height="54" rx="4" fill="#c1d9e8"/>
+<text x="421.0" y="188.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">62%</text>
+<text x="421.0" y="204.0" text-anchor="middle" font-size="10.5" fill="#506478">31-19</text>
+<rect x="461" y="163" width="76" height="54" rx="4" fill="#efd9dd"/>
+<text x="499.0" y="188.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">42%</text>
+<text x="499.0" y="204.0" text-anchor="middle" font-size="10.5" fill="#506478">21-29</text>
+<rect x="539" y="163" width="76" height="54" rx="4" fill="#b8d4e4"/>
+<text x="577.0" y="188.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">64%</text>
+<text x="577.0" y="204.0" text-anchor="middle" font-size="10.5" fill="#506478">32-18</text>
+<rect x="617" y="163" width="76" height="54" rx="4" fill="#dce8f1"/>
+<text x="655.0" y="188.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">56%</text>
+<text x="655.0" y="204.0" text-anchor="middle" font-size="10.5" fill="#506478">28-22</text>
+<rect x="695" y="163" width="76" height="54" rx="4" fill="#66a5c9"/>
+<text x="733.0" y="188.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">82%</text>
+<text x="733.0" y="204.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">41-9</text>
+<rect x="773" y="163" width="76" height="54" rx="4" fill="#398bb9"/>
+<text x="811.0" y="188.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">92%</text>
+<text x="811.0" y="204.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">46-4</text>
+<rect x="851" y="163" width="76" height="54" rx="4" fill="#afcee1"/>
+<text x="889.0" y="188.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">66%</text>
+<text x="889.0" y="204.0" text-anchor="middle" font-size="10.5" fill="#506478">33-17</text>
+<rect x="947" y="163" width="94" height="54" rx="4" fill="#b7d3e4" stroke="#cfd9e3" stroke-width="1"/>
+<text x="994.0" y="188.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2634">64.2%</text>
+<text x="994.0" y="204.0" text-anchor="middle" font-size="10.5" fill="#506478">289-161</text>
+<text x="136" y="243.0" text-anchor="end" font-size="13" font-weight="700" fill="#1b2c40">#2 梓</text>
+<text x="136" y="259.0" text-anchor="end" font-size="10.5" fill="#6b7f93">Azusa</text>
+<rect x="149" y="219" width="76" height="54" rx="4" fill="#f3e9eb"/>
+<text x="187.0" y="244.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">46%</text>
+<text x="187.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#506478">23-27</text>
+<rect x="227" y="219" width="76" height="54" rx="4" fill="#edf1f5" stroke="#dde4ec" stroke-width="1"/>
+<text x="265.0" y="251.0" text-anchor="middle" font-size="13" fill="#8b9bae">—</text>
+<rect x="305" y="219" width="76" height="54" rx="4" fill="#cadeeb"/>
+<text x="343.0" y="244.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">60%</text>
+<text x="343.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#506478">30-20</text>
+<rect x="383" y="219" width="76" height="54" rx="4" fill="#f7f8fa"/>
+<text x="421.0" y="244.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">50%</text>
+<text x="421.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#506478">25-25</text>
+<rect x="461" y="219" width="76" height="54" rx="4" fill="#dce8f1"/>
+<text x="499.0" y="244.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">56%</text>
+<text x="499.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#506478">28-22</text>
+<rect x="539" y="219" width="76" height="54" rx="4" fill="#afcee1"/>
+<text x="577.0" y="244.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">66%</text>
+<text x="577.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#506478">33-17</text>
+<rect x="617" y="219" width="76" height="54" rx="4" fill="#94bfd8"/>
+<text x="655.0" y="244.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">72%</text>
+<text x="655.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#506478">36-14</text>
+<rect x="695" y="219" width="76" height="54" rx="4" fill="#b8d4e4"/>
+<text x="733.0" y="244.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">64%</text>
+<text x="733.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#506478">32-18</text>
+<rect x="773" y="219" width="76" height="54" rx="4" fill="#6faacc"/>
+<text x="811.0" y="244.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">80%</text>
+<text x="811.0" y="260.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">40-10</text>
+<rect x="851" y="219" width="76" height="54" rx="4" fill="#8bbad5"/>
+<text x="889.0" y="244.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">74%</text>
+<text x="889.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#506478">37-13</text>
+<rect x="947" y="219" width="94" height="54" rx="4" fill="#bcd6e6" stroke="#cfd9e3" stroke-width="1"/>
+<text x="994.0" y="244.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2634">63.1%</text>
+<text x="994.0" y="260.0" text-anchor="middle" font-size="10.5" fill="#506478">284-166</text>
+<text x="136" y="299.0" text-anchor="end" font-size="13" font-weight="700" fill="#1b2c40">#3 尼禄</text>
+<text x="136" y="315.0" text-anchor="end" font-size="10.5" fill="#6b7f93">Neru</text>
+<rect x="149" y="275" width="76" height="54" rx="4" fill="#edd2d5"/>
+<text x="187.0" y="300.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">40%</text>
+<text x="187.0" y="316.0" text-anchor="middle" font-size="10.5" fill="#506478">20-30</text>
+<rect x="227" y="275" width="76" height="54" rx="4" fill="#edd2d5"/>
+<text x="265.0" y="300.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">40%</text>
+<text x="265.0" y="316.0" text-anchor="middle" font-size="10.5" fill="#506478">20-30</text>
+<rect x="305" y="275" width="76" height="54" rx="4" fill="#edf1f5" stroke="#dde4ec" stroke-width="1"/>
+<text x="343.0" y="307.0" text-anchor="middle" font-size="13" fill="#8b9bae">—</text>
+<rect x="383" y="275" width="76" height="54" rx="4" fill="#dce8f1"/>
+<text x="421.0" y="300.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">56%</text>
+<text x="421.0" y="316.0" text-anchor="middle" font-size="10.5" fill="#506478">28-22</text>
+<rect x="461" y="275" width="76" height="54" rx="4" fill="#df9ca2"/>
+<text x="499.0" y="300.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">26%</text>
+<text x="499.0" y="316.0" text-anchor="middle" font-size="10.5" fill="#506478">13-37</text>
+<rect x="539" y="275" width="76" height="54" rx="4" fill="#c1d9e8"/>
+<text x="577.0" y="300.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">62%</text>
+<text x="577.0" y="316.0" text-anchor="middle" font-size="10.5" fill="#506478">31-19</text>
+<rect x="617" y="275" width="76" height="54" rx="4" fill="#f5f0f3"/>
+<text x="655.0" y="300.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">48%</text>
+<text x="655.0" y="316.0" text-anchor="middle" font-size="10.5" fill="#506478">24-26</text>
+<rect x="695" y="275" width="76" height="54" rx="4" fill="#81b4d2"/>
+<text x="733.0" y="300.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">76%</text>
+<text x="733.0" y="316.0" text-anchor="middle" font-size="10.5" fill="#506478">38-12</text>
+<rect x="773" y="275" width="76" height="54" rx="4" fill="#2780b3"/>
+<text x="811.0" y="300.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">96%</text>
+<text x="811.0" y="316.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">48-2</text>
+<rect x="851" y="275" width="76" height="54" rx="4" fill="#a6c9de"/>
+<text x="889.0" y="300.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">68%</text>
+<text x="889.0" y="316.0" text-anchor="middle" font-size="10.5" fill="#506478">34-15-1</text>
+<rect x="947" y="275" width="94" height="54" rx="4" fill="#d8e6ef" stroke="#cfd9e3" stroke-width="1"/>
+<text x="994.0" y="300.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2634">56.9%</text>
+<text x="994.0" y="316.0" text-anchor="middle" font-size="10.5" fill="#506478">256-193-1</text>
+<text x="136" y="355.0" text-anchor="end" font-size="13" font-weight="700" fill="#1b2c40">#4 未花</text>
+<text x="136" y="371.0" text-anchor="end" font-size="10.5" fill="#6b7f93">Mika</text>
+<rect x="149" y="331" width="76" height="54" rx="4" fill="#ebcace"/>
+<text x="187.0" y="356.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">38%</text>
+<text x="187.0" y="372.0" text-anchor="middle" font-size="10.5" fill="#506478">19-31</text>
+<rect x="227" y="331" width="76" height="54" rx="4" fill="#f7f8fa"/>
+<text x="265.0" y="356.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">50%</text>
+<text x="265.0" y="372.0" text-anchor="middle" font-size="10.5" fill="#506478">25-25</text>
+<rect x="305" y="331" width="76" height="54" rx="4" fill="#f1e1e4"/>
+<text x="343.0" y="356.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">44%</text>
+<text x="343.0" y="372.0" text-anchor="middle" font-size="10.5" fill="#506478">22-28</text>
+<rect x="383" y="331" width="76" height="54" rx="4" fill="#edf1f5" stroke="#dde4ec" stroke-width="1"/>
+<text x="421.0" y="363.0" text-anchor="middle" font-size="13" fill="#8b9bae">—</text>
+<rect x="461" y="331" width="76" height="54" rx="4" fill="#de949b"/>
+<text x="499.0" y="356.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">24%</text>
+<text x="499.0" y="372.0" text-anchor="middle" font-size="10.5" fill="#506478">12-38</text>
+<rect x="539" y="331" width="76" height="54" rx="4" fill="#8bbad5"/>
+<text x="577.0" y="356.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">74%</text>
+<text x="577.0" y="372.0" text-anchor="middle" font-size="10.5" fill="#506478">37-13</text>
+<rect x="617" y="331" width="76" height="54" rx="4" fill="#cadeeb"/>
+<text x="655.0" y="356.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">60%</text>
+<text x="655.0" y="372.0" text-anchor="middle" font-size="10.5" fill="#506478">30-20</text>
+<rect x="695" y="331" width="76" height="54" rx="4" fill="#e5eef4"/>
+<text x="733.0" y="356.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">54%</text>
+<text x="733.0" y="372.0" text-anchor="middle" font-size="10.5" fill="#506478">27-23</text>
+<rect x="773" y="331" width="76" height="54" rx="4" fill="#66a5c9"/>
+<text x="811.0" y="356.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">82%</text>
+<text x="811.0" y="372.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">41-9</text>
+<rect x="851" y="331" width="76" height="54" rx="4" fill="#8bbad5"/>
+<text x="889.0" y="356.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">74%</text>
+<text x="889.0" y="372.0" text-anchor="middle" font-size="10.5" fill="#506478">37-13</text>
+<rect x="947" y="331" width="94" height="54" rx="4" fill="#deeaf1" stroke="#cfd9e3" stroke-width="1"/>
+<text x="994.0" y="356.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2634">55.6%</text>
+<text x="994.0" y="372.0" text-anchor="middle" font-size="10.5" fill="#506478">250-200</text>
+<text x="136" y="411.0" text-anchor="end" font-size="13" font-weight="700" fill="#1b2c40">#5 爱丽丝</text>
+<text x="136" y="427.0" text-anchor="end" font-size="10.5" fill="#6b7f93">Arisu</text>
+<rect x="149" y="387" width="76" height="54" rx="4" fill="#d3e3ee"/>
+<text x="187.0" y="412.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">58%</text>
+<text x="187.0" y="428.0" text-anchor="middle" font-size="10.5" fill="#506478">29-21</text>
+<rect x="227" y="387" width="76" height="54" rx="4" fill="#f1e1e4"/>
+<text x="265.0" y="412.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">44%</text>
+<text x="265.0" y="428.0" text-anchor="middle" font-size="10.5" fill="#506478">22-28</text>
+<rect x="305" y="387" width="76" height="54" rx="4" fill="#8bbad5"/>
+<text x="343.0" y="412.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">74%</text>
+<text x="343.0" y="428.0" text-anchor="middle" font-size="10.5" fill="#506478">37-13</text>
+<rect x="383" y="387" width="76" height="54" rx="4" fill="#81b4d2"/>
+<text x="421.0" y="412.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">76%</text>
+<text x="421.0" y="428.0" text-anchor="middle" font-size="10.5" fill="#506478">38-12</text>
+<rect x="461" y="387" width="76" height="54" rx="4" fill="#edf1f5" stroke="#dde4ec" stroke-width="1"/>
+<text x="499.0" y="419.0" text-anchor="middle" font-size="13" fill="#8b9bae">—</text>
+<rect x="539" y="387" width="76" height="54" rx="4" fill="#b8d4e4"/>
+<text x="577.0" y="412.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">64%</text>
+<text x="577.0" y="428.0" text-anchor="middle" font-size="10.5" fill="#506478">32-18</text>
+<rect x="617" y="387" width="76" height="54" rx="4" fill="#f5f0f3"/>
+<text x="655.0" y="412.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">48%</text>
+<text x="655.0" y="428.0" text-anchor="middle" font-size="10.5" fill="#506478">24-26</text>
+<rect x="695" y="387" width="76" height="54" rx="4" fill="#d46e76"/>
+<text x="733.0" y="412.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">14%</text>
+<text x="733.0" y="428.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">7-43</text>
+<rect x="773" y="387" width="76" height="54" rx="4" fill="#e3abb1"/>
+<text x="811.0" y="412.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">30%</text>
+<text x="811.0" y="428.0" text-anchor="middle" font-size="10.5" fill="#506478">15-35</text>
+<rect x="851" y="387" width="76" height="54" rx="4" fill="#9dc4db"/>
+<text x="889.0" y="412.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">70%</text>
+<text x="889.0" y="428.0" text-anchor="middle" font-size="10.5" fill="#506478">35-15</text>
+<rect x="947" y="387" width="94" height="54" rx="4" fill="#e9f0f5" stroke="#cfd9e3" stroke-width="1"/>
+<text x="994.0" y="412.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2634">53.1%</text>
+<text x="994.0" y="428.0" text-anchor="middle" font-size="10.5" fill="#506478">239-211</text>
+<text x="136" y="467.0" text-anchor="end" font-size="13" font-weight="700" fill="#1b2c40">#6 纱织</text>
+<text x="136" y="483.0" text-anchor="end" font-size="10.5" fill="#6b7f93">Saori</text>
+<rect x="149" y="443" width="76" height="54" rx="4" fill="#e9c2c7"/>
+<text x="187.0" y="468.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">36%</text>
+<text x="187.0" y="484.0" text-anchor="middle" font-size="10.5" fill="#506478">18-32</text>
+<rect x="227" y="443" width="76" height="54" rx="4" fill="#e7bbbf"/>
+<text x="265.0" y="468.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">34%</text>
+<text x="265.0" y="484.0" text-anchor="middle" font-size="10.5" fill="#506478">17-33</text>
+<rect x="305" y="443" width="76" height="54" rx="4" fill="#ebcace"/>
+<text x="343.0" y="468.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">38%</text>
+<text x="343.0" y="484.0" text-anchor="middle" font-size="10.5" fill="#506478">19-31</text>
+<rect x="383" y="443" width="76" height="54" rx="4" fill="#df9ca2"/>
+<text x="421.0" y="468.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">26%</text>
+<text x="421.0" y="484.0" text-anchor="middle" font-size="10.5" fill="#506478">13-37</text>
+<rect x="461" y="443" width="76" height="54" rx="4" fill="#e9c2c7"/>
+<text x="499.0" y="468.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">36%</text>
+<text x="499.0" y="484.0" text-anchor="middle" font-size="10.5" fill="#506478">18-32</text>
+<rect x="539" y="443" width="76" height="54" rx="4" fill="#edf1f5" stroke="#dde4ec" stroke-width="1"/>
+<text x="577.0" y="475.0" text-anchor="middle" font-size="13" fill="#8b9bae">—</text>
+<rect x="617" y="443" width="76" height="54" rx="4" fill="#dce8f1"/>
+<text x="655.0" y="468.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">56%</text>
+<text x="655.0" y="484.0" text-anchor="middle" font-size="10.5" fill="#506478">28-22</text>
+<rect x="695" y="443" width="76" height="54" rx="4" fill="#d3e3ee"/>
+<text x="733.0" y="468.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">58%</text>
+<text x="733.0" y="484.0" text-anchor="middle" font-size="10.5" fill="#506478">29-21</text>
+<rect x="773" y="443" width="76" height="54" rx="4" fill="#a6c9de"/>
+<text x="811.0" y="468.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">68%</text>
+<text x="811.0" y="484.0" text-anchor="middle" font-size="10.5" fill="#506478">34-16</text>
+<rect x="851" y="443" width="76" height="54" rx="4" fill="#6faacc"/>
+<text x="889.0" y="468.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">80%</text>
+<text x="889.0" y="484.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">40-10</text>
+<rect x="947" y="443" width="94" height="54" rx="4" fill="#f5f0f3" stroke="#cfd9e3" stroke-width="1"/>
+<text x="994.0" y="468.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2634">48.0%</text>
+<text x="994.0" y="484.0" text-anchor="middle" font-size="10.5" fill="#506478">216-234</text>
+<text x="136" y="523.0" text-anchor="end" font-size="13" font-weight="700" fill="#1b2c40">#7 莉音</text>
+<text x="136" y="539.0" text-anchor="end" font-size="10.5" fill="#6b7f93">Rio</text>
+<rect x="149" y="499" width="76" height="54" rx="4" fill="#f1e1e4"/>
+<text x="187.0" y="524.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">44%</text>
+<text x="187.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#506478">22-28</text>
+<rect x="227" y="499" width="76" height="54" rx="4" fill="#e1a4a9"/>
+<text x="265.0" y="524.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">28%</text>
+<text x="265.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#506478">14-36</text>
+<rect x="305" y="499" width="76" height="54" rx="4" fill="#eef3f7"/>
+<text x="343.0" y="524.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">52%</text>
+<text x="343.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#506478">26-24</text>
+<rect x="383" y="499" width="76" height="54" rx="4" fill="#edd2d5"/>
+<text x="421.0" y="524.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">40%</text>
+<text x="421.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#506478">20-30</text>
+<rect x="461" y="499" width="76" height="54" rx="4" fill="#eef3f7"/>
+<text x="499.0" y="524.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">52%</text>
+<text x="499.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#506478">26-24</text>
+<rect x="539" y="499" width="76" height="54" rx="4" fill="#f1e1e4"/>
+<text x="577.0" y="524.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">44%</text>
+<text x="577.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#506478">22-28</text>
+<rect x="617" y="499" width="76" height="54" rx="4" fill="#edf1f5" stroke="#dde4ec" stroke-width="1"/>
+<text x="655.0" y="531.0" text-anchor="middle" font-size="13" fill="#8b9bae">—</text>
+<rect x="695" y="499" width="76" height="54" rx="4" fill="#e5eef4"/>
+<text x="733.0" y="524.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">54%</text>
+<text x="733.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#506478">27-23</text>
+<rect x="773" y="499" width="76" height="54" rx="4" fill="#f5f0f3"/>
+<text x="811.0" y="524.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">48%</text>
+<text x="811.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#506478">24-26</text>
+<rect x="851" y="499" width="76" height="54" rx="4" fill="#c1d9e8"/>
+<text x="889.0" y="524.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">62%</text>
+<text x="889.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#506478">31-18-1</text>
+<rect x="947" y="499" width="94" height="54" rx="4" fill="#f4edef" stroke="#cfd9e3" stroke-width="1"/>
+<text x="994.0" y="524.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2634">47.1%</text>
+<text x="994.0" y="540.0" text-anchor="middle" font-size="10.5" fill="#506478">212-237-1</text>
+<text x="136" y="579.0" text-anchor="end" font-size="13" font-weight="700" fill="#1b2c40">#8 星野</text>
+<text x="136" y="595.0" text-anchor="end" font-size="10.5" fill="#6b7f93">Hoshino</text>
+<rect x="149" y="555" width="76" height="54" rx="4" fill="#d87d85"/>
+<text x="187.0" y="580.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">18%</text>
+<text x="187.0" y="596.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">9-41</text>
+<rect x="227" y="555" width="76" height="54" rx="4" fill="#e9c2c7"/>
+<text x="265.0" y="580.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">36%</text>
+<text x="265.0" y="596.0" text-anchor="middle" font-size="10.5" fill="#506478">18-32</text>
+<rect x="305" y="555" width="76" height="54" rx="4" fill="#de949b"/>
+<text x="343.0" y="580.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">24%</text>
+<text x="343.0" y="596.0" text-anchor="middle" font-size="10.5" fill="#506478">12-38</text>
+<rect x="383" y="555" width="76" height="54" rx="4" fill="#f3e9eb"/>
+<text x="421.0" y="580.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">46%</text>
+<text x="421.0" y="596.0" text-anchor="middle" font-size="10.5" fill="#506478">23-27</text>
+<rect x="461" y="555" width="76" height="54" rx="4" fill="#549ac3"/>
+<text x="499.0" y="580.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">86%</text>
+<text x="499.0" y="596.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">43-7</text>
+<rect x="539" y="555" width="76" height="54" rx="4" fill="#efd9dd"/>
+<text x="577.0" y="580.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">42%</text>
+<text x="577.0" y="596.0" text-anchor="middle" font-size="10.5" fill="#506478">21-29</text>
+<rect x="617" y="555" width="76" height="54" rx="4" fill="#f3e9eb"/>
+<text x="655.0" y="580.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">46%</text>
+<text x="655.0" y="596.0" text-anchor="middle" font-size="10.5" fill="#506478">23-27</text>
+<rect x="695" y="555" width="76" height="54" rx="4" fill="#edf1f5" stroke="#dde4ec" stroke-width="1"/>
+<text x="733.0" y="587.0" text-anchor="middle" font-size="13" fill="#8b9bae">—</text>
+<rect x="773" y="555" width="76" height="54" rx="4" fill="#e7bbbf"/>
+<text x="811.0" y="580.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">34%</text>
+<text x="811.0" y="596.0" text-anchor="middle" font-size="10.5" fill="#506478">17-33</text>
+<rect x="851" y="555" width="76" height="54" rx="4" fill="#4290bc"/>
+<text x="889.0" y="580.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">90%</text>
+<text x="889.0" y="596.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">45-5</text>
+<rect x="947" y="555" width="94" height="54" rx="4" fill="#f4ecef" stroke="#cfd9e3" stroke-width="1"/>
+<text x="994.0" y="580.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2634">46.9%</text>
+<text x="994.0" y="596.0" text-anchor="middle" font-size="10.5" fill="#506478">211-239</text>
+<text x="136" y="635.0" text-anchor="end" font-size="13" font-weight="700" fill="#1b2c40">#9 宫子</text>
+<text x="136" y="651.0" text-anchor="end" font-size="10.5" fill="#6b7f93">Miyako</text>
+<rect x="149" y="611" width="76" height="54" rx="4" fill="#ce5760"/>
+<text x="187.0" y="636.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">8%</text>
+<text x="187.0" y="652.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">4-46</text>
+<rect x="227" y="611" width="76" height="54" rx="4" fill="#da858c"/>
+<text x="265.0" y="636.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">20%</text>
+<text x="265.0" y="652.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">10-40</text>
+<rect x="305" y="611" width="76" height="54" rx="4" fill="#ca4752"/>
+<text x="343.0" y="636.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">4%</text>
+<text x="343.0" y="652.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">2-48</text>
+<rect x="383" y="611" width="76" height="54" rx="4" fill="#d87d85"/>
+<text x="421.0" y="636.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">18%</text>
+<text x="421.0" y="652.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">9-41</text>
+<rect x="461" y="611" width="76" height="54" rx="4" fill="#9dc4db"/>
+<text x="499.0" y="636.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">70%</text>
+<text x="499.0" y="652.0" text-anchor="middle" font-size="10.5" fill="#506478">35-15</text>
+<rect x="539" y="611" width="76" height="54" rx="4" fill="#e5b3b8"/>
+<text x="577.0" y="636.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">32%</text>
+<text x="577.0" y="652.0" text-anchor="middle" font-size="10.5" fill="#506478">16-34</text>
+<rect x="617" y="611" width="76" height="54" rx="4" fill="#eef3f7"/>
+<text x="655.0" y="636.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">52%</text>
+<text x="655.0" y="652.0" text-anchor="middle" font-size="10.5" fill="#506478">26-24</text>
+<rect x="695" y="611" width="76" height="54" rx="4" fill="#afcee1"/>
+<text x="733.0" y="636.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">66%</text>
+<text x="733.0" y="652.0" text-anchor="middle" font-size="10.5" fill="#506478">33-17</text>
+<rect x="773" y="611" width="76" height="54" rx="4" fill="#edf1f5" stroke="#dde4ec" stroke-width="1"/>
+<text x="811.0" y="643.0" text-anchor="middle" font-size="13" fill="#8b9bae">—</text>
+<rect x="851" y="611" width="76" height="54" rx="4" fill="#e9c2c7"/>
+<text x="889.0" y="636.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">36%</text>
+<text x="889.0" y="652.0" text-anchor="middle" font-size="10.5" fill="#506478">18-32</text>
+<rect x="947" y="611" width="94" height="54" rx="4" fill="#e7bbbf" stroke="#cfd9e3" stroke-width="1"/>
+<text x="994.0" y="636.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2634">34.0%</text>
+<text x="994.0" y="652.0" text-anchor="middle" font-size="10.5" fill="#506478">153-297</text>
+<text x="136" y="691.0" text-anchor="end" font-size="13" font-weight="700" fill="#1b2c40">#10 阿露</text>
+<text x="136" y="707.0" text-anchor="end" font-size="10.5" fill="#6b7f93">Aru</text>
+<rect x="149" y="667" width="76" height="54" rx="4" fill="#e7bbbf"/>
+<text x="187.0" y="692.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">34%</text>
+<text x="187.0" y="708.0" text-anchor="middle" font-size="10.5" fill="#506478">17-33</text>
+<rect x="227" y="667" width="76" height="54" rx="4" fill="#df9ca2"/>
+<text x="265.0" y="692.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">26%</text>
+<text x="265.0" y="708.0" text-anchor="middle" font-size="10.5" fill="#506478">13-37</text>
+<rect x="305" y="667" width="76" height="54" rx="4" fill="#e3abb1"/>
+<text x="343.0" y="692.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">30%</text>
+<text x="343.0" y="708.0" text-anchor="middle" font-size="10.5" fill="#506478">15-34-1</text>
+<rect x="383" y="667" width="76" height="54" rx="4" fill="#df9ca2"/>
+<text x="421.0" y="692.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">26%</text>
+<text x="421.0" y="708.0" text-anchor="middle" font-size="10.5" fill="#506478">13-37</text>
+<rect x="461" y="667" width="76" height="54" rx="4" fill="#e3abb1"/>
+<text x="499.0" y="692.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">30%</text>
+<text x="499.0" y="708.0" text-anchor="middle" font-size="10.5" fill="#506478">15-35</text>
+<rect x="539" y="667" width="76" height="54" rx="4" fill="#da858c"/>
+<text x="577.0" y="692.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">20%</text>
+<text x="577.0" y="708.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">10-40</text>
+<rect x="617" y="667" width="76" height="54" rx="4" fill="#e9c2c7"/>
+<text x="655.0" y="692.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">36%</text>
+<text x="655.0" y="708.0" text-anchor="middle" font-size="10.5" fill="#506478">18-31-1</text>
+<rect x="695" y="667" width="76" height="54" rx="4" fill="#d05e68"/>
+<text x="733.0" y="692.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">10%</text>
+<text x="733.0" y="708.0" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,0.85)">5-45</text>
+<rect x="773" y="667" width="76" height="54" rx="4" fill="#b8d4e4"/>
+<text x="811.0" y="692.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a2634">64%</text>
+<text x="811.0" y="708.0" text-anchor="middle" font-size="10.5" fill="#506478">32-18</text>
+<rect x="851" y="667" width="76" height="54" rx="4" fill="#edf1f5" stroke="#dde4ec" stroke-width="1"/>
+<text x="889.0" y="699.0" text-anchor="middle" font-size="13" fill="#8b9bae">—</text>
+<rect x="947" y="667" width="94" height="54" rx="4" fill="#e4aeb3" stroke="#cfd9e3" stroke-width="1"/>
+<text x="994.0" y="692.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1a2634">30.7%</text>
+<text x="994.0" y="708.0" text-anchor="middle" font-size="10.5" fill="#506478">138-310-2</text>
+<rect x="378.0" y="748" width="320" height="14" rx="7" fill="url(#scale)" stroke="#d0d8e2" stroke-width="1"/>
+<text x="378.0" y="779" text-anchor="middle" font-size="11.5" fill="#4e6175">0%（劣势）</text>
+<text x="538.0" y="779" text-anchor="middle" font-size="11.5" fill="#4e6175">50%（均势）</text>
+<text x="698.0" y="779" text-anchor="middle" font-size="11.5" fill="#4e6175">100%（优势）</text>
+</svg></div>
+  </section>
+
+  <section class="card" id="sec-quadrant">
+    <h2>输出 vs 坦度象限分布<small>气泡大小/颜色表示循环赛总胜率</small></h2>
+    <div class="svg-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="100%" style="max-width:760px;height:auto;display:block;margin:0 auto" font-family="Microsoft YaHei, PingFang SC, Segoe UI, sans-serif">
+<rect width="760" height="420" rx="8" fill="#ffffff"/>
+<text x="76" y="26" font-size="15" font-weight="700" fill="#132238">强度象限图：含 EX 理论 DPS vs 综合坦度（气泡颜色 = 实战胜率）</text>
+<line x1="76.0" y1="46" x2="76.0" y2="364" stroke="#edf1f5" stroke-width="1"/>
+<text x="76.0" y="382" text-anchor="middle" font-size="11" fill="#6b7f93">137</text>
+<line x1="236.5" y1="46" x2="236.5" y2="364" stroke="#edf1f5" stroke-width="1"/>
+<text x="236.5" y="382" text-anchor="middle" font-size="11" fill="#6b7f93">225</text>
+<line x1="397.0" y1="46" x2="397.0" y2="364" stroke="#edf1f5" stroke-width="1"/>
+<text x="397.0" y="382" text-anchor="middle" font-size="11" fill="#6b7f93">313</text>
+<line x1="557.5" y1="46" x2="557.5" y2="364" stroke="#edf1f5" stroke-width="1"/>
+<text x="557.5" y="382" text-anchor="middle" font-size="11" fill="#6b7f93">401</text>
+<line x1="718.0" y1="46" x2="718.0" y2="364" stroke="#edf1f5" stroke-width="1"/>
+<text x="718.0" y="382" text-anchor="middle" font-size="11" fill="#6b7f93">489</text>
+<line x1="76" y1="364.0" x2="718" y2="364.0" stroke="#edf1f5" stroke-width="1"/>
+<text x="68" y="368.0" text-anchor="end" font-size="11" fill="#6b7f93">3500</text>
+<line x1="76" y1="284.5" x2="718" y2="284.5" stroke="#edf1f5" stroke-width="1"/>
+<text x="68" y="288.5" text-anchor="end" font-size="11" fill="#6b7f93">4533</text>
+<line x1="76" y1="205.0" x2="718" y2="205.0" stroke="#edf1f5" stroke-width="1"/>
+<text x="68" y="209.0" text-anchor="end" font-size="11" fill="#6b7f93">5566</text>
+<line x1="76" y1="125.5" x2="718" y2="125.5" stroke="#edf1f5" stroke-width="1"/>
+<text x="68" y="129.5" text-anchor="end" font-size="11" fill="#6b7f93">6599</text>
+<line x1="76" y1="46.0" x2="718" y2="46.0" stroke="#edf1f5" stroke-width="1"/>
+<text x="68" y="50.0" text-anchor="end" font-size="11" fill="#6b7f93">7632</text>
+<line x1="443.9" y1="46" x2="443.9" y2="364" stroke="#9ab0c4" stroke-dasharray="5,4" stroke-width="1.2"/>
+<line x1="76" y1="242.8" x2="718" y2="242.8" stroke="#9ab0c4" stroke-dasharray="5,4" stroke-width="1.2"/>
+<text x="714" y="62" text-anchor="end" font-size="11" fill="#6c8499">高输出 · 高坦度</text>
+<text x="82" y="62" text-anchor="start" font-size="11" fill="#6c8499">低输出 · 高坦度（重装）</text>
+<text x="714" y="356" text-anchor="end" font-size="11" fill="#6c8499">高输出 · 低坦度（玻璃炮）</text>
+<text x="397.0" y="406" text-anchor="middle" font-size="12" fill="#445b71">含 EX 100% 命中持续 DPS（对平均防御）</text>
+<text transform="translate(18,205.0) rotate(-90)" text-anchor="middle" font-size="12" fill="#445b71">综合坦度 EHP</text>
+<circle cx="419.9" cy="264.7" r="19.0" fill="#b7d3e4" fill-opacity="0.88" stroke="#1b334a" stroke-width="1.5"/>
+<text x="443.9" y="254.7" text-anchor="start" font-size="11.5" font-weight="700" fill="#16293d">日奈 (64%)</text>
+<circle cx="516.5" cy="277.8" r="18.8" fill="#bcd6e6" fill-opacity="0.88" stroke="#1b334a" stroke-width="1.5"/>
+<text x="540.3" y="281.8" text-anchor="start" font-size="11.5" font-weight="700" fill="#16293d">梓 (63%)</text>
+<circle cx="617.8" cy="258.4" r="18.0" fill="#d8e6ef" fill-opacity="0.88" stroke="#1b334a" stroke-width="1.5"/>
+<text x="640.7" y="272.4" text-anchor="start" font-size="11.5" font-weight="700" fill="#16293d">尼禄 (57%)</text>
+<circle cx="346.4" cy="230.3" r="17.8" fill="#deeaf1" fill-opacity="0.88" stroke="#1b334a" stroke-width="1.5"/>
+<text x="369.2" y="234.3" text-anchor="start" font-size="11.5" font-weight="700" fill="#16293d">未花 (56%)</text>
+<circle cx="525.9" cy="283.5" r="17.4" fill="#e9f0f5" fill-opacity="0.88" stroke="#1b334a" stroke-width="1.5"/>
+<text x="548.4" y="287.5" text-anchor="start" font-size="11.5" font-weight="700" fill="#16293d">爱丽丝 (53%)</text>
+<circle cx="421.1" cy="267.7" r="16.7" fill="#f5f0f3" fill-opacity="0.88" stroke="#1b334a" stroke-width="1.5"/>
+<text x="442.9" y="281.7" text-anchor="start" font-size="11.5" font-weight="700" fill="#16293d">纱织 (48%)</text>
+<circle cx="612.7" cy="264.1" r="16.6" fill="#f4edef" fill-opacity="0.88" stroke="#1b334a" stroke-width="1.5"/>
+<text x="634.3" y="268.1" text-anchor="start" font-size="11.5" font-weight="700" fill="#16293d">莉音 (47%)</text>
+<circle cx="158.0" cy="80.6" r="16.6" fill="#f4ecef" fill-opacity="0.88" stroke="#1b334a" stroke-width="1.5"/>
+<text x="179.6" y="84.6" text-anchor="start" font-size="11.5" font-weight="700" fill="#16293d">星野 (47%)</text>
+<circle cx="462.9" cy="163.5" r="14.8" fill="#e7bbbf" fill-opacity="0.88" stroke="#e7bbbf" stroke-width="1.5"/>
+<text x="482.6" y="167.5" text-anchor="start" font-size="11.5" font-weight="700" fill="#16293d">宫子 (34%)</text>
+<circle cx="357.4" cy="337.1" r="14.3" fill="#e4aeb3" fill-opacity="0.88" stroke="#e4aeb3" stroke-width="1.5"/>
+<text x="376.7" y="327.1" text-anchor="start" font-size="11.5" font-weight="700" fill="#16293d">阿露 (31%)</text>
+</svg></div>
+  </section>
+
+  <section class="card" id="sec-rank">
+    <h2>综合强度排行榜<small>按循环赛总胜率降序</small></h2>
+    <table>
+      <thead>
+        <tr>
+          <th>排名</th><th>角色</th><th>状态</th>
+          <th class="num">胜率</th><th class="num">战绩 (W-L-D)</th>
+          <th class="num">纯普攻 DPS</th><th class="num">含 EX DPS</th>
+          <th class="num">综合 EHP</th><th class="num">坦度指数</th>
+          <th class="num">平均时长</th>
+        </tr>
+      </thead>
+      <tbody><tr><td>#1</td><td><strong>日奈</strong> <span class='en'>Hina</span></td><td><span class='badge badge-mid-high'>偏强</span></td><td class='num'><strong>64.2%</strong></td><td class='num'>289-161-0</td><td class='num'>271.8</td><td class='num'>325.7</td><td class='num'>4790</td><td class='num'>94.4</td><td class='num'>41.8s</td></tr><tr><td>#2</td><td><strong>梓</strong> <span class='en'>Azusa</span></td><td><span class='badge badge-mid-high'>偏强</span></td><td class='num'><strong>63.1%</strong></td><td class='num'>284-166-0</td><td class='num'>326.7</td><td class='num'>378.7</td><td class='num'>4621</td><td class='num'>91.0</td><td class='num'>37.8s</td></tr><tr><td>#3</td><td><strong>尼禄</strong> <span class='en'>Neru (School Uniform)</span></td><td><span class='badge badge-ok'>均衡</span></td><td class='num'><strong>56.9%</strong></td><td class='num'>256-193-1</td><td class='num'>481.5</td><td class='num'>434.3</td><td class='num'>4872</td><td class='num'>96.0</td><td class='num'>44.1s</td></tr><tr><td>#4</td><td><strong>未花</strong> <span class='en'>Mika</span></td><td><span class='badge badge-ok'>均衡</span></td><td class='num'><strong>55.6%</strong></td><td class='num'>250-200-0</td><td class='num'>288.3</td><td class='num'>285.4</td><td class='num'>5237</td><td class='num'>103.2</td><td class='num'>40.7s</td></tr><tr><td>#5</td><td><strong>爱丽丝</strong> <span class='en'>Arisu (Battle)</span></td><td><span class='badge badge-ok'>均衡</span></td><td class='num'><strong>53.1%</strong></td><td class='num'>239-211-0</td><td class='num'>147.6</td><td class='num'>383.9</td><td class='num'>4546</td><td class='num'>89.6</td><td class='num'>18.0s</td></tr><tr><td>#6</td><td><strong>纱织</strong> <span class='en'>Saori</span></td><td><span class='badge badge-ok'>均衡</span></td><td class='num'><strong>48.0%</strong></td><td class='num'>216-234-0</td><td class='num'>294.4</td><td class='num'>326.4</td><td class='num'>4751</td><td class='num'>93.6</td><td class='num'>31.6s</td></tr><tr><td>#7</td><td><strong>莉音</strong> <span class='en'>Rio (Battle)</span></td><td><span class='badge badge-ok'>均衡</span></td><td class='num'><strong>47.1%</strong></td><td class='num'>212-237-1</td><td class='num'>147.9</td><td class='num'>431.5</td><td class='num'>4798</td><td class='num'>94.5</td><td class='num'>36.2s</td></tr><tr><td>#8</td><td><strong>星野</strong> <span class='en'>Hoshino (Battle)</span></td><td><span class='badge badge-ok'>均衡</span></td><td class='num'><strong>46.9%</strong></td><td class='num'>211-239-0</td><td class='num'>200.2</td><td class='num'>182.0</td><td class='num'>7182</td><td class='num'>141.5</td><td class='num'>41.6s</td></tr><tr><td>#9</td><td><strong>宫子</strong> <span class='en'>Miyako</span></td><td><span class='badge badge-mid-low'>偏弱</span></td><td class='num'><strong>34.0%</strong></td><td class='num'>153-297-0</td><td class='num'>335.0</td><td class='num'>349.3</td><td class='num'>6106</td><td class='num'>120.3</td><td class='num'>59.7s</td></tr><tr><td>#10</td><td><strong>阿露</strong> <span class='en'>Aru</span></td><td><span class='badge badge-low'>过弱</span></td><td class='num'><strong>30.7%</strong></td><td class='num'>138-310-2</td><td class='num'>241.9</td><td class='num'>291.4</td><td class='num'>3850</td><td class='num'>75.9</td><td class='num'>25.7s</td></tr></tbody>
+    </table>
+  </section>
+
+  <div class="two-col" id="sec-dps">
+    <section class="card">
+      <h2>实际 DPS · 不含 EX<small>优先蹲射 · 目标防御 76</small></h2>
+      <table>
+        <thead><tr><th>角色</th><th class="num">蹲射</th><th class='num'>100% 命中</th><th class='num'>80% 命中</th><th class='num'>60% 命中</th><th class='num'>40% 命中</th></tr></thead>
+        <tbody><tr><td><strong>尼禄</strong> <span class='en'>Neru</span></td><td class='num'>+25%</td><td class='num'>481.5</td><td class='num'>385.2</td><td class='num'>288.9</td><td class='num'>192.6</td></tr><tr><td><strong>宫子</strong> <span class='en'>Miyako</span></td><td class='num'>+25%</td><td class='num'>335.0</td><td class='num'>268.0</td><td class='num'>201.0</td><td class='num'>134.0</td></tr><tr><td><strong>梓</strong> <span class='en'>Azusa</span></td><td class='num'>+25%</td><td class='num'>326.7</td><td class='num'>261.4</td><td class='num'>196.0</td><td class='num'>130.7</td></tr><tr><td><strong>纱织</strong> <span class='en'>Saori</span></td><td class='num'>+25%</td><td class='num'>294.4</td><td class='num'>235.5</td><td class='num'>176.6</td><td class='num'>117.8</td></tr><tr><td><strong>未花</strong> <span class='en'>Mika</span></td><td class='num'>—</td><td class='num'>288.3</td><td class='num'>230.7</td><td class='num'>173.0</td><td class='num'>115.3</td></tr><tr><td><strong>日奈</strong> <span class='en'>Hina</span></td><td class='num'>—</td><td class='num'>271.8</td><td class='num'>217.4</td><td class='num'>163.1</td><td class='num'>108.7</td></tr><tr><td><strong>阿露</strong> <span class='en'>Aru</span></td><td class='num'>+60%</td><td class='num'>241.9</td><td class='num'>193.5</td><td class='num'>145.1</td><td class='num'>96.8</td></tr><tr><td><strong>星野</strong> <span class='en'>Hoshino</span></td><td class='num'>—</td><td class='num'>200.2</td><td class='num'>160.2</td><td class='num'>120.1</td><td class='num'>80.1</td></tr><tr><td><strong>莉音</strong> <span class='en'>Rio</span></td><td class='num'>+25%</td><td class='num'>147.9</td><td class='num'>118.3</td><td class='num'>88.7</td><td class='num'>59.2</td></tr><tr><td><strong>爱丽丝</strong> <span class='en'>Arisu</span></td><td class='num'>—</td><td class='num'>147.6</td><td class='num'>118.1</td><td class='num'>88.6</td><td class='num'>59.0</td></tr></tbody>
+      </table>
+    </section>
+    <section class="card">
+      <h2>实际 DPS · 含 EX<small>600s 稳态循环 · 计入宫子减防</small></h2>
+      <table>
+        <thead><tr><th>角色</th><th class="num">蹲射</th><th class='num'>100% 命中</th><th class='num'>80% 命中</th><th class='num'>60% 命中</th><th class='num'>40% 命中</th></tr></thead>
+        <tbody><tr><td><strong>尼禄</strong> <span class='en'>Neru</span></td><td class='num'>+25%</td><td class='num'>434.3</td><td class='num'>347.4</td><td class='num'>260.6</td><td class='num'>173.7</td></tr><tr><td><strong>莉音</strong> <span class='en'>Rio</span></td><td class='num'>+25%</td><td class='num'>431.5</td><td class='num'>345.2</td><td class='num'>258.9</td><td class='num'>172.6</td></tr><tr><td><strong>爱丽丝</strong> <span class='en'>Arisu</span></td><td class='num'>—</td><td class='num'>383.9</td><td class='num'>307.1</td><td class='num'>230.3</td><td class='num'>153.5</td></tr><tr><td><strong>梓</strong> <span class='en'>Azusa</span></td><td class='num'>+25%</td><td class='num'>378.7</td><td class='num'>303.0</td><td class='num'>227.2</td><td class='num'>151.5</td></tr><tr><td><strong>宫子</strong> <span class='en'>Miyako</span></td><td class='num'>+25%</td><td class='num'>349.3</td><td class='num'>279.4</td><td class='num'>209.6</td><td class='num'>139.7</td></tr><tr><td><strong>纱织</strong> <span class='en'>Saori</span></td><td class='num'>+25%</td><td class='num'>326.4</td><td class='num'>261.1</td><td class='num'>195.8</td><td class='num'>130.5</td></tr><tr><td><strong>日奈</strong> <span class='en'>Hina</span></td><td class='num'>—</td><td class='num'>325.7</td><td class='num'>260.5</td><td class='num'>195.4</td><td class='num'>130.3</td></tr><tr><td><strong>阿露</strong> <span class='en'>Aru</span></td><td class='num'>+60%</td><td class='num'>291.4</td><td class='num'>233.1</td><td class='num'>174.8</td><td class='num'>116.6</td></tr><tr><td><strong>未花</strong> <span class='en'>Mika</span></td><td class='num'>—</td><td class='num'>285.4</td><td class='num'>228.3</td><td class='num'>171.2</td><td class='num'>114.1</td></tr><tr><td><strong>星野</strong> <span class='en'>Hoshino</span></td><td class='num'>—</td><td class='num'>182.0</td><td class='num'>145.6</td><td class='num'>109.2</td><td class='num'>72.8</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="card" id="sec-tank">
+    <h2>坦度参数详情（EHP）<small>均值 5076 = 100.0 指数 · 含 1 次治疗包 (150 HP)</small></h2>
+    <table>
+      <thead>
+        <tr>
+          <th>角色</th><th class="num">HP</th><th class="num">防御</th>
+          <th class="num">基础 EHP</th><th class="num">EX 防覆盖</th>
+          <th class="num">机制 EHP</th><th class="num">综合 EHP</th>
+          <th class="num">坦度指数</th><th>机制说明</th>
+        </tr>
+      </thead>
+      <tbody><tr><td><strong>星野</strong> <span class='en'>Hoshino</span></td><td class='num'>2880</td><td class='num'>50</td><td class='num'>4320</td><td class='num'>9.0%</td><td class='num'>6505</td><td class='num'><strong>7182</strong></td><td class='num'>141.5</td><td class='note-cell'>02 持盾减伤 50%→70% (冲刺覆盖 60% · 防+20%) · 按 50% 正面格挡计</td></tr><tr><td><strong>宫子</strong> <span class='en'>Miyako</span></td><td class='num'>2100</td><td class='num'>95</td><td class='num'>4095</td><td class='num'>3.5%</td><td class='num'>5711</td><td class='num'><strong>6106</strong></td><td class='num'>120.3</td><td class='note-cell'>EX 护甲 +500 (12s/22s ≈ 1.59次)</td></tr><tr><td><strong>未花</strong> <span class='en'>Mika</span></td><td class='num'>2150</td><td class='num'>95</td><td class='num'>4192</td><td class='num'>15.4%</td><td class='num'>4416</td><td class='num'><strong>5237</strong></td><td class='num'>103.2</td><td class='note-cell'>EX 期间防御翻倍</td></tr><tr><td><strong>尼禄</strong> <span class='en'>Neru</span></td><td class='num'>1850</td><td class='num'>85</td><td class='num'>3422</td><td class='num'>22.1%</td><td class='num'>3679</td><td class='num'><strong>4872</strong></td><td class='num'>96.0</td><td class='note-cell'>EX 期间防御翻倍</td></tr><tr><td><strong>莉音</strong> <span class='en'>Rio</span></td><td class='num'>2200</td><td class='num'>80</td><td class='num'>3960</td><td class='num'>5.6%</td><td class='num'>4029</td><td class='num'><strong>4798</strong></td><td class='num'>94.5</td><td class='note-cell'>EX 期间防御翻倍</td></tr><tr><td><strong>日奈</strong> <span class='en'>Hina</span></td><td class='num'>2000</td><td class='num'>75</td><td class='num'>3500</td><td class='num'>16.7%</td><td class='num'>3685</td><td class='num'><strong>4790</strong></td><td class='num'>94.4</td><td class='note-cell'>EX 期间防御翻倍</td></tr><tr><td><strong>纱织</strong> <span class='en'>Saori</span></td><td class='num'>2000</td><td class='num'>85</td><td class='num'>3700</td><td class='num'>8.4%</td><td class='num'>3801</td><td class='num'><strong>4751</strong></td><td class='num'>93.6</td><td class='note-cell'>EX 期间防御翻倍</td></tr><tr><td><strong>梓</strong> <span class='en'>Azusa</span></td><td class='num'>2000</td><td class='num'>75</td><td class='num'>3500</td><td class='num'>5.1%</td><td class='num'>3555</td><td class='num'><strong>4621</strong></td><td class='num'>91.0</td><td class='note-cell'>EX 期间防御翻倍</td></tr><tr><td><strong>爱丽丝</strong> <span class='en'>Arisu</span></td><td class='num'>2400</td><td class='num'>60</td><td class='num'>3840</td><td class='num'>0.2%</td><td class='num'>3842</td><td class='num'><strong>4546</strong></td><td class='num'>89.6</td><td class='note-cell'>无额外减伤/护甲（EX 可立即打断移动）</td></tr><tr><td><strong>阿露</strong> <span class='en'>Aru</span></td><td class='num'>2050</td><td class='num'>60</td><td class='num'>3280</td><td class='num'>5.6%</td><td class='num'>3330</td><td class='num'><strong>3850</strong></td><td class='num'>75.9</td><td class='note-cell'>EX 期间防御翻倍</td></tr></tbody>
+    </table>
+    <p class="foot">
+      补充说明：星野 02 正面 100% 满格挡理论上限综合 EHP = <strong>13042</strong>；
+      星野 01 进攻形态参考（100% 命中）：不含 EX <strong>193.0</strong> / 含 EX <strong>205.2</strong>。<br/>
+      爱丽丝激光若按当前 <code>laserDodgeChance=65%</code> 折算后的含 EX DPS：<strong>100%: 230.1 / 80%: 184.1 / 60%: 138.1 / 40%: 92.0</strong>（上表含 EX 列为全命中上限）。
+    </p>
+  </section>
+</div>
+</body>
+</html>

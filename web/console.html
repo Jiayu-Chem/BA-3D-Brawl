@@ -88,6 +88,36 @@
     #apply:hover {
       background: #9cf2ff;
     }
+    #runBalance {
+      background: #1b5073;
+      color: #eefaff;
+      border: 1px solid #48b8d6;
+      padding: 10px 16px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    #runBalance:hover {
+      background: #246893;
+      border-color: #82efff;
+      color: white;
+    }
+    #openReport {
+      color: #8eeeff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid #8eeeff4d;
+    }
+    #openReport:hover {
+      background: #ffffff14;
+      color: white;
+    }
+    #openReport[hidden] {
+      display: none;
+    }
     output {
       margin-left: auto;
       color: #abeaff;
@@ -469,6 +499,8 @@
     <div class="bar">
       <h1><small>BA STUDIO　/　TRAINING &amp; DUEL</small>数值控制台</h1>
       <output id="message" role="status">读取中…</output
+      ><a id="openReport" href="/balance-report" target="_blank" rel="noopener" hidden>查看报告</a
+      ><button type="button" id="runBalance">平衡性测试</button
       ><button id="apply" form="editor" disabled>Apply</button>
     </div>
   </header>

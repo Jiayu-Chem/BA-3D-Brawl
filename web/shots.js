@@ -806,6 +806,15 @@ export function range(scene, obstacles, student, arena, player, rules, options =
     // Respawns and round resets teleport actors. Never sweep across that jump.
     for (const body of bodies) body.box = null
   }
+  function activeLasers(victim) {
+    const list = []
+    if (player.laser?.hazard && hostile(player, victim)) list.push(player.laser)
+    for (const bot of opponents) {
+      const laser = bot.unit.laser
+      if (laser?.hazard && hostile(bot.unit, victim)) list.push(laser)
+    }
+    return list
+  }
   return {
     shoot,
     muzzleBlocked,
@@ -816,6 +825,7 @@ export function range(scene, obstacles, student, arena, player, rules, options =
     fireEnemy: launch,
     hasLineOfSight,
     hasCover,
+    activeLasers,
     update,
     clear,
   }

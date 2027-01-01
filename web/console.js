@@ -58,6 +58,7 @@ const AI_PRESETS = {
     exCooldownMin: 14,
     moveSpeedScale: 0.6,
     kneelChance: 20,
+    laserDodgeChance: 30,
   },
   default: defaults.ai,
   standard: {
@@ -81,6 +82,7 @@ const AI_PRESETS = {
     exCooldownMin: 8,
     moveSpeedScale: 0.84,
     kneelChance: 30,
+    laserDodgeChance: 65,
   },
   challenge: {
     hpScale: 1.2,
@@ -103,6 +105,7 @@ const AI_PRESETS = {
     exCooldownMin: 6,
     moveSpeedScale: 0.96,
     kneelChance: 35,
+    laserDodgeChance: 85,
   },
 }
 
@@ -775,6 +778,69 @@ try {
 } catch (error) {
   status(error.message, true)
 }
+
+const runBalanceBtn = $('#runBalance')
+const openReportLink = $('#openReport')
+let balanceTimer = null
+
+async function pollBalanceStatus(openOnFinish = false) {
+  try {
+    const r = await fetch('/balance-status')
+    if (!r.ok) return
+    const info = await r.json()
+    openReportLink.hidden = !info.hasReport
+    if (info.running) {
+      runBalanceBtn.disabled = true
+      runBalanceBtn.textContent = '测试运行中…'
+      status('正在运行 10×10 平衡性与 DPS 测试（默认 4 进程，约 20–25 秒）…')
+      clearTimeout(balanceTimer)
+      balanceTimer = setTimeout(() => pollBalanceStatus(openOnFinish), 1200)
+      return
+    }
+    runBalanceBtn.disabled = false
+    runBalanceBtn.textContent = '平衡性测试'
+    clearTimeout(balanceTimer)
+    balanceTimer = null
+    if (openOnFinish) {
+      if (info.ok) {
+        status('平衡性测试完成（耗时 ' + info.elapsed.toFixed(1) + 's）· 已生成 HTML 报告')
+        window.open('/balance-report?t=' + Date.now(), '_blank', 'noopener')
+      } else {
+        status('测试失败：' + (info.error || '未知错误'), true)
+      }
+    }
+  } catch {
+    runBalanceBtn.disabled = false
+    runBalanceBtn.textContent = '平衡性测试'
+  }
+}
+
+runBalanceBtn.onclick = async () => {
+  if (
+    draft &&
+    count() > 0 &&
+    !confirm(
+      '检测到当前有未保存的数值修改。\n将按“已保存配置”运行测试；若想测试当前修改，请先点击取消并按 Apply。\n\n是否继续按已保存配置运行？',
+    )
+  ) {
+    return
+  }
+  runBalanceBtn.disabled = true
+  runBalanceBtn.textContent = '启动中…'
+  status('正在启动自动化平衡性测试…')
+  try {
+    const r = await fetch('/run-balance', { method: 'POST' })
+    const data = await r.json()
+    if (!r.ok) throw Error(data.error || '启动失败')
+    pollBalanceStatus(true)
+  } catch (error) {
+    runBalanceBtn.disabled = false
+    runBalanceBtn.textContent = '平衡性测试'
+    status('测试启动失败：' + error.message, true)
+  }
+}
+
+pollBalanceStatus(false)
 
 window.addEventListener('beforeunload', (event) => {
   if (draft && count()) {

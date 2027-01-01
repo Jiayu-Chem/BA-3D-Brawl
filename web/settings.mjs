@@ -110,6 +110,7 @@ export const aiGroups = {
     idealDistMin: ['偏好交战近距 · m', 5.5, 1, 30, 0.5],
     idealDistMax: ['偏好交战远距 · m', 11.5, 2, 40, 0.5],
     kneelChance: ['点射蹲下概率 · %', 25, 0, 100, 1],
+    laserDodgeChance: ['躲避爱丽丝 EX 概率 · %', 65, 0, 100, 1],
     strafeSwitchMin: ['横移变向最短 · 秒', 1.4, 0.2, 10, 0.1],
     strafeSwitchMax: ['横移变向最长 · 秒', 2.8, 0.2, 15, 0.1],
     roundLimit: ['对局时间限制 · 秒', 120, 10, 600, 1],

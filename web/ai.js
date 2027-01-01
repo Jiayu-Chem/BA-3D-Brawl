@@ -387,6 +387,10 @@ export async function createOpponent({
   let holdTime = 0
   let healFlash = 0
   let sprinting = false
+  const laserDecisions = new Map()
+  const escapeAngles = [0, 30, -30, 60, -60, 90, -90, 120, -120, 150, -150, 180].map(
+    (d) => (d * Math.PI) / 180,
+  )
 
   function change(name, fade = rules.blendFade ?? 0.13) {
     if (active === name) return
@@ -474,6 +478,7 @@ export async function createOpponent({
     blocked = protectedAction = relocated = false
     holdTime = healFlash = 0
     sprinting = false
+    laserDecisions.clear()
     group.position.set(spawn[0], spawn[1], spawn[2])
     group.rotation.y = 0
     group.visible = true
@@ -600,6 +605,136 @@ export async function createOpponent({
     return { kind, path, low, exposed: best === -Infinity }
   }
 
+  function pickLaserEscapeDir(pos, targetLaser, lasers, enemyPos) {
+    let bx = pos.x - targetLaser.center.x
+    let bz = pos.z - targetLaser.center.z
+    const dist = Math.hypot(bx, bz)
+    if (dist > 0.05) {
+      bx /= dist
+      bz /= dist
+    } else {
+      const ex = enemyPos.x - pos.x
+      const ez = enemyPos.z - pos.z
+      const ed = Math.hypot(ex, ez)
+      if (ed > 0.05) {
+        bx = -ez / ed
+        bz = ex / ed
+      } else {
+        bx = 1
+        bz = 0
+      }
+    }
+    const safeRadius = targetLaser.radius + 0.3
+    const maxMarch = targetLaser.radius + 1.4
+    let bestScore = -Infinity
+    let bestX = bx
+    let bestZ = bz
+    for (const angle of escapeAngles) {
+      const c = Math.cos(angle)
+      const s = Math.sin(angle)
+      const ux = bx * c - bz * s
+      const uz = bx * s + bz * c
+      let reach = 0
+      let clearedTarget = false
+      let clearedAll = false
+      let lastDist = dist
+      for (let stepDist = 0.25; stepDist <= maxMarch; stepDist += 0.25) {
+        const tx = pos.x + ux * stepDist
+        const tz = pos.z + uz * stepDist
+        if (!canStandAt(tx, tz, arena, obstacles)) break
+        reach = stepDist
+        lastDist = Math.hypot(tx - targetLaser.center.x, tz - targetLaser.center.z)
+        if (lastDist >= safeRadius) {
+          clearedTarget = true
+          const hitOther = lasers.some(
+            (other) =>
+              other !== targetLaser &&
+              Math.hypot(tx - other.center.x, tz - other.center.z) < other.radius + 0.25,
+          )
+          if (!hitOther) {
+            clearedAll = true
+            break
+          }
+        }
+      }
+      const score =
+        (clearedAll
+          ? 1000 - reach * 10
+          : clearedTarget
+            ? 500 - reach * 10
+            : lastDist * 10) -
+        Math.abs(angle) * 0.25
+      if (score > bestScore) {
+        bestScore = score
+        bestX = ux
+        bestZ = uz
+      }
+    }
+    return { x: bestX, z: bestZ }
+  }
+
+  function ensureLaserDecision(laser) {
+    let decision = laserDecisions.get(laser)
+    if (!decision || decision.castId !== laser.castId) {
+      const baseChance = Math.max(0, Math.min(100, tuning.laserDodgeChance ?? 65)) / 100
+      // Hoshino (shield form) stands her ground and presses forward rather than dodging.
+      const chance = shield() ? baseChance * 0.25 : baseChance
+      decision = {
+        castId: laser.castId,
+        willDodge: Math.random() < chance,
+        reactTimer: randRange(tuning.reactionMin * 0.4, tuning.reactionMax * 0.8),
+      }
+      laserDecisions.set(laser, decision)
+    }
+    return decision
+  }
+
+  function updateLaserDodge(dt, bullets, enemyPos) {
+    const lasers = bullets.activeLasers?.(fighter)
+    if (!lasers?.length) {
+      if (laserDecisions.size) laserDecisions.clear()
+      return null
+    }
+    for (const [laser, decision] of laserDecisions) {
+      if (!lasers.includes(laser) || decision.castId !== laser.castId) {
+        laserDecisions.delete(laser)
+      }
+    }
+    const pos = group.position
+    let urgent = null
+    let urgentPriority = Infinity
+    for (const laser of lasers) {
+      const dist = Math.hypot(pos.x - laser.center.x, pos.z - laser.center.z)
+      if (dist > laser.radius + 0.35) continue
+      const decision = ensureLaserDecision(laser)
+      if (!decision.willDodge) continue
+      decision.reactTimer = Math.max(0, decision.reactTimer - dt)
+      if (decision.reactTimer > 0) continue
+      // Prefer lasers closer to impact (or deepest inside if already burning).
+      const priority = laser.windup > 0 ? laser.windup : -Math.max(0, laser.radius - dist)
+      if (priority < urgentPriority) {
+        urgentPriority = priority
+        urgent = laser
+      }
+    }
+    return urgent ? pickLaserEscapeDir(pos, urgent, lasers, enemyPos) : null
+  }
+
+  function wouldEnterLaser(nx, nz, px, pz, bullets) {
+    const lasers = bullets.activeLasers?.(fighter)
+    if (!lasers?.length) return false
+    for (const laser of lasers) {
+      const guardRadius = laser.radius + 0.25
+      const prevDist = Math.hypot(px - laser.center.x, pz - laser.center.z)
+      const nextDist = Math.hypot(nx - laser.center.x, nz - laser.center.z)
+      if (prevDist >= guardRadius && nextDist < guardRadius) {
+        const decision = ensureLaserDecision(laser)
+        if (decision.willDodge) return true
+      }
+    }
+    return false
+  }
+
   function follow(path, dt) {
     const pos = group.position,
       goal = path[0]
@@ -659,7 +794,9 @@ export async function createOpponent({
     const dx = playerPos.x - pos.x
     const dz = playerPos.z - pos.z
     const dist = Math.hypot(dx, dz)
-    const advance = dist > Math.min(tuning.idealDistMax, aiConfig.shotRange * 0.9)
+    const idealMin = shield() ? Math.min(tuning.idealDistMin, 1.8) : tuning.idealDistMin
+    const idealMax = shield() ? Math.min(tuning.idealDistMax, 3.8) : tuning.idealDistMax
+    const advance = dist > Math.min(idealMax, aiConfig.shotRange * 0.9)
     enemyEye.copy(playerPos).y += playerKneel ? 0.72 : 1.05
     losTo.set(playerPos.x, targetY, playerPos.z)
 
@@ -693,9 +830,11 @@ export async function createOpponent({
     holdTime = Math.max(0, holdTime - dt)
     // The retreat order can interrupt recovery just like player movement.
     if (skill && exFinished(actions.Exs, aiConfig, shield(), step, true)) {
+      const wasDash = shield()
       skill = false
-      plan = { kind: 'retreat', pending: true, path: [] }
-      burstRest = randRange(0.9, 1.4)
+      // Hoshino keeps pressuring right in front of the target after a shield dash.
+      plan = wasDash ? null : { kind: 'retreat', pending: true, path: [] }
+      burstRest = wasDash ? randRange(0.1, 0.25) : randRange(0.9, 1.4)
       burstLeft = randInt(tuning.burstMin, tuning.burstMax)
     }
 
@@ -703,7 +842,7 @@ export async function createOpponent({
       ammo = aiConfig.capacity
       reloading = false
       burstLeft = randInt(tuning.burstMin, tuning.burstMax)
-      burstRest = randRange(0.35, 0.7)
+      burstRest = shield() ? randRange(0.15, 0.35) : randRange(0.35, 0.7)
     }
 
     buffTime = Math.max(0, buffTime - dt)
@@ -718,7 +857,12 @@ export async function createOpponent({
 
     // Only abandon a protected action once, and never cancel its final moments.
     safetyTimer -= dt
-    if ((fighter.healing || reloading) && protectedAction && !relocated && safetyTimer <= 0) {
+    if (
+      (fighter.healing || (reloading && !shield())) &&
+      protectedAction &&
+      !relocated &&
+      safetyTimer <= 0
+    ) {
       safetyTimer = 0.25
       const left =
         fighter.healing ||
@@ -730,13 +874,20 @@ export async function createOpponent({
         relocated = true
       }
     }
-    const ready = !fighter.healing && !skill && !reloading && !switching && !delay
+    const dodge = updateLaserDodge(dt, bullets, playerPos)
+    const canDodge = Boolean(dodge && !skill && !switching)
+    if (canDodge) {
+      fighter.healing = 0
+      reloading = false
+      plan = null
+      protectedAction = false
+      holdTime = 0
+      kneel = false
+      route.length = 0
+    }
+    const ready = !canDodge && !fighter.healing && !skill && !reloading && !switching && !delay
     if (ready && !plan && !holdTime) {
       relocated = false
-      const wantsShield =
-        fighter.hp <= (fighter.maxHp * tuning.shieldHp) / 100 ||
-        dist <= tuning.shieldDistance ||
-        (tuning.shieldEx && threat && canSee)
       let kind
       if (wantsHeal) kind = 'heal'
       else if (!ammo) kind = 'reload'
@@ -747,9 +898,22 @@ export async function createOpponent({
         covered(pos, kneel, bullets)
       )
         kind = 'reload'
-      else if (battle && !formTimer && Boolean(wantsShield) !== shield()) kind = 'switch'
-      else if (!mob && !exCooldown && canSee && !burstRest && clearShot(pos, bullets)) kind = 'ex'
-      if (kind) plan = { kind, path: [], pending: kind !== 'ex' || !shield() }
+      else if (
+        !mob &&
+        !exCooldown &&
+        canSee &&
+        (!burstRest || (shield() && dist > 2.5)) &&
+        clearShot(pos, bullets)
+      )
+        kind = 'ex'
+      // Hoshino always stays in shield form (02) and never switches, rushing directly on reload/EX.
+      if (kind)
+        plan = {
+          kind,
+          path: [],
+          pending: !(shield() && (kind === 'ex' || kind === 'reload')),
+          exposed: shield() && kind === 'reload',
+        }
     }
 
     let canCastEx = false
@@ -809,6 +973,7 @@ export async function createOpponent({
     }
 
     const wantsFire =
+      !canDodge &&
       !fighter.healing &&
       !plan &&
       !holdTime &&
@@ -821,7 +986,7 @@ export async function createOpponent({
       reactionTimer <= 0 &&
       burstRest <= 0 &&
       burstLeft > 0
-    const firing = wantsFire || (!skill && !reloading && delay > 0)
+    const firing = !canDodge && (wantsFire || (!skill && !reloading && delay > 0))
 
     const beforeX = pos.x
     const beforeZ = pos.z
@@ -867,6 +1032,13 @@ export async function createOpponent({
       turnToward(exTargetPoint.x, exTargetPoint.z, aiStepDt, Math.min(rules.turn, EX_TRACK_SPEED))
     } else if (firing) {
       turnToward(aimPoint.x, aimPoint.z, dt, rules.turn * 0.8)
+    } else if (canDodge) {
+      sprinting = true
+      kneel = false
+      const speed = rules.sprint * tuning.moveSpeedScale
+      const moved = stepPosition(dodge.x * speed * dt, dodge.z * speed * dt)
+      if (!moved) strafeDir = -strafeDir
+      turnToward(pos.x + dodge.x, pos.z + dodge.z, dt, rules.turn * 0.85)
     } else if (plan) {
       sprinting = true
       kneel = false
@@ -898,9 +1070,18 @@ export async function createOpponent({
         if (!canSee) {
           desired.addScaledVector(toPlayer, 0.85)
           desired.addScaledVector(right, strafeDir * 0.55)
+        } else if (shield()) {
+          // Hoshino aggressively closes into shotgun range and avoids backing off.
+          if (advance) {
+            desired.addScaledVector(toPlayer, 1.25)
+            desired.addScaledVector(right, strafeDir * 0.25)
+          } else {
+            desired.addScaledVector(toPlayer, dist > idealMin ? 0.5 : 0.0)
+            desired.addScaledVector(right, strafeDir * 0.55)
+          }
         } else {
           if (advance) desired.addScaledVector(toPlayer, 0.8)
-          else if (dist < Math.min(tuning.idealDistMin, aiConfig.shotRange * 0.7))
+          else if (dist < Math.min(idealMin, aiConfig.shotRange * 0.7))
             desired.addScaledVector(toPlayer, -0.7)
           desired.addScaledVector(right, strafeDir * 0.78)
         }
@@ -908,13 +1089,20 @@ export async function createOpponent({
           desired.normalize()
           sprinting =
             !canSee ||
-            dist > tuning.idealDistMax ||
-            dist < tuning.idealDistMin ||
+            dist > idealMax ||
+            (!shield() && dist < idealMin) ||
             threat ||
-            (sprinting && (dist > tuning.idealDistMax - 1 || dist < tuning.idealDistMin + 1))
+            (sprinting && (dist > idealMax - 1 || (!shield() && dist < idealMin + 1)))
           const speed = (sprinting ? rules.sprint : rules.walk) * tuning.moveSpeedScale
-          const moved = stepPosition(desired.x * speed * dt, desired.z * speed * dt)
-          if (!moved) strafeDir = -strafeDir
+          const stepX = desired.x * speed * dt
+          const stepZ = desired.z * speed * dt
+          let moved = false
+          if (wouldEnterLaser(pos.x + stepX, pos.z + stepZ, pos.x, pos.z, bullets)) {
+            strafeDir = -strafeDir
+          } else {
+            moved = stepPosition(stepX, stepZ)
+            if (!moved) strafeDir = -strafeDir
+          }
           const progress = (pos.x - beforeX) * desired.x + (pos.z - beforeZ) * desired.z
           stalled = progress < speed * dt * 0.35 ? stalled + dt : 0
           turnToward(pos.x + desired.x, pos.z + desired.z, dt, rules.turn * 0.65)
@@ -954,7 +1142,15 @@ export async function createOpponent({
           change(loopClip, model === 'Aru' ? 0.015 : 0.05)
       }
     } else if (moving) {
-      state = plan ? (plan.kind === 'ex' ? 'EX 就位' : '寻找掩体') : sprinting ? '疾跑' : '移动'
+      state = canDodge
+        ? '躲避激光'
+        : plan
+          ? plan.kind === 'ex'
+            ? 'EX 就位'
+            : '寻找掩体'
+          : sprinting
+            ? '疾跑'
+            : '移动'
       change('Move_Ing')
       actions.Move_Ing.timeScale =
         ((sprinting ? rules.sprint : rules.walk) * tuning.moveSpeedScale) /
@@ -1068,7 +1264,9 @@ export async function createOpponent({
       burstLeft--
       delay = 60 / (aiConfig.rpm * tuning.rpmScale)
       if (burstLeft <= 0 && ammo > 0) {
-        burstRest = randRange(tuning.burstRestMin, tuning.burstRestMax)
+        burstRest = shield()
+          ? randRange(tuning.burstRestMin * 0.35, tuning.burstRestMax * 0.45)
+          : randRange(tuning.burstRestMin, tuning.burstRestMax)
         burstLeft = randInt(tuning.burstMin, tuning.burstMax)
         kneel = canKneel && Math.random() < tuning.kneelChance / 100
       }
@@ -1118,6 +1316,7 @@ export async function createOpponent({
         plan = null
         skill = guard = switching = reloading = false
         route.length = 0
+        laserDecisions.clear()
         state = '待机'
         mixer.stopAllAction()
         active = null

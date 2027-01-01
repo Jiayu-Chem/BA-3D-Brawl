@@ -71,6 +71,7 @@
     "idealDistMin": 5.5,
     "idealDistMax": 11.5,
     "kneelChance": 30,
+    "laserDodgeChance": 65,
     "strafeSwitchMin": 1.4,
     "strafeSwitchMax": 2.8,
     "roundLimit": 600,

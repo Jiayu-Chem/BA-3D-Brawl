@@ -139,7 +139,8 @@ export function createLaser(scene, arena, config, hostile, impact) {
   }
   let ticks = 0,
     placed = false,
-    clock = 0
+    clock = 0,
+    castId = 0
   function preview(point) {
     root.visible = true
     root.position.copy(point)
@@ -160,6 +161,7 @@ export function createLaser(scene, arena, config, hostile, impact) {
   function place(point) {
     preview(point)
     placed = true
+    castId++
   }
   function update(elapsed) {
     if (!root.visible) return 1
@@ -190,6 +192,22 @@ export function createLaser(scene, arena, config, hostile, impact) {
     place,
     get placed() {
       return placed
+    },
+    get castId() {
+      return castId
+    },
+    get center() {
+      return root.position
+    },
+    radius,
+    get hazard() {
+      return placed && clock < config.laserDelay + duration
+    },
+    get windup() {
+      return placed ? Math.max(0, config.laserDelay - clock) : 0
+    },
+    get remaining() {
+      return placed ? Math.max(0, config.laserDelay + duration - clock) : 0
     },
     get clock() {
       return clock

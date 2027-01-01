@@ -1,0 +1,1232 @@
+{
+  "map": "roof",
+  "subject": "Azusa",
+  "subject_zh": "梓",
+  "repeats": 20,
+  "hz": 60,
+  "seed": 20270101,
+  "laser_dodge_chance_pct": 65,
+  "total_matches": 180,
+  "total_wins": 90,
+  "total_losses": 89,
+  "total_draws": 1,
+  "overall_win_rate_pct": 50.0,
+  "elapsed_s": 15.6,
+  "matchups": [
+    {
+      "opponent": "Saori",
+      "opponent_zh": "纱织",
+      "wins": 11,
+      "losses": 9,
+      "draws": 0,
+      "timeouts": 0,
+      "win_rate_pct": 55.0,
+      "avg_duration_s": 30.1,
+      "azusa_laser_dodges": 0,
+      "azusa_laser_ticks_hit": 0,
+      "opp_ex_casts": 25,
+      "matches": [
+        {
+          "game": 1,
+          "swapped": false,
+          "result": "win",
+          "duration": 21.95
+        },
+        {
+          "game": 2,
+          "swapped": true,
+          "result": "loss",
+          "duration": 30.15
+        },
+        {
+          "game": 3,
+          "swapped": false,
+          "result": "win",
+          "duration": 19.4
+        },
+        {
+          "game": 4,
+          "swapped": true,
+          "result": "loss",
+          "duration": 35.92
+        },
+        {
+          "game": 5,
+          "swapped": false,
+          "result": "loss",
+          "duration": 35.93
+        },
+        {
+          "game": 6,
+          "swapped": true,
+          "result": "win",
+          "duration": 39.43
+        },
+        {
+          "game": 7,
+          "swapped": false,
+          "result": "loss",
+          "duration": 30.55
+        },
+        {
+          "game": 8,
+          "swapped": true,
+          "result": "loss",
+          "duration": 36.67
+        },
+        {
+          "game": 9,
+          "swapped": false,
+          "result": "loss",
+          "duration": 24.45
+        },
+        {
+          "game": 10,
+          "swapped": true,
+          "result": "win",
+          "duration": 28.97
+        },
+        {
+          "game": 11,
+          "swapped": false,
+          "result": "loss",
+          "duration": 23.73
+        },
+        {
+          "game": 12,
+          "swapped": true,
+          "result": "win",
+          "duration": 28.08
+        },
+        {
+          "game": 13,
+          "swapped": false,
+          "result": "loss",
+          "duration": 28.62
+        },
+        {
+          "game": 14,
+          "swapped": true,
+          "result": "win",
+          "duration": 23.97
+        },
+        {
+          "game": 15,
+          "swapped": false,
+          "result": "win",
+          "duration": 21.93
+        },
+        {
+          "game": 16,
+          "swapped": true,
+          "result": "win",
+          "duration": 32.42
+        },
+        {
+          "game": 17,
+          "swapped": false,
+          "result": "loss",
+          "duration": 34.03
+        },
+        {
+          "game": 18,
+          "swapped": true,
+          "result": "win",
+          "duration": 44.75
+        },
+        {
+          "game": 19,
+          "swapped": false,
+          "result": "win",
+          "duration": 25.27
+        },
+        {
+          "game": 20,
+          "swapped": true,
+          "result": "win",
+          "duration": 35.08
+        }
+      ]
+    },
+    {
+      "opponent": "Mika",
+      "opponent_zh": "未花",
+      "wins": 2,
+      "losses": 17,
+      "draws": 1,
+      "timeouts": 0,
+      "win_rate_pct": 10.0,
+      "avg_duration_s": 42.4,
+      "azusa_laser_dodges": 0,
+      "azusa_laser_ticks_hit": 0,
+      "opp_ex_casts": 32,
+      "matches": [
+        {
+          "game": 1,
+          "swapped": false,
+          "result": "loss",
+          "duration": 52.7
+        },
+        {
+          "game": 2,
+          "swapped": true,
+          "result": "loss",
+          "duration": 47.75
+        },
+        {
+          "game": 3,
+          "swapped": false,
+          "result": "loss",
+          "duration": 45.75
+        },
+        {
+          "game": 4,
+          "swapped": true,
+          "result": "loss",
+          "duration": 37.07
+        },
+        {
+          "game": 5,
+          "swapped": false,
+          "result": "loss",
+          "duration": 42.0
+        },
+        {
+          "game": 6,
+          "swapped": true,
+          "result": "loss",
+          "duration": 45.45
+        },
+        {
+          "game": 7,
+          "swapped": false,
+          "result": "loss",
+          "duration": 36.92
+        },
+        {
+          "game": 8,
+          "swapped": true,
+          "result": "loss",
+          "duration": 46.6
+        },
+        {
+          "game": 9,
+          "swapped": false,
+          "result": "loss",
+          "duration": 33.78
+        },
+        {
+          "game": 10,
+          "swapped": true,
+          "result": "loss",
+          "duration": 44.18
+        },
+        {
+          "game": 11,
+          "swapped": false,
+          "result": "win",
+          "duration": 43.25
+        },
+        {
+          "game": 12,
+          "swapped": true,
+          "result": "win",
+          "duration": 41.47
+        },
+        {
+          "game": 13,
+          "swapped": false,
+          "result": "loss",
+          "duration": 42.95
+        },
+        {
+          "game": 14,
+          "swapped": true,
+          "result": "loss",
+          "duration": 38.9
+        },
+        {
+          "game": 15,
+          "swapped": false,
+          "result": "loss",
+          "duration": 39.0
+        },
+        {
+          "game": 16,
+          "swapped": true,
+          "result": "loss",
+          "duration": 59.87
+        },
+        {
+          "game": 17,
+          "swapped": false,
+          "result": "loss",
+          "duration": 41.8
+        },
+        {
+          "game": 18,
+          "swapped": true,
+          "result": "loss",
+          "duration": 35.83
+        },
+        {
+          "game": 19,
+          "swapped": false,
+          "result": "draw",
+          "duration": 31.72
+        },
+        {
+          "game": 20,
+          "swapped": true,
+          "result": "loss",
+          "duration": 41.13
+        }
+      ]
+    },
+    {
+      "opponent": "Hoshino (Battle)",
+      "opponent_zh": "星野（战斗）",
+      "wins": 20,
+      "losses": 0,
+      "draws": 0,
+      "timeouts": 0,
+      "win_rate_pct": 100.0,
+      "avg_duration_s": 34.2,
+      "azusa_laser_dodges": 0,
+      "azusa_laser_ticks_hit": 0,
+      "opp_ex_casts": 27,
+      "matches": [
+        {
+          "game": 1,
+          "swapped": false,
+          "result": "win",
+          "duration": 25.9
+        },
+        {
+          "game": 2,
+          "swapped": true,
+          "result": "win",
+          "duration": 37.22
+        },
+        {
+          "game": 3,
+          "swapped": false,
+          "result": "win",
+          "duration": 48.17
+        },
+        {
+          "game": 4,
+          "swapped": true,
+          "result": "win",
+          "duration": 37.8
+        },
+        {
+          "game": 5,
+          "swapped": false,
+          "result": "win",
+          "duration": 32.17
+        },
+        {
+          "game": 6,
+          "swapped": true,
+          "result": "win",
+          "duration": 25.92
+        },
+        {
+          "game": 7,
+          "swapped": false,
+          "result": "win",
+          "duration": 43.38
+        },
+        {
+          "game": 8,
+          "swapped": true,
+          "result": "win",
+          "duration": 36.55
+        },
+        {
+          "game": 9,
+          "swapped": false,
+          "result": "win",
+          "duration": 24.63
+        },
+        {
+          "game": 10,
+          "swapped": true,
+          "result": "win",
+          "duration": 22.87
+        },
+        {
+          "game": 11,
+          "swapped": false,
+          "result": "win",
+          "duration": 29.18
+        },
+        {
+          "game": 12,
+          "swapped": true,
+          "result": "win",
+          "duration": 26.9
+        },
+        {
+          "game": 13,
+          "swapped": false,
+          "result": "win",
+          "duration": 37.72
+        },
+        {
+          "game": 14,
+          "swapped": true,
+          "result": "win",
+          "duration": 36.7
+        },
+        {
+          "game": 15,
+          "swapped": false,
+          "result": "win",
+          "duration": 26.23
+        },
+        {
+          "game": 16,
+          "swapped": true,
+          "result": "win",
+          "duration": 27.05
+        },
+        {
+          "game": 17,
+          "swapped": false,
+          "result": "win",
+          "duration": 43.6
+        },
+        {
+          "game": 18,
+          "swapped": true,
+          "result": "win",
+          "duration": 31.13
+        },
+        {
+          "game": 19,
+          "swapped": false,
+          "result": "win",
+          "duration": 41.6
+        },
+        {
+          "game": 20,
+          "swapped": true,
+          "result": "win",
+          "duration": 49.27
+        }
+      ]
+    },
+    {
+      "opponent": "Neru (School Uniform)",
+      "opponent_zh": "尼禄（校服）",
+      "wins": 16,
+      "losses": 4,
+      "draws": 0,
+      "timeouts": 0,
+      "win_rate_pct": 80.0,
+      "avg_duration_s": 52.2,
+      "azusa_laser_dodges": 0,
+      "azusa_laser_ticks_hit": 0,
+      "opp_ex_casts": 47,
+      "matches": [
+        {
+          "game": 1,
+          "swapped": false,
+          "result": "win",
+          "duration": 66.08
+        },
+        {
+          "game": 2,
+          "swapped": true,
+          "result": "win",
+          "duration": 45.62
+        },
+        {
+          "game": 3,
+          "swapped": false,
+          "result": "win",
+          "duration": 43.97
+        },
+        {
+          "game": 4,
+          "swapped": true,
+          "result": "loss",
+          "duration": 58.13
+        },
+        {
+          "game": 5,
+          "swapped": false,
+          "result": "win",
+          "duration": 55.48
+        },
+        {
+          "game": 6,
+          "swapped": true,
+          "result": "win",
+          "duration": 45.97
+        },
+        {
+          "game": 7,
+          "swapped": false,
+          "result": "loss",
+          "duration": 43.15
+        },
+        {
+          "game": 8,
+          "swapped": true,
+          "result": "win",
+          "duration": 47.22
+        },
+        {
+          "game": 9,
+          "swapped": false,
+          "result": "win",
+          "duration": 54.25
+        },
+        {
+          "game": 10,
+          "swapped": true,
+          "result": "win",
+          "duration": 46.57
+        },
+        {
+          "game": 11,
+          "swapped": false,
+          "result": "win",
+          "duration": 45.98
+        },
+        {
+          "game": 12,
+          "swapped": true,
+          "result": "loss",
+          "duration": 59.32
+        },
+        {
+          "game": 13,
+          "swapped": false,
+          "result": "win",
+          "duration": 43.72
+        },
+        {
+          "game": 14,
+          "swapped": true,
+          "result": "win",
+          "duration": 46.47
+        },
+        {
+          "game": 15,
+          "swapped": false,
+          "result": "win",
+          "duration": 67.0
+        },
+        {
+          "game": 16,
+          "swapped": true,
+          "result": "loss",
+          "duration": 59.57
+        },
+        {
+          "game": 17,
+          "swapped": false,
+          "result": "win",
+          "duration": 72.42
+        },
+        {
+          "game": 18,
+          "swapped": true,
+          "result": "win",
+          "duration": 47.45
+        },
+        {
+          "game": 19,
+          "swapped": false,
+          "result": "win",
+          "duration": 49.65
+        },
+        {
+          "game": 20,
+          "swapped": true,
+          "result": "win",
+          "duration": 45.12
+        }
+      ]
+    },
+    {
+      "opponent": "Miyako",
+      "opponent_zh": "宫子",
+      "wins": 5,
+      "losses": 15,
+      "draws": 0,
+      "timeouts": 0,
+      "win_rate_pct": 25.0,
+      "avg_duration_s": 46.3,
+      "azusa_laser_dodges": 0,
+      "azusa_laser_ticks_hit": 0,
+      "opp_ex_casts": 28,
+      "matches": [
+        {
+          "game": 1,
+          "swapped": false,
+          "result": "loss",
+          "duration": 42.65
+        },
+        {
+          "game": 2,
+          "swapped": true,
+          "result": "loss",
+          "duration": 41.52
+        },
+        {
+          "game": 3,
+          "swapped": false,
+          "result": "loss",
+          "duration": 49.5
+        },
+        {
+          "game": 4,
+          "swapped": true,
+          "result": "loss",
+          "duration": 38.3
+        },
+        {
+          "game": 5,
+          "swapped": false,
+          "result": "win",
+          "duration": 60.73
+        },
+        {
+          "game": 6,
+          "swapped": true,
+          "result": "win",
+          "duration": 40.95
+        },
+        {
+          "game": 7,
+          "swapped": false,
+          "result": "loss",
+          "duration": 51.43
+        },
+        {
+          "game": 8,
+          "swapped": true,
+          "result": "loss",
+          "duration": 53.9
+        },
+        {
+          "game": 9,
+          "swapped": false,
+          "result": "loss",
+          "duration": 42.12
+        },
+        {
+          "game": 10,
+          "swapped": true,
+          "result": "loss",
+          "duration": 48.33
+        },
+        {
+          "game": 11,
+          "swapped": false,
+          "result": "loss",
+          "duration": 36.23
+        },
+        {
+          "game": 12,
+          "swapped": true,
+          "result": "loss",
+          "duration": 56.02
+        },
+        {
+          "game": 13,
+          "swapped": false,
+          "result": "loss",
+          "duration": 41.8
+        },
+        {
+          "game": 14,
+          "swapped": true,
+          "result": "loss",
+          "duration": 35.47
+        },
+        {
+          "game": 15,
+          "swapped": false,
+          "result": "win",
+          "duration": 42.77
+        },
+        {
+          "game": 16,
+          "swapped": true,
+          "result": "loss",
+          "duration": 51.92
+        },
+        {
+          "game": 17,
+          "swapped": false,
+          "result": "win",
+          "duration": 42.78
+        },
+        {
+          "game": 18,
+          "swapped": true,
+          "result": "loss",
+          "duration": 44.8
+        },
+        {
+          "game": 19,
+          "swapped": false,
+          "result": "win",
+          "duration": 41.22
+        },
+        {
+          "game": 20,
+          "swapped": true,
+          "result": "loss",
+          "duration": 62.97
+        }
+      ]
+    },
+    {
+      "opponent": "Hina",
+      "opponent_zh": "日奈",
+      "wins": 2,
+      "losses": 18,
+      "draws": 0,
+      "timeouts": 0,
+      "win_rate_pct": 10.0,
+      "avg_duration_s": 30.1,
+      "azusa_laser_dodges": 0,
+      "azusa_laser_ticks_hit": 0,
+      "opp_ex_casts": 21,
+      "matches": [
+        {
+          "game": 1,
+          "swapped": false,
+          "result": "loss",
+          "duration": 35.08
+        },
+        {
+          "game": 2,
+          "swapped": true,
+          "result": "loss",
+          "duration": 21.88
+        },
+        {
+          "game": 3,
+          "swapped": false,
+          "result": "loss",
+          "duration": 49.82
+        },
+        {
+          "game": 4,
+          "swapped": true,
+          "result": "loss",
+          "duration": 21.9
+        },
+        {
+          "game": 5,
+          "swapped": false,
+          "result": "loss",
+          "duration": 22.8
+        },
+        {
+          "game": 6,
+          "swapped": true,
+          "result": "loss",
+          "duration": 33.73
+        },
+        {
+          "game": 7,
+          "swapped": false,
+          "result": "loss",
+          "duration": 20.98
+        },
+        {
+          "game": 8,
+          "swapped": true,
+          "result": "loss",
+          "duration": 25.03
+        },
+        {
+          "game": 9,
+          "swapped": false,
+          "result": "loss",
+          "duration": 30.6
+        },
+        {
+          "game": 10,
+          "swapped": true,
+          "result": "loss",
+          "duration": 28.6
+        },
+        {
+          "game": 11,
+          "swapped": false,
+          "result": "loss",
+          "duration": 21.75
+        },
+        {
+          "game": 12,
+          "swapped": true,
+          "result": "win",
+          "duration": 41.87
+        },
+        {
+          "game": 13,
+          "swapped": false,
+          "result": "loss",
+          "duration": 22.7
+        },
+        {
+          "game": 14,
+          "swapped": true,
+          "result": "loss",
+          "duration": 25.62
+        },
+        {
+          "game": 15,
+          "swapped": false,
+          "result": "loss",
+          "duration": 35.45
+        },
+        {
+          "game": 16,
+          "swapped": true,
+          "result": "loss",
+          "duration": 31.42
+        },
+        {
+          "game": 17,
+          "swapped": false,
+          "result": "win",
+          "duration": 33.92
+        },
+        {
+          "game": 18,
+          "swapped": true,
+          "result": "loss",
+          "duration": 34.42
+        },
+        {
+          "game": 19,
+          "swapped": false,
+          "result": "loss",
+          "duration": 29.8
+        },
+        {
+          "game": 20,
+          "swapped": true,
+          "result": "loss",
+          "duration": 34.68
+        }
+      ]
+    },
+    {
+      "opponent": "Aru",
+      "opponent_zh": "阿露",
+      "wins": 8,
+      "losses": 12,
+      "draws": 0,
+      "timeouts": 0,
+      "win_rate_pct": 40.0,
+      "avg_duration_s": 26.6,
+      "azusa_laser_dodges": 0,
+      "azusa_laser_ticks_hit": 0,
+      "opp_ex_casts": 22,
+      "matches": [
+        {
+          "game": 1,
+          "swapped": false,
+          "result": "loss",
+          "duration": 22.82
+        },
+        {
+          "game": 2,
+          "swapped": true,
+          "result": "loss",
+          "duration": 37.53
+        },
+        {
+          "game": 3,
+          "swapped": false,
+          "result": "win",
+          "duration": 24.4
+        },
+        {
+          "game": 4,
+          "swapped": true,
+          "result": "win",
+          "duration": 22.93
+        },
+        {
+          "game": 5,
+          "swapped": false,
+          "result": "loss",
+          "duration": 23.08
+        },
+        {
+          "game": 6,
+          "swapped": true,
+          "result": "loss",
+          "duration": 20.52
+        },
+        {
+          "game": 7,
+          "swapped": false,
+          "result": "win",
+          "duration": 25.42
+        },
+        {
+          "game": 8,
+          "swapped": true,
+          "result": "win",
+          "duration": 25.73
+        },
+        {
+          "game": 9,
+          "swapped": false,
+          "result": "win",
+          "duration": 38.98
+        },
+        {
+          "game": 10,
+          "swapped": true,
+          "result": "loss",
+          "duration": 26.55
+        },
+        {
+          "game": 11,
+          "swapped": false,
+          "result": "win",
+          "duration": 20.87
+        },
+        {
+          "game": 12,
+          "swapped": true,
+          "result": "loss",
+          "duration": 27.53
+        },
+        {
+          "game": 13,
+          "swapped": false,
+          "result": "loss",
+          "duration": 22.1
+        },
+        {
+          "game": 14,
+          "swapped": true,
+          "result": "loss",
+          "duration": 19.27
+        },
+        {
+          "game": 15,
+          "swapped": false,
+          "result": "win",
+          "duration": 24.35
+        },
+        {
+          "game": 16,
+          "swapped": true,
+          "result": "loss",
+          "duration": 40.75
+        },
+        {
+          "game": 17,
+          "swapped": false,
+          "result": "win",
+          "duration": 20.98
+        },
+        {
+          "game": 18,
+          "swapped": true,
+          "result": "loss",
+          "duration": 35.93
+        },
+        {
+          "game": 19,
+          "swapped": false,
+          "result": "loss",
+          "duration": 27.4
+        },
+        {
+          "game": 20,
+          "swapped": true,
+          "result": "loss",
+          "duration": 25.45
+        }
+      ]
+    },
+    {
+      "opponent": "Rio (Battle)",
+      "opponent_zh": "莉音（战斗）",
+      "wins": 8,
+      "losses": 12,
+      "draws": 0,
+      "timeouts": 0,
+      "win_rate_pct": 40.0,
+      "avg_duration_s": 29.2,
+      "azusa_laser_dodges": 0,
+      "azusa_laser_ticks_hit": 0,
+      "opp_ex_casts": 36,
+      "matches": [
+        {
+          "game": 1,
+          "swapped": false,
+          "result": "loss",
+          "duration": 37.63
+        },
+        {
+          "game": 2,
+          "swapped": true,
+          "result": "loss",
+          "duration": 26.4
+        },
+        {
+          "game": 3,
+          "swapped": false,
+          "result": "loss",
+          "duration": 29.03
+        },
+        {
+          "game": 4,
+          "swapped": true,
+          "result": "loss",
+          "duration": 11.2
+        },
+        {
+          "game": 5,
+          "swapped": false,
+          "result": "win",
+          "duration": 27.08
+        },
+        {
+          "game": 6,
+          "swapped": true,
+          "result": "loss",
+          "duration": 26.5
+        },
+        {
+          "game": 7,
+          "swapped": false,
+          "result": "win",
+          "duration": 22.5
+        },
+        {
+          "game": 8,
+          "swapped": true,
+          "result": "win",
+          "duration": 37.35
+        },
+        {
+          "game": 9,
+          "swapped": false,
+          "result": "win",
+          "duration": 29.02
+        },
+        {
+          "game": 10,
+          "swapped": true,
+          "result": "loss",
+          "duration": 31.83
+        },
+        {
+          "game": 11,
+          "swapped": false,
+          "result": "loss",
+          "duration": 27.13
+        },
+        {
+          "game": 12,
+          "swapped": true,
+          "result": "loss",
+          "duration": 33.8
+        },
+        {
+          "game": 13,
+          "swapped": false,
+          "result": "loss",
+          "duration": 33.18
+        },
+        {
+          "game": 14,
+          "swapped": true,
+          "result": "win",
+          "duration": 41.98
+        },
+        {
+          "game": 15,
+          "swapped": false,
+          "result": "win",
+          "duration": 18.87
+        },
+        {
+          "game": 16,
+          "swapped": true,
+          "result": "loss",
+          "duration": 33.15
+        },
+        {
+          "game": 17,
+          "swapped": false,
+          "result": "win",
+          "duration": 25.95
+        },
+        {
+          "game": 18,
+          "swapped": true,
+          "result": "loss",
+          "duration": 33.98
+        },
+        {
+          "game": 19,
+          "swapped": false,
+          "result": "win",
+          "duration": 24.02
+        },
+        {
+          "game": 20,
+          "swapped": true,
+          "result": "loss",
+          "duration": 33.18
+        }
+      ]
+    },
+    {
+      "opponent": "Arisu (Battle)",
+      "opponent_zh": "爱丽丝（战斗）",
+      "wins": 18,
+      "losses": 2,
+      "draws": 0,
+      "timeouts": 0,
+      "win_rate_pct": 90.0,
+      "avg_duration_s": 18.8,
+      "azusa_laser_dodges": 18,
+      "azusa_laser_ticks_hit": 8,
+      "opp_ex_casts": 20,
+      "matches": [
+        {
+          "game": 1,
+          "swapped": false,
+          "result": "win",
+          "duration": 19.08
+        },
+        {
+          "game": 2,
+          "swapped": true,
+          "result": "win",
+          "duration": 18.23
+        },
+        {
+          "game": 3,
+          "swapped": false,
+          "result": "win",
+          "duration": 16.58
+        },
+        {
+          "game": 4,
+          "swapped": true,
+          "result": "win",
+          "duration": 13.63
+        },
+        {
+          "game": 5,
+          "swapped": false,
+          "result": "win",
+          "duration": 18.2
+        },
+        {
+          "game": 6,
+          "swapped": true,
+          "result": "loss",
+          "duration": 10.48
+        },
+        {
+          "game": 7,
+          "swapped": false,
+          "result": "win",
+          "duration": 21.72
+        },
+        {
+          "game": 8,
+          "swapped": true,
+          "result": "win",
+          "duration": 18.7
+        },
+        {
+          "game": 9,
+          "swapped": false,
+          "result": "win",
+          "duration": 20.75
+        },
+        {
+          "game": 10,
+          "swapped": true,
+          "result": "win",
+          "duration": 20.85
+        },
+        {
+          "game": 11,
+          "swapped": false,
+          "result": "loss",
+          "duration": 10.4
+        },
+        {
+          "game": 12,
+          "swapped": true,
+          "result": "win",
+          "duration": 21.72
+        },
+        {
+          "game": 13,
+          "swapped": false,
+          "result": "win",
+          "duration": 22.28
+        },
+        {
+          "game": 14,
+          "swapped": true,
+          "result": "win",
+          "duration": 23.43
+        },
+        {
+          "game": 15,
+          "swapped": false,
+          "result": "win",
+          "duration": 21.6
+        },
+        {
+          "game": 16,
+          "swapped": true,
+          "result": "win",
+          "duration": 19.2
+        },
+        {
+          "game": 17,
+          "swapped": false,
+          "result": "win",
+          "duration": 19.68
+        },
+        {
+          "game": 18,
+          "swapped": true,
+          "result": "win",
+          "duration": 16.65
+        },
+        {
+          "game": 19,
+          "swapped": false,
+          "result": "win",
+          "duration": 22.18
+        },
+        {
+          "game": 20,
+          "swapped": true,
+          "result": "win",
+          "duration": 20.13
+        }
+      ]
+    }
+  ]
+}

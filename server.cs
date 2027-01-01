@@ -21,6 +21,12 @@ class Program {
     static string ModelListJson;
     static int Port;
     static readonly object SettingsLock = new object();
+    static readonly object BalanceLock = new object();
+    static bool BalanceRunning = false;
+    static bool BalanceOk = false;
+    static string BalanceError = "";
+    static string BalanceLastRun = "";
+    static double BalanceElapsed = 0;
     static readonly UTF8Encoding Utf8NoBom = new UTF8Encoding(false);
 
     static readonly HashSet<string> WebFiles = new HashSet<string>(StringComparer.Ordinal) {
@@ -230,6 +236,10 @@ class Program {
             HandleSettings(stream, req);
             return;
         }
+        if (url == "/run-balance" || url == "/balance-status") {
+            HandleBalance(stream, req);
+            return;
+        }
 
         if (req.Method != "GET" && req.Method != "HEAD") {
             SendStatus(stream, 405, "Method Not Allowed");
@@ -237,6 +247,17 @@ class Program {
         }
 
         bool headOnly = req.Method == "HEAD";
+
+        if (url == "/balance-report" || url == "/balance-report.html") {
+            string reportFile = Path.Combine(BaseDir, "stimulate", "balance_report.html");
+            if (!File.Exists(reportFile)) {
+                SendJsonError(stream, 404, "Not Found", "尚未生成平衡性报告，请先运行测试");
+                return;
+            }
+            byte[] data = File.ReadAllBytes(reportFile);
+            SendBytes(stream, 200, "OK", "text/html; charset=utf-8", data, "Cache-Control: no-store\r\n", headOnly);
+            return;
+        }
 
         if (url == "/list") {
             SendBytes(stream, 200, "OK", "application/json; charset=utf-8", Utf8NoBom.GetBytes(ModelListJson), null, headOnly);
@@ -278,6 +299,115 @@ class Program {
         }
 
         SendFile(stream, filePath, headOnly);
+    }
+
+    static void HandleBalance(NetworkStream stream, HttpReq req) {
+        string extra = "Cache-Control: no-store\r\n";
+        string reportFile = Path.Combine(BaseDir, "stimulate", "balance_report.html");
+        var serializer = new JavaScriptSerializer();
+
+        if (req.Path == "/balance-status") {
+            if (req.Method != "GET") {
+                SendStatus(stream, 405, "Method Not Allowed");
+                return;
+            }
+            Dictionary<string, object> status;
+            lock (BalanceLock) {
+                status = new Dictionary<string, object> {
+                    { "running", BalanceRunning },
+                    { "ok", BalanceOk },
+                    { "hasReport", File.Exists(reportFile) },
+                    { "elapsed", Math.Round(BalanceElapsed, 2) },
+                    { "lastRun", BalanceLastRun },
+                    { "error", BalanceError }
+                };
+            }
+            SendBytes(stream, 200, "OK", "application/json; charset=utf-8", Utf8NoBom.GetBytes(serializer.Serialize(status)), extra, false);
+            return;
+        }
+
+        string host = "127.0.0.1:" + Port;
+        string reqHost, reqOrigin;
+        req.Headers.TryGetValue("Host", out reqHost);
+        req.Headers.TryGetValue("Origin", out reqOrigin);
+        if (req.Method != "POST" ||
+            !string.Equals(reqHost, host, StringComparison.OrdinalIgnoreCase) ||
+            (reqOrigin != null && !string.Equals(reqOrigin, "http://" + host, StringComparison.OrdinalIgnoreCase))) {
+            SendJsonError(stream, 403, "Forbidden", "仅允许本机控制台触发测试");
+            return;
+        }
+
+        string scriptPath = Path.Combine(BaseDir, "stimulate", "balance_suite.py");
+        if (!File.Exists(scriptPath)) {
+            SendJsonError(stream, 404, "Not Found", "未找到 stimulate/balance_suite.py");
+            return;
+        }
+
+        lock (BalanceLock) {
+            if (BalanceRunning) {
+                SendJsonError(stream, 409, "Conflict", "平衡性测试正在运行中，请稍候");
+                return;
+            }
+            BalanceRunning = true;
+            BalanceOk = false;
+            BalanceError = "";
+            BalanceElapsed = 0;
+        }
+
+        ThreadPool.QueueUserWorkItem(_ => RunBalanceWorker(scriptPath));
+        byte[] accepted = Utf8NoBom.GetBytes(serializer.Serialize(new Dictionary<string, object> { { "started", true } }));
+        SendBytes(stream, 202, "Accepted", "application/json; charset=utf-8", accepted, extra, false);
+    }
+
+    static void RunBalanceWorker(string scriptPath) {
+        var sw = Stopwatch.StartNew();
+        bool ok = false;
+        string err = "";
+        try {
+            string args = "\"" + scriptPath + "\" --repeats 50 --hz 60";
+            Exception lastEx = null;
+            foreach (var exe in new[] { "python", "py" }) {
+                try {
+                    var psi = new ProcessStartInfo {
+                        FileName = exe,
+                        Arguments = exe == "py" ? "-3 " + args : args,
+                        WorkingDirectory = BaseDir,
+                        UseShellExecute = false,
+                        CreateNoWindow = true,
+                        RedirectStandardOutput = true,
+                        RedirectStandardError = true,
+                        StandardOutputEncoding = Encoding.UTF8,
+                        StandardErrorEncoding = Encoding.UTF8
+                    };
+                    using (var proc = Process.Start(psi)) {
+                        string stdout = proc.StandardOutput.ReadToEnd();
+                        string stderr = proc.StandardError.ReadToEnd();
+                        proc.WaitForExit();
+                        if (proc.ExitCode == 0) {
+                            ok = true;
+                        } else {
+                            err = string.IsNullOrWhiteSpace(stderr) ? ("退出码 " + proc.ExitCode) : stderr.Trim();
+                        }
+                    }
+                    lastEx = null;
+                    break;
+                } catch (Exception ex) {
+                    lastEx = ex;
+                }
+            }
+            if (lastEx != null) err = "未找到可用的 Python 3：" + lastEx.Message;
+        } catch (Exception ex) {
+            err = ex.Message;
+        } finally {
+            sw.Stop();
+            lock (BalanceLock) {
+                BalanceRunning = false;
+                BalanceOk = ok;
+                BalanceError = err.Length > 400 ? err.Substring(0, 400) : err;
+                BalanceElapsed = sw.Elapsed.TotalSeconds;
+                BalanceLastRun = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+            }
+        }
     }
 
     static void HandleSettings(NetworkStream stream, HttpReq req) {
