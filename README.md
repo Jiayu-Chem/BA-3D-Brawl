@@ -6,6 +6,14 @@ Windows 独立游戏包。下载并完整解压，或克隆本仓库。双击 **
 
 数值控制台随游戏提供。保存时更新根目录的 training-settings.json，恢复默认值使用 web/default-settings.json。两份文件均纳入 Git。
 
+## 手动更新
+
+关闭游戏服务窗口，双击 **update.cmd**。程序显示本地和 GitHub 的最新提交时间（按本机时区）与版本号。如果 GitHub 的 `main` 在本地版本上有新提交，就自动更新。判断依据是 Git 提交历史，文件时间和电脑时钟不会影响结果。只想检查版本时，在项目目录运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\update.ps1 -CheckOnly`。
+
+更新需要 [Git for Windows](https://gitforwindows.org/) 和克隆的仓库。ZIP 用户可在其他目录运行 `git clone https://github.com/Jiayu-Chem/BA-3D-Brawl.git`，保留原目录作为备份，之后使用新目录。
+
+如果已跟踪的文件有本地改动（包括控制台保存的 `training-settings.json`），程序会列出文件并停止更新。请先把自定义配置备份到游戏目录外，处理本地改动后再更新。分支历史分叉时也会停止。
+
 ## Tailscale 和局域网联机
 
 1. 每台电脑使用同一版本的独立包。异地玩家先连接 [Tailscale](https://tailscale.com/download/windows)，确保队员可以访问房主的 Tailscale 设备。同一局域网也可以直接使用可互通的内网 IPv4。
